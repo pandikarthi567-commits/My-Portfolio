@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import Photo from "../assets/photo.jpeg";
 
 function LoadingScreen() {
   return (
@@ -20,7 +21,7 @@ function LoadingScreen() {
 
         {/* Profile Image - Left to Center */}
         <motion.img
-          src="../../src/assets/photo.jpeg"
+          src={Photo}
           alt="Karthik P"
           initial={{
             x: -600,
