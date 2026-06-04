@@ -339,145 +339,117 @@ function Navbar() {
       </motion.header>
 
       {/* ==================================== */}
-      {/* MOBILE CIRCLE MENU */}
-      {/* ==================================== */}
+{/* MOBILE CIRCLE MENU */}
+{/* ==================================== */}
 
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            {/* Overlay */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsOpen(false)}
-              className="
-                fixed
-                inset-0
-                bg-black/70
-                backdrop-blur-md
-                z-40
-                md:hidden
-              "
-            />
+<AnimatePresence>
+  {isOpen && (
+    <>
+      {/* Overlay */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={() => setIsOpen(false)}
+        className="
+          fixed
+          inset-0
+          bg-black/70
+          backdrop-blur-md
+          z-40
+          md:hidden
+        "
+      />
 
-            {/* Circle Menu */}
-            <motion.div
-              initial={{
-                scale: 0,
-                opacity: 0,
-              }}
-              animate={{
-                scale: 1,
-                opacity: 1,
-              }}
-              exit={{
-                scale: 0,
-                opacity: 0,
-              }}
-              transition={{
-                duration: 0.35,
-              }}
-              className="
-                fixed
-                top-24
-                left-1/2
-                -translate-x-1/2
-                z-50
-                md:hidden
-              "
-            >
-              <div
-                className="
-                  relative
-                  w-[320px]
-                  h-[320px]
+      {/* Menu Container */}
+      <motion.div
+        initial={{
+          scale: 0,
+          opacity: 0,
+        }}
+        animate={{
+          scale: 1,
+          opacity: 1,
+        }}
+        exit={{
+          scale: 0,
+          opacity: 0,
+        }}
+        transition={{
+          duration: 0.35,
+        }}
+        className="
+          fixed
+          top-24
+          left-1/2
+          -translate-x-1/2
+          z-50
+          md:hidden
+        "
+      >
+        {/* ==================================== */}
+        {/* REMOVED BIG CIRCLE BACKGROUND */}
+        {/* ==================================== */}
+
+        <div
+          className="
+            flex
+            flex-col
+            items-center
+            justify-center
+            gap-3
+            p-4
+          "
+        >
+          {navItems.map((item) => {
+            const sectionId =
+              item.name.toLowerCase();
+
+            return (
+              <a
+                key={item.name}
+                href={`#${sectionId}`}
+                onClick={() =>
+                  setIsOpen(false)
+                }
+                className={`
+                  flex
+                  items-center
+                  gap-3
+                  w-[220px]
+                  px-5
+                  py-3
                   rounded-full
+                  transition-all
+                  duration-300
+                  backdrop-blur-xl
 
-                  bg-[#070B1A]/95
-                  border
-                  border-cyan-400/20
-
-                  backdrop-blur-2xl
-
-                  shadow-[0_0_60px_rgba(0,0,0,0.6)]
-                "
+                  ${
+                    activeSection ===
+                    sectionId
+                      ? "bg-cyan-400/10 border border-cyan-400/20 text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.3)]"
+                      : "bg-[#070B1A]/80 text-white hover:bg-white/5 border border-white/5"
+                  }
+                `}
               >
-                {/* Inner Glow */}
-                <div
-                  className="
-                    absolute
-                    inset-0
-                    rounded-full
-                    bg-gradient-to-br
-                    from-cyan-500/10
-                    via-blue-500/5
-                    to-purple-500/10
-                  "
-                />
+                {item.icon}
 
-                {/* Menu Items */}
-                <div
+                <span
                   className="
-                    absolute
-                    inset-0
-                    flex
-                    flex-col
-                    items-center
-                    justify-center
-                    gap-3
-                    p-6
+                    text-[16px]
+                    font-medium
                   "
                 >
-                  {navItems.map((item) => {
-                    const sectionId =
-                      item.name.toLowerCase();
-
-                    return (
-                      <a
-                        key={item.name}
-                        href={`#${sectionId}`}
-                        onClick={() =>
-                          setIsOpen(false)
-                        }
-                        className={`
-                          flex
-                          items-center
-                          gap-3
-                          w-[220px]
-                          px-5
-                          py-3
-                          rounded-full
-                          transition-all
-                          duration-300
-
-                          ${
-                            activeSection ===
-                            sectionId
-                              ? "bg-cyan-400/10 border border-cyan-400/20 text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.3)]"
-                              : "text-white hover:bg-white/5"
-                          }
-                        `}
-                      >
-                        {item.icon}
-
-                        <span
-                          className="
-                            text-[16px]
-                            font-medium
-                          "
-                        >
-                          {item.name}
-                        </span>
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+                  {item.name}
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </motion.div>
+    </>
+  )}
+</AnimatePresence>
     </>
   );
 }
