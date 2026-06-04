@@ -6,14 +6,26 @@ import {
   useSpring,
 } from "framer-motion";
 
-import { Menu, X } from "lucide-react";
+import {
+  Menu,
+  X,
+  Home,
+  User,
+  Code2,
+  Briefcase,
+  FolderKanban,
+  Mail,
+} from "lucide-react";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
-  // Scroll Progress
+  // ====================================
+  // SCROLL PROGRESS
+  // ====================================
+
   const { scrollYProgress } = useScroll();
 
   const scaleX = useSpring(scrollYProgress, {
@@ -22,16 +34,46 @@ function Navbar() {
     restDelta: 0.001,
   });
 
+  // ====================================
+  // NAV ITEMS
+  // ====================================
+
   const navItems = [
-    "Home",
-    "About",
-    "Skills",
-    "Experience",
-    "Projects",
-    "Contact",
+    {
+      name: "Home",
+      icon: <Home size={20} />,
+    },
+
+    {
+      name: "About",
+      icon: <User size={20} />,
+    },
+
+    {
+      name: "Skills",
+      icon: <Code2 size={20} />,
+    },
+
+    {
+      name: "Experience",
+      icon: <Briefcase size={20} />,
+    },
+
+    {
+      name: "Projects",
+      icon: <FolderKanban size={20} />,
+    },
+
+    {
+      name: "Contact",
+      icon: <Mail size={20} />,
+    },
   ];
 
-  // Scroll Detection
+  // ====================================
+  // ACTIVE SECTION
+  // ====================================
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
@@ -39,7 +81,7 @@ function Navbar() {
       const sections = document.querySelectorAll("section");
 
       sections.forEach((section) => {
-        const top = section.offsetTop - 120;
+        const top = section.offsetTop - 150;
         const height = section.offsetHeight;
         const id = section.getAttribute("id");
 
@@ -61,7 +103,10 @@ function Navbar() {
     };
   }, []);
 
-  // Prevent Body Scroll When Mobile Menu Opens
+  // ====================================
+  // DISABLE BODY SCROLL
+  // ====================================
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -72,13 +117,19 @@ function Navbar() {
 
   return (
     <>
-      {/* ================================= */}
-      {/* HEADER */}
-      {/* ================================= */}
+      {/* ==================================== */}
+      {/* NAVBAR */}
+      {/* ==================================== */}
 
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+        initial={{
+          y: -100,
+          opacity: 0,
+        }}
+        animate={{
+          y: 0,
+          opacity: 1,
+        }}
         transition={{
           duration: 0.7,
         }}
@@ -103,25 +154,27 @@ function Navbar() {
 
             ${
               scrolled || isOpen
-                ? "bg-[#070B1A]/85 border-cyan-400/10 backdrop-blur-xl shadow-[0_8px_40px_rgba(0,0,0,0.45)]"
-                : "bg-[#070B1A]/50 border-white/5 backdrop-blur-md"
+                ? "bg-[#050816]/90 border-cyan-400/10 backdrop-blur-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
+                : "bg-[#050816]/60 border-white/5 backdrop-blur-xl"
             }
           `}
         >
-          {/* Gradient Glow */}
+          {/* Glow Background */}
           <div
             className="
               absolute
               inset-0
-              opacity-30
               bg-gradient-to-r
-              from-cyan-500/10
+              from-cyan-500/5
               via-blue-500/5
-              to-purple-500/10
+              to-purple-500/5
             "
           />
 
-          {/* NAVBAR */}
+          {/* ==================================== */}
+          {/* NAV CONTENT */}
+          {/* ==================================== */}
+
           <nav
             className="
               relative
@@ -129,25 +182,27 @@ function Navbar() {
               flex
               items-center
               justify-between
+              h-[72px]
               px-5
               sm:px-6
               md:px-10
-              h-[72px]
             "
           >
-            {/* ================================= */}
+            {/* ==================================== */}
             {/* LOGO */}
-            {/* ================================= */}
+            {/* ==================================== */}
 
             <motion.a
               href="#home"
-              whileHover={{ scale: 1.04 }}
+              whileHover={{
+                scale: 1.05,
+              }}
               className="flex items-center"
             >
               <h1
                 className="
-                  text-2xl
-                  sm:text-3xl
+                  text-[24px]
+                  sm:text-[30px]
                   font-black
                   tracking-wide
                   bg-gradient-to-r
@@ -162,9 +217,9 @@ function Navbar() {
               </h1>
             </motion.a>
 
-            {/* ================================= */}
+            {/* ==================================== */}
             {/* DESKTOP MENU */}
-            {/* ================================= */}
+            {/* ==================================== */}
 
             <ul
               className="
@@ -175,10 +230,11 @@ function Navbar() {
               "
             >
               {navItems.map((item) => {
-                const sectionId = item.toLowerCase();
+                const sectionId =
+                  item.name.toLowerCase();
 
                 return (
-                  <li key={item}>
+                  <li key={item.name}>
                     <a
                       href={`#${sectionId}`}
                       className={`
@@ -199,10 +255,11 @@ function Navbar() {
                         }
                       `}
                     >
-                      {/* Active Background */}
-                      {activeSection === sectionId && (
+                      {/* Active Glow */}
+                      {activeSection ===
+                        sectionId && (
                         <motion.span
-                          layoutId="activeNav"
+                          layoutId="desktopActive"
                           transition={{
                             type: "spring",
                             stiffness: 350,
@@ -221,23 +278,23 @@ function Navbar() {
                         />
                       )}
 
-                      {item}
+                      {item.name}
                     </a>
                   </li>
                 );
               })}
             </ul>
 
-            {/* ================================= */}
+            {/* ==================================== */}
             {/* MOBILE MENU BUTTON */}
-            {/* ================================= */}
+            {/* ==================================== */}
 
             <button
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() =>
+                setIsOpen(!isOpen)
+              }
               className="
                 md:hidden
-                relative
-                z-[60]
                 flex
                 items-center
                 justify-center
@@ -247,8 +304,8 @@ function Navbar() {
                 border
                 border-cyan-400/20
                 bg-white/5
-                backdrop-blur-lg
                 text-white
+                backdrop-blur-xl
               "
             >
               {isOpen ? (
@@ -259,9 +316,9 @@ function Navbar() {
             </button>
           </nav>
 
-          {/* ================================= */}
-          {/* SCROLL PROGRESS */}
-          {/* ================================= */}
+          {/* ==================================== */}
+          {/* SCROLL LINE */}
+          {/* ==================================== */}
 
           <motion.div
             className="
@@ -273,7 +330,7 @@ function Navbar() {
               origin-left
               bg-gradient-to-r
               from-cyan-400
-              via-sky-500
+              via-blue-500
               to-purple-500
             "
             style={{ scaleX }}
@@ -281,14 +338,14 @@ function Navbar() {
         </div>
       </motion.header>
 
-      {/* ================================= */}
-      {/* MOBILE MENU FIXED */}
-      {/* ================================= */}
+      {/* ==================================== */}
+      {/* MOBILE CIRCLE MENU */}
+      {/* ==================================== */}
 
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Background Overlay */}
+            {/* Overlay */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -297,124 +354,126 @@ function Navbar() {
               className="
                 fixed
                 inset-0
+                bg-black/70
+                backdrop-blur-md
                 z-40
-                bg-black/60
-                backdrop-blur-sm
                 md:hidden
               "
             />
 
-            {/* Mobile Drawer */}
+            {/* Circle Menu */}
             <motion.div
               initial={{
-                x: "100%",
+                scale: 0,
+                opacity: 0,
               }}
               animate={{
-                x: 0,
+                scale: 1,
+                opacity: 1,
               }}
               exit={{
-                x: "100%",
+                scale: 0,
+                opacity: 0,
               }}
               transition={{
-                type: "spring",
-                damping: 30,
-                stiffness: 250,
+                duration: 0.35,
               }}
               className="
                 fixed
-                top-0
-                right-0
-                h-screen
-                w-[80%]
-                max-w-[320px]
+                top-24
+                left-1/2
+                -translate-x-1/2
                 z-50
                 md:hidden
-
-                bg-[#070B1A]
-                border-l
-                border-cyan-400/10
-
-                backdrop-blur-2xl
-                shadow-[-10px_0_40px_rgba(0,0,0,0.5)]
               "
             >
-              {/* Top */}
               <div
                 className="
-                  flex
-                  items-center
-                  justify-between
-                  px-6
-                  h-[72px]
-                  border-b
-                  border-white/10
+                  relative
+                  w-[320px]
+                  h-[320px]
+                  rounded-full
+
+                  bg-[#070B1A]/95
+                  border
+                  border-cyan-400/20
+
+                  backdrop-blur-2xl
+
+                  shadow-[0_0_60px_rgba(0,0,0,0.6)]
                 "
               >
-                <h2
+                {/* Inner Glow */}
+                <div
                   className="
-                    text-xl
-                    font-bold
-                    bg-gradient-to-r
-                    from-cyan-400
-                    to-purple-500
-                    bg-clip-text
-                    text-transparent
+                    absolute
+                    inset-0
+                    rounded-full
+                    bg-gradient-to-br
+                    from-cyan-500/10
+                    via-blue-500/5
+                    to-purple-500/10
+                  "
+                />
+
+                {/* Menu Items */}
+                <div
+                  className="
+                    absolute
+                    inset-0
+                    flex
+                    flex-col
+                    items-center
+                    justify-center
+                    gap-3
+                    p-6
                   "
                 >
-                  Menu
-                </h2>
+                  {navItems.map((item) => {
+                    const sectionId =
+                      item.name.toLowerCase();
 
-                <button
-                  onClick={() => setIsOpen(false)}
-                  className="
-                    text-white
-                  "
-                >
-                  <X size={26} />
-                </button>
-              </div>
-
-              {/* Links */}
-              <ul
-                className="
-                  flex
-                  flex-col
-                  p-6
-                  gap-5
-                "
-              >
-                {navItems.map((item) => {
-                  const sectionId = item.toLowerCase();
-
-                  return (
-                    <li key={item}>
+                    return (
                       <a
+                        key={item.name}
                         href={`#${sectionId}`}
-                        onClick={() => setIsOpen(false)}
+                        onClick={() =>
+                          setIsOpen(false)
+                        }
                         className={`
-                          block
-                          w-full
+                          flex
+                          items-center
+                          gap-3
+                          w-[220px]
                           px-5
-                          py-4
-                          rounded-2xl
-                          text-lg
-                          font-medium
+                          py-3
+                          rounded-full
                           transition-all
                           duration-300
 
                           ${
-                            activeSection === sectionId
-                              ? "bg-cyan-400/10 text-cyan-300 border border-cyan-400/20"
+                            activeSection ===
+                            sectionId
+                              ? "bg-cyan-400/10 border border-cyan-400/20 text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.3)]"
                               : "text-white hover:bg-white/5"
                           }
                         `}
                       >
-                        {item}
+                        {item.icon}
+
+                        <span
+                          className="
+                            text-[16px]
+                            font-medium
+                          "
+                        >
+                          {item.name}
+                        </span>
                       </a>
-                    </li>
-                  );
-                })}
-              </ul>
+                    );
+                  })}
+                </div>
+              </div>
             </motion.div>
           </>
         )}
