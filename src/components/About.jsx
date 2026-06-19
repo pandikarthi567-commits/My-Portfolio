@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import photo from "../assets/photo.jpeg";
-import Resume from "../assets/Karthik Resume3.pdf";
+import Resume from "../assets/Karthik Resume3";
 
 function About() {
   return (
