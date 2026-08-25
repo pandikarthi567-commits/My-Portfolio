@@ -1,23 +1,5 @@
 import React from "react";
 import { motion } from "framer-motion";
-<<<<<<< HEAD
-
-const experiences = [
-  {
-    period: "December 2025 - Present",
-    role: "Full Stack Development Intern(MERN Stack)",
-    company: "DCE Technology",
-    points: [
-      "Developed dynamic and scalable web applications using the MERN Stack (MongoDB, Express.js, React.js, Node.js)",
-      "Created reusable React components and responsive user interfaces with modern UI/UX principles",
-      "Built secure REST APIs and integrated frontend applications with backend services",
-      "Managed MongoDB collections, schemas, and database operations using Mongoose",
-      "Implemented authentication and authorization using JWT and protected routes",
-      "Worked with Git and GitHub for version control and team collaboration",
-      "Optimized application performance and improved user experience across devices",
-      "Participated in end-to-end project development, testing, deployment, and maintenance",
-    ],
-=======
 import {
   Briefcase,
   Calendar,
@@ -27,6 +9,7 @@ import {
   MapPin,
   BadgeCheck,
 } from "lucide-react";
+import { useTheme } from "../context/ThemeContext";
 
 const experiences = [
   {
@@ -45,248 +28,169 @@ const experiences = [
       "Participated across the full software development lifecycle (SDLC) from design and implementation to testing and maintenance.",
     ],
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "JWT", "Git"],
->>>>>>> a0deadb (feat: initialize project structure with core components, theme context, and asset files)
   },
 ];
 
 function Experience() {
+  const { isDark } = useTheme();
+
   return (
     <section
       id="experience"
-<<<<<<< HEAD
-      className="min-h-screen py-24 px-6 md:px-12 bg-[#07071d]"
-    >
-      <div className="max-w-3xl mx-auto">
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-          <h2 className="text-5xl font-bold text-white">Experience</h2>
-
-          <div className="w-20 h-1 bg-cyan-400 mx-auto mt-4 rounded-full" />
-        </motion.div>
-
-        {/* Timeline */}
-        <div className="relative max-w-4xl mx-auto">
-          {/* Vertical Line */}
-          <div className="absolute left-4 top-0 h-full w-1 bg-cyan-500/40" />
-
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: -80 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: index * 0.15 }}
-              viewport={{ once: true }}
-              className="relative flex items-start mb-16"
-            >
-              {/* Timeline Dot */}
-              <div
-                className="
-                  absolute
-                  left-4
-                  w-6
-                  h-6
-                  rounded-full
-                  bg-cyan-400
-                  border-4
-                  border-[#07071d]
-                  transform
-                  -translate-x-1/2
-                  shadow-[0_0_20px_rgba(34,211,238,0.8)]
-                "
-              />
-
-              {/* Content */}
-              <div className="ml-12 w-full relative group">
-                {/* Date Badge */}
-                <span
-                  className="
-                    inline-block
-                    px-4
-                    py-2
-                    rounded-full
-                    bg-cyan-500/10
-                    border
-                    border-cyan-400/30
-                    text-cyan-400
-                    text-sm
-                    font-semibold
-                    mb-4
-                  "
-                >
-                  {exp.period}
-                </span>
-
-                {/* Glow Effect */}
-                <div
-                  className="
-                    absolute
-                    inset-0
-                    rounded-3xl
-                    bg-linear-to-r
-                    from-cyan-500
-                    to-purple-500
-                    blur-xl
-                    opacity-0
-                    group-hover:opacity-30
-                    transition-all
-                    duration-500
-                  "
-                />
-
-                {/* Card */}
-                <div
-                  className="
-                    relative
-                    bg-[#090924]
-                    border-l-4
-                    border-cyan-400
-                    rounded-3xl
-                    p-8
-                    border
-                    hover:border-cyan-400/50
-                    hover:shadow-[0_0_30px_rgba(34,211,238,0.2)]
-                    transition-all
-                    duration-500
-                  "
-                >
-                  {/* Role */}
-                  <h3 className="text-2xl font-bold text-white mb-2">
-                    {exp.role}
-                  </h3>
-
-                  {/* Company */}
-                  <h4 className="text-lg text-slate-300 mb-5">
-                    {exp.company}
-                  </h4>
-
-                  {/* Points */}
-                  <ul className="space-y-3">
-                    {exp.points.map((point, i) => (
-                      <li
-                        key={i}
-                        className="text-slate-300 flex items-start leading-relaxed"
-                      >
-                        <span className="text-cyan-400 mr-3 mt-1">•</span>
-=======
-      className="relative py-24 sm:py-32 px-4 sm:px-6 md:px-10 lg:px-16 overflow-hidden bg-[#050816]/70"
+      className="relative py-24 sm:py-32 px-4 sm:px-6 md:px-10 lg:px-16 overflow-hidden"
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/3 left-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-96 h-96 bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-5xl mx-auto w-full relative z-10">
-
+      <div className="max-w-4xl mx-auto w-full relative z-10">
+        
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-16 sm:mb-20"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-950/60 border border-indigo-500/30 text-indigo-300 text-xs font-mono mb-3">
+          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono mb-3 ${
+            isDark
+              ? "bg-cyan-950/60 border-cyan-500/30 text-cyan-300"
+              : "bg-cyan-50 border-cyan-200 text-cyan-700 font-semibold"
+          }`}>
             <Briefcase size={12} />
-            <span>CAREER PATHWAY</span>
+            <span>CAREER MILESTONES</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Work <span className="bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">Experience</span>
+          <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
+            isDark ? "text-white" : "text-slate-900"
+          }`}>
+            Work <span className="bg-gradient-to-r from-cyan-400 to-indigo-500 bg-clip-text text-transparent">Experience</span>
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto mt-4 rounded-full" />
         </motion.div>
 
         {/* Experience Timeline Cards */}
-        <div className="relative flex flex-col gap-8">
+        <div className="space-y-8">
           {experiences.map((exp, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 35 }}
+              key={exp.role}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -6 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="relative p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 backdrop-blur-xl transition-all duration-300 shadow-xl group"
+              whileHover={{ y: -6, scale: 1.01 }}
+              className={`relative rounded-3xl p-6 sm:p-8 md:p-10 border backdrop-blur-xl transition-all duration-300 shadow-xl group ${
+                isDark
+                  ? "bg-gradient-to-b from-[#0e1628]/90 via-slate-900/80 to-[#070b14]/90 border-cyan-500/25 shadow-cyan-950/30 hover:border-cyan-500/40"
+                  : "bg-white border-slate-200 shadow-[0_20px_50px_rgba(0,0,0,0.06)] hover:border-cyan-400/60 hover:shadow-[0_25px_60px_rgba(6,182,212,0.12)]"
+              }`}
             >
-              {/* Backlight glow */}
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-indigo-500/20 to-cyan-500/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+              {/* Glow Accent */}
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
               <div className="relative z-10">
-                {/* Header Info */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
-                  <div>
-                    <div className="flex items-center gap-2.5 mb-1.5 flex-wrap">
-                      <h3 className="text-xl sm:text-2xl font-bold text-white">
+                
+                {/* Card Top Row */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
+                  <div className="flex items-start gap-4">
+                    <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform ${
+                      isDark
+                        ? "bg-slate-950 border-slate-800 text-cyan-400"
+                        : "bg-slate-50 border-slate-200 text-cyan-600"
+                    }`}>
+                      <Building2 size={28} />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-medium ${
+                          isDark
+                            ? "bg-cyan-950/60 border-cyan-500/30 text-cyan-300"
+                            : "bg-cyan-50 border-cyan-200 text-cyan-700 font-semibold"
+                        }`}>
+                          {exp.type}
+                        </span>
+                        <span className={`flex items-center gap-1 text-[11px] font-medium ${
+                          isDark ? "text-emerald-400" : "text-emerald-600 font-semibold"
+                        }`}>
+                          <BadgeCheck size={13} />
+                          {exp.badge}
+                        </span>
+                      </div>
+                      <h3 className={`text-xl sm:text-2xl font-bold tracking-tight ${
+                        isDark ? "text-white" : "text-slate-900"
+                      }`}>
                         {exp.role}
                       </h3>
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/10 border border-cyan-400/30 text-cyan-300">
-                        {exp.badge}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-4 text-xs sm:text-sm text-slate-400 flex-wrap">
-                      <span className="flex items-center gap-1 text-slate-200 font-medium">
-                        <Building2 size={15} className="text-cyan-400" />
+                      <p className="text-cyan-500 font-semibold text-sm">
                         {exp.company}
-                      </span>
-                      <span className="flex items-center gap-1 text-slate-400">
-                        <MapPin size={14} />
-                        {exp.location}
-                      </span>
+                      </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950 border border-slate-800 text-xs font-mono text-cyan-300 self-start md:self-auto shadow-inner">
-                    <Calendar size={13} className="text-cyan-400" />
-                    <span>{exp.period}</span>
+                  <div className="flex flex-col sm:items-end gap-1 text-xs">
+                    <div className={`flex items-center gap-1.5 font-mono ${
+                      isDark ? "text-slate-300" : "text-slate-600"
+                    }`}>
+                      <Calendar size={14} className="text-cyan-500" />
+                      <span>{exp.period}</span>
+                    </div>
+                    <div className={`flex items-center gap-1.5 ${
+                      isDark ? "text-slate-400" : "text-slate-500"
+                    }`}>
+                      <MapPin size={13} />
+                      <span>{exp.location}</span>
+                    </div>
                   </div>
                 </div>
 
-                {/* Responsibilities */}
+                {/* Highlights List */}
                 <div className="mt-6">
-                  <h4 className="text-xs uppercase tracking-widest text-slate-400 font-mono mb-4 flex items-center gap-2">
-                    <Sparkles size={13} className="text-cyan-400" />
+                  <h4 className={`text-xs uppercase tracking-widest font-mono mb-4 flex items-center gap-2 ${
+                    isDark ? "text-slate-400" : "text-slate-500 font-semibold"
+                  }`}>
+                    <Sparkles size={13} className="text-cyan-500" />
                     Key Responsibilities & Highlights
                   </h4>
 
                   <ul className="space-y-3">
                     {exp.points.map((point, i) => (
-                      <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        <CheckCircle2 size={16} className="text-cyan-400 flex-shrink-0 mt-0.5" />
->>>>>>> a0deadb (feat: initialize project structure with core components, theme context, and asset files)
+                      <li key={i} className={`flex items-start gap-3 text-xs sm:text-sm leading-relaxed ${
+                        isDark ? "text-slate-300" : "text-slate-600"
+                      }`}>
+                        <CheckCircle2 size={16} className="text-cyan-500 flex-shrink-0 mt-0.5" />
                         <span>{point}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-<<<<<<< HEAD
-=======
 
                 {/* Technologies Applied */}
-                <div className="mt-6 pt-5 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
-                  <span className="text-xs text-slate-400 mr-2 font-mono">Tech Stack:</span>
+                <div className={`mt-6 pt-5 border-t flex flex-wrap items-center gap-2 ${
+                  isDark ? "border-slate-800/80" : "border-slate-100"
+                }`}>
+                  <span className={`text-xs mr-2 font-mono ${
+                    isDark ? "text-slate-400" : "text-slate-500"
+                  }`}>Tech Stack:</span>
                   {exp.tech.map((t) => (
                     <motion.span
                       key={t}
                       whileHover={{ scale: 1.1, y: -2 }}
-                      className="px-3 py-1 rounded-xl text-xs font-mono bg-slate-950 border border-slate-800 hover:border-cyan-400/40 text-slate-300 hover:text-cyan-300 transition-colors cursor-default"
+                      className={`px-3 py-1 rounded-xl text-xs font-mono border transition-colors cursor-default ${
+                        isDark
+                          ? "bg-slate-950 border-slate-800 hover:border-cyan-400/40 text-slate-300 hover:text-cyan-300"
+                          : "bg-slate-50 border-slate-200 hover:border-cyan-400 text-slate-700 hover:text-cyan-700 shadow-sm"
+                      }`}
                     >
                       {t}
                     </motion.span>
                   ))}
                 </div>
->>>>>>> a0deadb (feat: initialize project structure with core components, theme context, and asset files)
+
               </div>
             </motion.div>
           ))}
         </div>
-<<<<<<< HEAD
-=======
 
->>>>>>> a0deadb (feat: initialize project structure with core components, theme context, and asset files)
       </div>
     </section>
   );

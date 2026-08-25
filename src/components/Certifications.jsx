@@ -1,27 +1,3 @@
-<<<<<<< HEAD
-function Certifications() {
-  return (
-    <section className="max-w-6xl mx-auto py-20">
-      <h2 className="text-4xl font-bold mb-10">
-        Certifications
-      </h2>
-
-      <div className="grid md:grid-cols-3 gap-5">
-
-        <div className="bg-slate-800 p-5 rounded">
-          Python Programming
-        </div>
-
-        <div className="bg-slate-800 p-5 rounded">
-          Web Development
-        </div>
-
-        <div className="bg-slate-800 p-5 rounded">
-          Data Analytics
-        </div>
-
-      </div>
-=======
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -351,7 +327,6 @@ function Certifications() {
         )}
       </AnimatePresence>
 
->>>>>>> a0deadb (feat: initialize project structure with core components, theme context, and asset files)
     </section>
   );
 }
