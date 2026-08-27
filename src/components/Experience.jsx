@@ -16,9 +16,8 @@ const experiences = [
     role: "Full Stack Development Intern (MERN Stack)",
     company: "DCE Technology",
     location: "Virudhunagar / Remote",
-    period: "December 2025 - Present",
+    period: "December 2025 - April 2026",
     type: "Internship",
-    badge: "Current Role",
     points: [
       "Architected and deployed dynamic, responsive web applications utilizing the MERN stack (MongoDB, Express.js, React.js, Node.js).",
       "Engineered robust RESTful APIs with secure token-based authentication (JWT), role-based access control, and request validation.",
