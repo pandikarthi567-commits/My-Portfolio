@@ -42,8 +42,8 @@ const projects = [
       "Deployed multi-model benchmarking comparisons and parameter tuning directly within the Streamlit ecosystem.",
     ],
     tech: ["Python", "Streamlit", "Scikit-Learn", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
-    github: "https://github.com/23aucs032-spec/MACHINE-LEARNING-APP",
-    live: "#",
+    github: "https://github.com/pandikarthi567-commits/Streamlit-app",
+    live: "https://machinelearningmodel1.streamlit.app",
     gradient: "from-indigo-500/20 via-slate-900 to-slate-950",
   },
 ];
