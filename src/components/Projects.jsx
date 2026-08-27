@@ -46,38 +46,6 @@ const projects = [
     live: "#",
     gradient: "from-indigo-500/20 via-slate-900 to-slate-950",
   },
-  {
-    id: 3,
-    title: "KVS School Management System",
-    badge: "Academic ERP",
-    category: "Web & Database Architecture",
-    summary: "Comprehensive academic management portal streamlining student records, attendance tracking, and administrative grading workflows.",
-    description: [
-      "Engineered a database-driven institutional management platform supporting student lifecycle administration.",
-      "Designed relational MySQL schemas, automated report generation, and modular role-based administration dashboards.",
-      "Optimized query performance and enforced input validation for mission-critical institutional record integrity.",
-    ],
-    tech: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3", "Apache Tomcat", "Bootstrap"],
-    github: "https://github.com/23aucs032-spec/KVS-SCHOOL",
-    live: "#",
-    gradient: "from-purple-500/20 via-slate-900 to-slate-950",
-  },
-  {
-    id: 4,
-    title: "Portfolio & Engineering Showcase",
-    badge: "Modern React",
-    category: "Frontend & UI/UX Design",
-    summary: "Modern, high-performance developer portfolio built with responsive animations, theme customization, and glassmorphic styling.",
-    description: [
-      "Designed a responsive executive portfolio utilizing React, Tailwind CSS v4, and fluid Framer Motion micro-animations.",
-      "Integrated seamless Dark/Light theme modes, interactive custom cursor follower physics, and performance optimizations.",
-      "Implemented modular component design architecture ensuring clean code structure and rapid maintainability.",
-    ],
-    tech: ["React.js", "Tailwind CSS v4", "Framer Motion", "Vite", "Lucide Icons"],
-    github: "https://github.com/pandikarthi567-commits/My-Portfolio",
-    live: "https://my-portfolio-karthik-p.vercel.app/",
-    gradient: "from-emerald-500/20 via-slate-900 to-slate-950",
-  },
 ];
 
 function Projects() {
