@@ -69,6 +69,8 @@ const skills = [
   { name: "Bootstrap", category: "frontend", icon: <SiBootstrap className="text-[#7952B3]" size={28} />, level: "Proficient", tag: "UI Framework" },
   
   // Backend & DB
+  { name: "Oracle Database", category: "backend", icon: <Database className="text-[#F80000]" size={28} />, level: "Advanced", tag: "SQL / RDBMS" },
+  { name: "SQL (Joins & SPs)", category: "backend", icon: <Database className="text-[#00758F]" size={28} />, level: "Advanced", tag: "Stored Procedures" },
   { name: "Node.js", category: "backend", icon: <FaNodeJs className="text-[#339933]" size={28} />, level: "Advanced", tag: "Runtime" },
   { name: "Express.js", category: "backend", icon: <SiExpress size={28} />, level: "Advanced", tag: "Framework" },
   { name: "MongoDB", category: "backend", icon: <SiMongodb className="text-[#47A248]" size={28} />, level: "Advanced", tag: "NoSQL DB" },
@@ -78,12 +80,13 @@ const skills = [
   { name: "Postman & Thunder APIs", category: "backend", icon: <SiPostman className="text-[#FF6C37]" size={28} />, level: "Advanced", tag: "Testing" },
 
   // Languages
+  { name: "C# & .NET", category: "languages", icon: <Terminal className="text-purple-500" size={28} />, level: "Advanced", tag: "Windows & .NET" },
   { name: "Python", category: "languages", icon: <FaPython className="text-[#3776AB]" size={28} />, level: "Advanced", tag: "Language" },
   { name: "Java", category: "languages", icon: <FaJava className="text-[#ED8B00]" size={28} />, level: "Proficient", tag: "Language" },
   { name: "PHP", category: "languages", icon: <FaPhp className="text-[#777BB4]" size={28} />, level: "Intermediate", tag: "Web Scripting" },
-  { name: ".NET (C#)", category: "languages", icon: <Terminal className="text-purple-500" size={28} />, level: "Basics", tag: "Framework" },
 
   // Tools & Analytics
+  { name: "Visual Studio", category: "tools", icon: <Code2 className="text-[#5C2D91]" size={28} />, level: "Advanced", tag: "IDE" },
   { name: "GitHub", category: "tools", icon: <FaGithub size={28} />, level: "Advanced", tag: "Version Control" },
   { name: "VS Code", category: "tools", icon: <Code2 className="text-[#007ACC]" size={28} />, level: "Expert", tag: "Editor" },
   { name: "Apache Tomcat", category: "tools", icon: <Server className="text-yellow-500" size={28} />, level: "Intermediate", tag: "Server" },

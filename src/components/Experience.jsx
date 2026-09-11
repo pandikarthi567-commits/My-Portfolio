@@ -11,22 +11,44 @@ import {
 } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 
+// Safe clsx helper to prevent any runtime ReferenceError
+const clsx = (...classes) => classes.flat().filter(Boolean).join(" ");
+
 const experiences = [
   {
-    role: "Full Stack Development Intern (MERN Stack)",
-    company: "DCE Technology",
-    location: "Virudhunagar / Remote",
-    period: "December 2025 - April 2026",
-    type: "Internship",
+    role: "Software Developer",
+    company: "NavaNala Technologies Private Limited",
+    location: "Erode, Tamil Nadu | On-site",
+    period: "Jul 2026 – Present",
+    type: "Full-time",
+    badge: "Present Role",
     points: [
-      "Architected and deployed dynamic, responsive web applications utilizing the MERN stack (MongoDB, Express.js, React.js, Node.js).",
-      "Engineered robust RESTful APIs with secure token-based authentication (JWT), role-based access control, and request validation.",
-      "Designed normalized MongoDB schemas and optimized complex data queries using Mongoose ORM.",
-      "Crafted modular, reusable React UI components with Tailwind CSS for seamless cross-platform responsive performance.",
-      "Leveraged Git and GitHub workflows for agile team collaboration, code reviews, and continuous version control.",
-      "Participated across the full software development lifecycle (SDLC) from design and implementation to testing and maintenance.",
+      "Developing Windows applications using C# and .NET.",
+      "Working with Oracle databases(SQL Database), queries, joins, and stored procedures.",
+      "Implementing CRUD operations and database integration.",
+      "Applying OOP, exception handling, asynchronous programming, and debugging.",
+      "Using Visual Studio and Git for application development.",
     ],
-    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "JWT", "Git"],
+    tech: ["C#", ".NET", "Oracle and SQL", "Stored Procedures", "OOP", "Visual Studio", "Git"],
+  },
+  {
+    role: "Full Stack Developer Intern — MERN Stack",
+    company: "DCE Technology",
+    location: "Virudhunagar, Tamil Nadu | On-site",
+    period: "Dec 2025 – Apr 2026",
+    type: "Internship",
+    badge: "Completed",
+    points: [
+      "Developed an intelligent job recruitment portal using MERN stack.",
+      "Built frontend interfaces using React.js, Tailwind CSS, and Vite.",
+      "Developed REST APIs using Node.js and Express.js.",
+      "Worked with MongoDB and Mongoose for database operations.",
+      "Implemented JWT authentication and role-based authorization.",
+      "Integrated Python NLP/ML for resume screening and candidate matching.",
+      "Implemented job search, filtering, notifications, and interview scheduling.",
+      "Deployed applications using Vercel, Render, and MongoDB Atlas.",
+    ],
+    tech: ["React.js", "Tailwind CSS", "Vite", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Python ML", "Vercel"],
   },
 ];
 
@@ -36,13 +58,13 @@ function Experience() {
   return (
     <section
       id="experience"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 md:px-10 lg:px-16 overflow-hidden"
+      className={clsx('relative', 'py-24', 'sm:py-32', 'px-4', 'sm:px-6', 'md:px-10', 'lg:px-16', 'overflow-hidden')}
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-96 h-96 bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className={clsx('absolute', 'top-1/4', 'right-0', 'w-96', 'h-96', 'bg-cyan-500/10', 'rounded-full', 'blur-[140px]', 'pointer-events-none')} />
+      <div className={clsx('absolute', 'bottom-10', 'left-10', 'w-96', 'h-96', 'bg-indigo-600/10', 'rounded-full', 'blur-[140px]', 'pointer-events-none')} />
 
-      <div className="max-w-4xl mx-auto w-full relative z-10">
+      <div className={clsx('max-w-4xl', 'mx-auto', 'w-full', 'relative', 'z-10')}>
         
         {/* Section Header */}
         <motion.div
@@ -50,7 +72,7 @@ function Experience() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16 sm:mb-20"
+          className={clsx('text-center', 'mb-16', 'sm:mb-20')}
         >
           <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono mb-3 ${
             isDark
@@ -63,9 +85,9 @@ function Experience() {
           <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
             isDark ? "text-white" : "text-slate-900"
           }`}>
-            Work <span className="bg-gradient-to-r from-cyan-400 to-indigo-500 bg-clip-text text-transparent">Experience</span>
+            Work <span className={clsx('bg-gradient-to-r', 'from-cyan-400', 'to-indigo-500', 'bg-clip-text', 'text-transparent')}>Experience</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto mt-4 rounded-full" />
+          <div className={clsx('w-20', 'h-1', 'bg-gradient-to-r', 'from-cyan-400', 'to-indigo-500', 'mx-auto', 'mt-4', 'rounded-full')} />
         </motion.div>
 
         {/* Experience Timeline Cards */}
@@ -85,13 +107,13 @@ function Experience() {
               }`}
             >
               {/* Glow Accent */}
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+              <div className={clsx('absolute', '-inset-0.5', 'bg-gradient-to-r', 'from-cyan-500/20', 'to-indigo-500/20', 'rounded-3xl', 'blur-xl', 'opacity-0', 'group-hover:opacity-100', 'transition-opacity', 'duration-500', 'pointer-events-none')} />
 
-              <div className="relative z-10">
+              <div className={clsx('relative', 'z-10')}>
                 
                 {/* Card Top Row */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
-                  <div className="flex items-start gap-4">
+                <div className={clsx('flex', 'flex-col', 'sm:flex-row', 'sm:items-center', 'justify-between', 'gap-4', 'pb-6', 'border-b', 'border-slate-800/80')}>
+                  <div className={clsx('flex', 'items-start', 'gap-4')}>
                     <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform ${
                       isDark
                         ? "bg-slate-950 border-slate-800 text-cyan-400"
@@ -100,7 +122,7 @@ function Experience() {
                       <Building2 size={28} />
                     </div>
                     <div>
-                      <div className="flex items-center gap-2 mb-1">
+                      <div className={clsx('flex', 'items-center', 'gap-2', 'mb-1')}>
                         <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-medium ${
                           isDark
                             ? "bg-cyan-950/60 border-cyan-500/30 text-cyan-300"
@@ -120,13 +142,13 @@ function Experience() {
                       }`}>
                         {exp.role}
                       </h3>
-                      <p className="text-cyan-500 font-semibold text-sm">
+                      <p className={clsx('text-cyan-500', 'font-semibold', 'text-sm')}>
                         {exp.company}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:items-end gap-1 text-xs">
+                  <div className={clsx('flex', 'flex-col', 'sm:items-end', 'gap-1', 'text-xs')}>
                     <div className={`flex items-center gap-1.5 font-mono ${
                       isDark ? "text-slate-300" : "text-slate-600"
                     }`}>
@@ -156,7 +178,7 @@ function Experience() {
                       <li key={i} className={`flex items-start gap-3 text-xs sm:text-sm leading-relaxed ${
                         isDark ? "text-slate-300" : "text-slate-600"
                       }`}>
-                        <CheckCircle2 size={16} className="text-cyan-500 flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 size={16} className={clsx('text-cyan-500', 'flex-shrink-0', 'mt-0.5')} />
                         <span>{point}</span>
                       </li>
                     ))}

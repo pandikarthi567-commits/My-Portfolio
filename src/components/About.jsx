@@ -142,7 +142,7 @@ function About() {
                   <div className="absolute bottom-4 left-4 right-4">
                     <div className="flex items-center gap-2 mb-1">
                       <span className="px-2.5 py-0.5 rounded-md bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 font-mono text-[11px]">
-                        Full Stack Intern @ DCE Tech
+                        Software Dev @ NavaNala Tech
                       </span>
                     </div>
                     <p className="text-white font-bold text-lg sm:text-xl">Karthik P</p>
@@ -155,7 +155,7 @@ function About() {
                 }`}>
                   <div className="flex items-center justify-between text-xs">
                     <span className={`font-mono ${isDark ? "text-slate-400" : "text-slate-500"}`}>Specialization:</span>
-                    <span className="text-cyan-500 font-semibold">MERN & Python Stack</span>
+                    <span className="text-cyan-500 font-semibold">C#, .NET & MERN Stack</span>
                   </div>
                   
                   <div className="flex items-center justify-between text-xs">
@@ -227,19 +227,19 @@ function About() {
               <h3 className={`text-xl sm:text-2xl font-bold mb-4 ${
                 isDark ? "text-white" : "text-slate-900"
               }`}>
-                Passionate Full Stack Developer & Problem Solver
+                Passionate Software & Full Stack Developer
               </h3>
               
               <p className={`leading-relaxed text-sm sm:text-base mb-4 ${
                 isDark ? "text-slate-300" : "text-slate-600"
               }`}>
-                I am a dedicated Computer Science graduate (<strong className={isDark ? "text-white" : "text-slate-900"}>B.Sc Computer Science</strong>) with a strong foundation in software engineering, database management, and web architectures.
+                I am a dedicated Computer Science graduate (<strong className={isDark ? "text-white" : "text-slate-900"}>B.Sc Computer Science</strong>) with hands-on expertise building scalable Windows desktop applications and dynamic full-stack web platforms.
               </p>
 
               <p className={`leading-relaxed text-sm sm:text-base mb-6 ${
                 isDark ? "text-slate-300" : "text-slate-600"
               }`}>
-                Currently, I am working as a <span className="text-cyan-500 font-semibold">Full Stack Development Intern (MERN Stack) at DCE Technology</span>, where I engineer full-stack systems, develop RESTful APIs, and build intelligent features connecting machine learning models with modern user interfaces.
+                Currently, I am working full-time at <span className="text-cyan-500 font-semibold">NavaNala Technologies Private Limited</span> developing Windows applications using <strong className={isDark ? "text-white" : "text-slate-900"}>C#, .NET, and SQL databases</strong>. Previously, as a <span className="text-indigo-400 font-semibold">Full Stack Developer Intern at DCE Technology</span>, I engineered intelligent MERN stack web applications and integrated Python NLP/ML models for recruitment automation.
               </p>
 
               {/* Quick Info Grid */}
@@ -268,7 +268,7 @@ function About() {
                   </div>
                   <div>
                     <p className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>Experience</p>
-                    <p className={`font-semibold ${isDark ? "text-white" : "text-slate-900"}`}>Full Stack Intern @ DCE Tech</p>
+                    <p className={`font-semibold ${isDark ? "text-white" : "text-slate-900"}`}>Software Dev @ NavaNala</p>
                   </div>
                 </motion.div>
 
@@ -281,7 +281,7 @@ function About() {
                   </div>
                   <div>
                     <p className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>Location</p>
-                    <p className={`font-semibold ${isDark ? "text-white" : "text-slate-900"}`}>Virudhunagar, Tamil Nadu</p>
+                    <p className={`font-semibold ${isDark ? "text-white" : "text-slate-900"}`}>Erode, Tamil Nadu</p>
                   </div>
                 </motion.div>
 
