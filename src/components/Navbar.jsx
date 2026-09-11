@@ -103,7 +103,7 @@ function Navbar() {
               <span className={`font-bold text-base sm:text-lg tracking-tight transition-colors ${
                 isDark ? "text-white group-hover:text-cyan-300" : "text-slate-900 group-hover:text-cyan-600"
               }`}>
-                Karthik<span className="text-cyan-500">.dev</span>
+                Karthik<span className="text-cyan-500">.Developer</span>
               </span>
               <span className={`text-[10px] font-mono leading-none ${
                 isDark ? "text-slate-400" : "text-slate-500"

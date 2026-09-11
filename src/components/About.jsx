@@ -16,8 +16,11 @@ import {
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { useTheme } from "../context/ThemeContext";
-import ResumePDF from "../assets/KARTHIK P RESUME.pdf";
-import ProfileImg from "../assets/profile.jpg";
+import ResumePDF from "../assets/Resume.pdf";
+const ProfileImg = "/PROFILE.png";
+
+// Safe clsx helper to prevent any runtime ReferenceError
+const clsx = (...classes) => classes.flat().filter(Boolean).join(" ");
 
 function About() {
   const { isDark } = useTheme();
@@ -56,13 +59,13 @@ function About() {
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 md:px-10 lg:px-16 overflow-hidden"
+      className={clsx('relative', 'py-24', 'sm:py-32', 'px-4', 'sm:px-6', 'md:px-10', 'lg:px-16', 'overflow-hidden')}
     >
       {/* Ambient background glow */}
-      <div className="absolute top-1/3 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[170px] pointer-events-none" />
+      <div className={clsx('absolute', 'top-1/3', 'left-0', 'w-96', 'h-96', 'bg-cyan-500/10', 'rounded-full', 'blur-[160px]', 'pointer-events-none')} />
+      <div className={clsx('absolute', 'bottom-0', 'right-0', 'w-[500px]', 'h-[500px]', 'bg-indigo-600/10', 'rounded-full', 'blur-[170px]', 'pointer-events-none')} />
 
-      <div className="max-w-7xl mx-auto w-full relative z-10">
+      <div className={clsx('max-w-7xl', 'mx-auto', 'w-full', 'relative', 'z-10')}>
         
         {/* Section Header */}
         <motion.div
@@ -70,7 +73,7 @@ function About() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16 sm:mb-20"
+          className={clsx('text-center', 'mb-16', 'sm:mb-20')}
         >
           <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono mb-3 ${
             isDark
@@ -83,13 +86,13 @@ function About() {
           <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
             isDark ? "text-white" : "text-slate-900"
           }`}>
-            Engineering <span className="bg-gradient-to-r from-cyan-400 to-indigo-500 bg-clip-text text-transparent">With Passion</span>
+            Engineering <span className={clsx('bg-gradient-to-r', 'from-cyan-400', 'to-indigo-500', 'bg-clip-text', 'text-transparent')}>With Passion</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto mt-4 rounded-full" />
+          <div className={clsx('w-20', 'h-1', 'bg-gradient-to-r', 'from-cyan-400', 'to-indigo-500', 'mx-auto', 'mt-4', 'rounded-full')} />
         </motion.div>
 
         {/* Main Grid: Left Profile Card + Right Bio & Domains */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className={clsx('grid', 'grid-cols-1', 'lg:grid-cols-12', 'gap-8', 'lg:gap-10', 'items-start')}>
           
           {/* ========================================= */}
           {/* LEFT: DEDICATED PROFILE IMAGE CARD (5 cols) */}
@@ -99,7 +102,7 @@ function About() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="lg:col-span-5 flex flex-col gap-6"
+            className={clsx('lg:col-span-5', 'flex', 'flex-col', 'gap-6')}
           >
             <motion.div
               whileHover={{ y: -8 }}
@@ -112,21 +115,20 @@ function About() {
             >
               
               {/* Backlight Ambient Glow */}
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 rounded-3xl blur-xl opacity-50 group-hover:opacity-100 transition duration-500 pointer-events-none" />
+              <div className={clsx('absolute', '-inset-0.5', 'bg-gradient-to-r', 'from-cyan-500/20', 'to-indigo-500/20', 'rounded-3xl', 'blur-xl', 'opacity-50', 'group-hover:opacity-100', 'transition', 'duration-500', 'pointer-events-none')} />
 
-              <div className="relative z-10">
+              <div className={clsx('relative', 'z-10')}>
                 {/* Image Container with Framing and Floating Badges */}
                 <div className={`relative rounded-2xl overflow-hidden border shadow-inner group/img ${
-                  isDark ? "border-slate-700/80 bg-slate-950" : "border-slate-200 bg-slate-100"
+                  isDark ? "border-slate-700/80 bg-slate-950/80" : "border-slate-200 bg-slate-50"
                 }`}>
-                  <img
-                    src={ProfileImg}
-                    alt="Karthik P - Full Stack Developer"
-                    className="w-full h-80 sm:h-96 object-cover object-top transition-transform duration-700 ease-out group-hover/img:scale-105"
-                  />
-
-                  {/* Gradient bottom shadow over photo */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                  <div className="relative w-full flex items-center justify-center p-2">
+                    <img
+                      src={ProfileImg}
+                      alt="Karthik P - Full Stack Developer"
+                      className="w-full h-auto max-h-[480px] object-contain rounded-xl transition-transform duration-500 ease-out group-hover/img:scale-[1.02]"
+                    />
+                  </div>
 
                   {/* Top-Right Floating Status Badge */}
                   <div className={`absolute top-3.5 right-3.5 flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium backdrop-blur-md shadow-lg border ${
@@ -134,37 +136,44 @@ function About() {
                       ? "bg-slate-950/85 border-emerald-500/40 text-emerald-400"
                       : "bg-white/95 border-emerald-300 text-emerald-700 font-semibold"
                   }`}>
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className={clsx('w-2', 'h-2', 'rounded-full', 'bg-emerald-500', 'animate-pulse')} />
                     <span>Open to Roles</span>
                   </div>
+                </div>
 
-                  {/* Bottom-Left Overlay Details */}
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="px-2.5 py-0.5 rounded-md bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 font-mono text-[11px]">
-                        Software Dev @ NavaNala Tech
-                      </span>
-                    </div>
-                    <p className="text-white font-bold text-lg sm:text-xl">Karthik P</p>
+                {/* Profile Card Header Info directly below photo */}
+                <div className="mt-4 flex items-center justify-between gap-2">
+                  <div>
+                    <h3 className={`font-bold text-lg sm:text-xl ${isDark ? "text-white" : "text-slate-900"}`}>
+                      Karthik P
+                    </h3>
+                    <p className="text-xs text-cyan-500 font-mono font-medium">
+                      Software Dev @ NavaNala Tech
+                    </p>
                   </div>
+                  <span className={`text-[11px] font-mono px-2.5 py-1 rounded-lg border ${
+                    isDark ? "bg-slate-900/90 border-slate-700 text-slate-400" : "bg-slate-100 border-slate-200 text-slate-600"
+                  }`}>
+                    B.Sc CS
+                  </span>
                 </div>
 
                 {/* Profile Card Bottom Info */}
                 <div className={`mt-5 pt-4 border-t flex flex-col gap-3.5 ${
                   isDark ? "border-slate-800/80" : "border-slate-100"
                 }`}>
-                  <div className="flex items-center justify-between text-xs">
+                  <div className={clsx('flex', 'items-center', 'justify-between', 'text-xs')}>
                     <span className={`font-mono ${isDark ? "text-slate-400" : "text-slate-500"}`}>Specialization:</span>
-                    <span className="text-cyan-500 font-semibold">C#, .NET & MERN Stack</span>
+                    <span className={clsx('text-cyan-500', 'font-semibold')}>C#, .NET & MERN Stack</span>
                   </div>
                   
-                  <div className="flex items-center justify-between text-xs">
+                  <div className={clsx('flex', 'items-center', 'justify-between', 'text-xs')}>
                     <span className={`font-mono ${isDark ? "text-slate-400" : "text-slate-500"}`}>Education:</span>
                     <span className={`font-medium ${isDark ? "text-white" : "text-slate-800"}`}>B.Sc Computer Science</span>
                   </div>
 
                   {/* Social Buttons */}
-                  <div className="flex items-center gap-2.5 pt-2">
+                  <div className={clsx('flex', 'items-center', 'gap-2.5', 'pt-2')}>
                     <motion.a
                       href="https://github.com/pandikarthi567-commits"
                       target="_blank"
@@ -178,7 +187,7 @@ function About() {
                           : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700 hover:text-cyan-600 shadow-sm"
                       }`}
                     >
-                      <FaGithub size={15} className="group-hover:rotate-12 transition-transform duration-300" />
+                      <FaGithub size={15} className={clsx('group-hover:rotate-12', 'transition-transform', 'duration-300')} />
                       <span>GitHub</span>
                     </motion.a>
                     <motion.a
@@ -194,7 +203,7 @@ function About() {
                           : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700 hover:text-indigo-600 shadow-sm"
                       }`}
                     >
-                      <FaLinkedin size={15} className="group-hover:scale-110 transition-transform duration-300" />
+                      <FaLinkedin size={15} className={clsx('group-hover:scale-110', 'transition-transform', 'duration-300')} />
                       <span>LinkedIn</span>
                     </motion.a>
                   </div>
@@ -212,7 +221,7 @@ function About() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="lg:col-span-7 flex flex-col gap-6"
+            className={clsx('lg:col-span-7', 'flex', 'flex-col', 'gap-6')}
           >
             {/* Bio Card */}
             <motion.div
@@ -239,7 +248,7 @@ function About() {
               <p className={`leading-relaxed text-sm sm:text-base mb-6 ${
                 isDark ? "text-slate-300" : "text-slate-600"
               }`}>
-                Currently, I am working full-time at <span className="text-cyan-500 font-semibold">NavaNala Technologies Private Limited</span> developing Windows applications using <strong className={isDark ? "text-white" : "text-slate-900"}>C#, .NET, and SQL databases</strong>. Previously, as a <span className="text-indigo-400 font-semibold">Full Stack Developer Intern at DCE Technology</span>, I engineered intelligent MERN stack web applications and integrated Python NLP/ML models for recruitment automation.
+                Currently, I am working full-time at <span className={clsx('text-cyan-500', 'font-semibold')}>NavaNala Technologies Private Limited</span> developing Windows applications using <strong className={isDark ? "text-white" : "text-slate-900"}>C#, .NET, and SQL databases</strong>. Previously, as a <span className={clsx('text-indigo-400', 'font-semibold')}>Full Stack Developer Intern at DCE Technology</span>, I engineered intelligent MERN stack web applications and integrated Python NLP/ML models for recruitment automation.
               </p>
 
               {/* Quick Info Grid */}
@@ -248,9 +257,9 @@ function About() {
               }`}>
                 <motion.div
                   whileHover={{ scale: 1.02, x: 2 }}
-                  className="flex items-center gap-3 text-xs sm:text-sm p-1.5 rounded-xl transition-all"
+                  className={clsx('flex', 'items-center', 'gap-3', 'text-xs', 'sm:text-sm', 'p-1.5', 'rounded-xl', 'transition-all')}
                 >
-                  <div className="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-500 flex-shrink-0">
+                  <div className={clsx('w-8', 'h-8', 'rounded-lg', 'bg-cyan-500/10', 'flex', 'items-center', 'justify-center', 'text-cyan-500', 'flex-shrink-0')}>
                     <GraduationCap size={16} />
                   </div>
                   <div>
@@ -261,9 +270,9 @@ function About() {
 
                 <motion.div
                   whileHover={{ scale: 1.02, x: 2 }}
-                  className="flex items-center gap-3 text-xs sm:text-sm p-1.5 rounded-xl transition-all"
+                  className={clsx('flex', 'items-center', 'gap-3', 'text-xs', 'sm:text-sm', 'p-1.5', 'rounded-xl', 'transition-all')}
                 >
-                  <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-500 flex-shrink-0">
+                  <div className={clsx('w-8', 'h-8', 'rounded-lg', 'bg-indigo-500/10', 'flex', 'items-center', 'justify-center', 'text-indigo-500', 'flex-shrink-0')}>
                     <Briefcase size={16} />
                   </div>
                   <div>
@@ -274,9 +283,9 @@ function About() {
 
                 <motion.div
                   whileHover={{ scale: 1.02, x: 2 }}
-                  className="flex items-center gap-3 text-xs sm:text-sm p-1.5 rounded-xl transition-all"
+                  className={clsx('flex', 'items-center', 'gap-3', 'text-xs', 'sm:text-sm', 'p-1.5', 'rounded-xl', 'transition-all')}
                 >
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500 flex-shrink-0">
+                  <div className={clsx('w-8', 'h-8', 'rounded-lg', 'bg-emerald-500/10', 'flex', 'items-center', 'justify-center', 'text-emerald-500', 'flex-shrink-0')}>
                     <MapPin size={16} />
                   </div>
                   <div>
@@ -287,9 +296,9 @@ function About() {
 
                 <motion.div
                   whileHover={{ scale: 1.02, x: 2 }}
-                  className="flex items-center gap-3 text-xs sm:text-sm p-1.5 rounded-xl transition-all"
+                  className={clsx('flex', 'items-center', 'gap-3', 'text-xs', 'sm:text-sm', 'p-1.5', 'rounded-xl', 'transition-all')}
                 >
-                  <div className="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-500 flex-shrink-0">
+                  <div className={clsx('w-8', 'h-8', 'rounded-lg', 'bg-purple-500/10', 'flex', 'items-center', 'justify-center', 'text-purple-500', 'flex-shrink-0')}>
                     <Mail size={16} />
                   </div>
                   <div>
@@ -313,14 +322,14 @@ function About() {
                       : "text-slate-900 bg-white border border-slate-300 shadow-md hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 hover:text-white hover:border-transparent hover:shadow-lg"
                   }`}
                 >
-                  <Download size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
+                  <Download size={16} className={clsx('transition-transform', 'duration-300', 'group-hover:-translate-y-0.5')} />
                   <span>Download Curriculum Vitae (PDF)</span>
                 </motion.a>
               </div>
             </motion.div>
 
             {/* Specialization / Domain Cards (2x2 Grid) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className={clsx('grid', 'grid-cols-1', 'sm:grid-cols-2', 'gap-4')}>
               {domains.map((domain) => (
                 <motion.div
                   key={domain.title}
@@ -330,7 +339,7 @@ function About() {
                     isDark ? domain.darkGradient : domain.lightGradient
                   }`}
                 >
-                  <div className="flex items-start gap-3.5 mb-2">
+                  <div className={clsx('flex', 'items-start', 'gap-3.5', 'mb-2')}>
                     <div className={`p-2.5 rounded-xl border shadow-sm flex-shrink-0 group-hover:scale-110 transition-transform ${
                       isDark ? "bg-slate-950/80 border-slate-800" : "bg-white border-slate-200"
                     }`}>

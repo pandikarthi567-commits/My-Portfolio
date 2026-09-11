@@ -158,7 +158,7 @@ function Contact() {
 
                 {/* Phone / WhatsApp Card */}
                 <motion.a
-                  href="https://wa.me/919025555530"
+                  href="https://wa.me/919600509567"
                   target="_blank"
                   rel="noreferrer"
                   whileHover={{ scale: 1.02, x: 3 }}
@@ -178,7 +178,7 @@ function Contact() {
                       <p className={`text-xs sm:text-sm font-semibold ${
                         isDark ? "text-white" : "text-slate-900"
                       }`}>
-                        +91 9025555530
+                        +91 9600509567
                       </p>
                     </div>
                   </div>

@@ -16,8 +16,8 @@ import {
 import { FaReact, FaNodeJs, FaPython, FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiMongodb, SiMysql } from "react-icons/si";
 import { useTheme } from "../context/ThemeContext";
-import ResumePDF from "../../public/";
-import ProfileImg from "../assets/profile.jpg";
+import ResumePDF from "../assets/Resume.pdf";
+const ProfileImg = "/PROFILE.png";
 
 // Safe clsx helper to prevent any runtime ReferenceError
 const clsx = (...classes) => classes.flat().filter(Boolean).join(" ");
