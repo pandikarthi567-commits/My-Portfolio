@@ -32,6 +32,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+import FlipCard from "./FlipCard";
 
 // Safe clsx helper to prevent any runtime ReferenceError
 const clsx = (...classes) => classes.flat().filter(Boolean).join(" ");
@@ -92,6 +93,89 @@ const skills = [
   { name: "Apache Tomcat", category: "tools", icon: <Server className="text-yellow-500" size={28} />, level: "Intermediate", tag: "Server" },
   { name: "XAMPP", category: "tools", icon: <Server className="text-orange-500" size={28} />, level: "Proficient", tag: "Local Server" },
 ];
+
+const LEVEL_PCT = { Expert: 95, Advanced: 80, Proficient: 65, Intermediate: 50 };
+
+// Back-of-card details. Edit these so they are 100% true for you - interviewers WILL ask.
+const SKILL_POINTS = {
+  "React.js": ["Hooks, routing, reusable components", "Job Portal & this portfolio", "Firebase / REST integration"],
+  "JavaScript": ["ES6+, async/await, fetch", "Used in every web project"],
+  "Tailwind CSS": ["Responsive, dark/light themes", "This portfolio uses Tailwind v4"],
+  "HTML5": ["Semantic, accessible markup"],
+  "CSS3": ["Flexbox, Grid, animations"],
+  "Oracle Database": ["Daily work at NavaNala", "Queries, joins, reports"],
+  "SQL (Joins & SPs)": ["Stored procedures", "Joins feeding RDLC reports"],
+  "Node.js": ["REST backend for Job Portal"],
+  "Express.js": ["Routing, middleware, JWT auth"],
+  "MongoDB": ["Job Portal data (Atlas)"],
+  "RESTful APIs": ["Design, testing, JWT-secured"],
+  "Postman & Thunder APIs": ["API testing & debugging"],
+  "C# & .NET": ["WinForms desktop apps", "Telerik grids, RDLC reports"],
+  "Python": ["ML app with Scikit-Learn", "Pandas, NumPy, NLP matching"],
+  "GitHub": ["Version control, repos, README"],
+  "Visual Studio": ["Main IDE for C# / .NET work"],
+};
+
+function SkillFlipCard({ skill, isDark }) {
+  const pct = LEVEL_PCT[skill.level] ?? 60;
+  const points = SKILL_POINTS[skill.name] ?? [`${skill.level} proficiency`, skill.tag];
+
+  return (
+    <FlipCard
+      width={160}
+      height={170}
+      radius={16}
+      tiltMax={8}
+      hoverScale={1.05}
+      background={isDark ? "#0b1324" : "#ffffff"}
+      color={isDark ? "#f1f5f9" : "#0f172a"}
+      shadowOpacity={isDark ? 0.4 : 0.12}
+      ariaLabel={`${skill.name} - flip for details`}
+      front={
+        <div className={`h-full w-full p-4 rounded-2xl border flex flex-col items-center justify-center text-center gap-2.5 ${
+          isDark ? "border-slate-800" : "border-slate-200"
+        }`}>
+          <div className={`w-12 h-12 rounded-xl flex items-center justify-center border ${
+            isDark ? "bg-slate-950 border-slate-800/80" : "bg-slate-50 border-slate-200"
+          }`}>
+            {skill.icon}
+          </div>
+          <h4 className={`text-xs sm:text-sm font-bold ${isDark ? "text-white" : "text-slate-800"}`}>
+            {skill.name}
+          </h4>
+          <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+            isDark
+              ? "text-cyan-400/90 bg-cyan-950/60 border-cyan-500/20"
+              : "text-cyan-700 bg-cyan-50 border-cyan-200 font-medium"
+          }`}>
+            {skill.tag}
+          </span>
+        </div>
+      }
+      back={
+        <div className={`h-full w-full p-4 rounded-2xl border flex flex-col gap-2.5 ${
+          isDark ? "border-cyan-500/30 bg-gradient-to-b from-cyan-500/10 to-transparent" : "border-cyan-300 bg-cyan-50/60"
+        }`}>
+          <div className="flex items-center justify-between gap-2">
+            <h4 className="text-xs font-bold text-cyan-500 truncate">{skill.name}</h4>
+            <span className={`text-[10px] font-mono ${isDark ? "text-slate-400" : "text-slate-500"}`}>{skill.level}</span>
+          </div>
+          <div className={`h-1.5 rounded-full ${isDark ? "bg-slate-800" : "bg-slate-200"}`}>
+            <div className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500" style={{ width: `${pct}%` }} />
+          </div>
+          <ul className={`space-y-1.5 text-[11px] leading-snug ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+            {points.map((p) => (
+              <li key={p} className="flex gap-1.5">
+                <CheckCircle2 size={11} className="text-cyan-500 shrink-0 mt-0.5" />
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      }
+    />
+  );
+}
 
 function Skills() {
   const { isDark } = useTheme();
@@ -158,59 +242,19 @@ function Skills() {
           ))}
         </div>
 
-        {/* Skills Cards Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 sm:gap-4"
-        >
+        {/* Skills Cards Grid (flip cards) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 justify-items-center">
           {filteredSkills.map((skill, index) => (
             <motion.div
-              layout
               key={skill.name}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.3, delay: index * 0.02 }}
-              whileHover={{ y: -6, scale: 1.04 }}
-              className="group relative cursor-default"
             >
-              {/* Subtle hover glow */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 opacity-0 group-hover:opacity-100 blur-lg transition-all duration-300 pointer-events-none" />
-
-              <div className={`relative h-full p-4 rounded-2xl border backdrop-blur-xl flex flex-col items-center justify-between text-center transition-all duration-300 shadow-md ${
-                isDark
-                  ? "bg-slate-900/70 border-slate-800 group-hover:border-cyan-500/50"
-                  : "bg-white border-slate-200 group-hover:border-cyan-400 shadow-[0_4px_20px_rgba(0,0,0,0.03)] group-hover:shadow-[0_10px_25px_rgba(6,182,212,0.12)]"
-              }`}>
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3 border group-hover:scale-110 transition-all duration-300 ${
-                  isDark
-                    ? "bg-slate-950 border-slate-800/80 group-hover:border-cyan-400/40"
-                    : "bg-slate-50 border-slate-200 group-hover:border-cyan-300"
-                }`}>
-                  {skill.icon}
-                </div>
-
-                <h4 className={`text-xs sm:text-sm font-bold mb-1 transition-colors ${
-                  isDark
-                    ? "text-white group-hover:text-cyan-300"
-                    : "text-slate-800 group-hover:text-cyan-600"
-                }`}>
-                  {skill.name}
-                </h4>
-
-                <div className="flex items-center gap-1.5 mt-1">
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
-                    isDark
-                      ? "text-cyan-400/90 bg-cyan-950/60 border-cyan-500/20"
-                      : "text-cyan-700 bg-cyan-50 border-cyan-200 font-medium"
-                  }`}>
-                    {skill.tag}
-                  </span>
-                </div>
-              </div>
+              <SkillFlipCard skill={skill} isDark={isDark} />
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
       </div>
     </section>

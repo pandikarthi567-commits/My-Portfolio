@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ExternalLink,
@@ -17,6 +17,8 @@ import {
 import { FaGithub, FaReact, FaPython, FaNodeJs } from "react-icons/fa";
 import { SiMongodb, SiStreamlit, SiScikitlearn, SiPandas } from "react-icons/si";
 import { useTheme } from "../context/ThemeContext";
+import FlipCard from "./FlipCard";
+import { stopFlip } from "./flipUtils";
 
 const projectCategories = [
   { id: "all", name: "All Projects" },
@@ -64,6 +66,161 @@ const projects = [
     live: "https://machine-learning-algorithms.streamlit.app/",
   },
 ];
+
+// true on phones - used to switch to a taller card so the details fit
+function useIsNarrow(breakpoint = 768) {
+  const [narrow, setNarrow] = useState(() => typeof window !== "undefined" && window.innerWidth < breakpoint);
+  useEffect(() => {
+    const onResize = () => setNarrow(window.innerWidth < breakpoint);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [breakpoint]);
+  return narrow;
+}
+
+function ProjectFlipCard({ project, isDark, onFullView }) {
+  const narrow = useIsNarrow();
+  const chip = (cls) => `px-2 py-0.5 rounded-lg text-[10.5px] font-mono border ${cls}`;
+  const webCls = isDark ? "bg-cyan-950/40 text-cyan-300 border-cyan-500/30" : "bg-cyan-50 text-cyan-800 border-cyan-200";
+  const mlCls = isDark ? "bg-indigo-950/40 text-indigo-300 border-indigo-500/30" : "bg-indigo-50 text-indigo-800 border-indigo-200";
+
+  return (
+    <FlipCard
+      width={768}
+      height={narrow ? 780 : 410}
+      radius={24}
+      background={isDark ? "#0b1324" : "#ffffff"}
+      color={isDark ? "#f1f5f9" : "#0f172a"}
+      shadowOpacity={isDark ? 0.5 : 0.15}
+      ariaLabel={`${project.title} - flip for details`}
+      front={
+        <div className={`h-full w-full flex flex-col rounded-3xl border overflow-hidden ${
+          isDark ? "border-slate-800 bg-[#050811]" : "border-slate-200 bg-slate-100"
+        }`}>
+          {/* browser bar */}
+          <div className={`h-8 shrink-0 px-3 flex items-center gap-1.5 border-b ${
+            isDark ? "bg-slate-950/90 border-slate-800" : "bg-slate-200/80 border-slate-300"
+          }`}>
+            <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
+          </div>
+
+          {/* screenshot + title only */}
+          <div className="relative flex-1 min-h-0 bg-slate-950">
+            <img
+              src={project.image}
+              alt={project.title}
+              draggable={false}
+              loading="lazy"
+              className={`w-full h-full ${narrow ? "object-contain" : "object-cover object-top"}`}
+            />
+            <div className="absolute inset-x-0 bottom-0 px-6 pb-5 pt-20 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent">
+              <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight">{project.title}</h3>
+              <span className="text-[11px] font-mono text-cyan-400">Click or drag to flip for details &rarr;</span>
+            </div>
+          </div>
+        </div>
+      }
+      back={
+        <div className={`h-full w-full p-6 rounded-3xl border flex gap-5 ${narrow ? "flex-col" : "flex-row"} ${
+          isDark
+            ? "border-cyan-500/30 bg-gradient-to-b from-cyan-500/10 via-transparent to-indigo-500/10"
+            : "border-cyan-300 bg-cyan-50/50"
+        }`}>
+          {/* LEFT: title, summary, bullet points (all visible, no scrolling) */}
+          <div className="flex-1 min-w-0 flex flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono ${
+                isDark ? "bg-cyan-950/60 border-cyan-500/30 text-cyan-300" : "bg-cyan-50 border-cyan-200 text-cyan-700 font-semibold"
+              }`}>{project.badge}</span>
+              <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono ${
+                isDark ? "bg-emerald-950/60 border-emerald-500/30 text-emerald-400" : "bg-emerald-50 border-emerald-200 text-emerald-700 font-semibold"
+              }`}>{project.domain}</span>
+            </div>
+
+            <div>
+              <h3 className={`text-lg font-bold leading-snug ${isDark ? "text-white" : "text-slate-900"}`}>{project.title}</h3>
+              <p className="text-cyan-500 font-semibold text-xs leading-snug mt-1">{project.summary}</p>
+            </div>
+
+            <ul className="space-y-2">
+              {project.description.map((point, i) => (
+                <li key={i} className={`flex items-start gap-2 text-xs leading-snug ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+                  <CheckCircle2 size={14} className="text-cyan-500 shrink-0 mt-px" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* RIGHT: tech stack + buttons */}
+          <div className={`flex flex-col justify-between gap-4 ${
+            narrow ? "" : `w-[300px] shrink-0 border-l pl-5 ${isDark ? "border-slate-800" : "border-slate-200"}`
+          }`}>
+            <div className="flex flex-col gap-3">
+              <div>
+                <span className={`inline-flex items-center gap-1 text-[11px] font-mono font-semibold mb-1.5 ${isDark ? "text-cyan-400" : "text-cyan-700"}`}>
+                  <Globe size={12} /> Web Stack
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {project.webLanguages.map((l) => <span key={l} className={chip(webCls)}>{l}</span>)}
+                </div>
+              </div>
+              {project.mlLanguages?.length > 0 && (
+                <div>
+                  <span className={`inline-flex items-center gap-1 text-[11px] font-mono font-semibold mb-1.5 ${isDark ? "text-indigo-400" : "text-indigo-700"}`}>
+                    <BrainCircuit size={12} /> ML / AI Stack
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.mlLanguages.map((l) => <span key={l} className={chip(mlCls)}>{l}</span>)}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                {...stopFlip}
+                className={`py-2 px-3 rounded-xl border flex items-center gap-1.5 text-xs font-semibold ${
+                  isDark ? "bg-slate-950 border-slate-700 text-white hover:border-cyan-500/50" : "bg-white border-slate-300 text-slate-800"
+                }`}
+              >
+                <FaGithub size={14} /> Source Code
+              </a>
+              {project.live && project.live !== "#" && (
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noreferrer"
+                  {...stopFlip}
+                  className="py-2 px-3 rounded-xl flex items-center gap-1.5 text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-indigo-400"
+                >
+                  Live Demo <ExternalLink size={13} />
+                </a>
+              )}
+              <button
+                type="button"
+                title="Full screenshot"
+                {...stopFlip}
+                onClick={(e) => { e.stopPropagation(); onFullView(); }}
+                className={`p-2 rounded-xl border cursor-pointer ${
+                  isDark ? "bg-slate-950 border-slate-700 text-cyan-400" : "bg-white border-slate-300 text-cyan-600"
+                }`}
+              >
+                <Maximize2 size={14} />
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    />
+  );
+}
+
 
 function Projects() {
   const { isDark } = useTheme();
@@ -136,264 +293,25 @@ function Projects() {
           })}
         </div>
 
-        {/* Projects Cards List */}
-        <div className="space-y-8 sm:space-y-12 min-h-[400px]">
+        {/* Projects Flip Cards */}
+        <div className="flex flex-wrap justify-center gap-10 min-h-[400px]">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => {
-              const IconComponent = project.icon || Code2;
-
-              return (
-                <motion.div
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 25, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -20, scale: 0.98 }}
-                  transition={{ duration: 0.4 }}
-                  whileHover={{ y: -6, scale: 1.008 }}
-                  className={`relative rounded-3xl p-5 sm:p-7 md:p-8 border backdrop-blur-xl transition-all duration-300 shadow-xl group ${
-                    isDark
-                      ? "bg-gradient-to-b from-[#0e1628]/90 via-slate-900/80 to-[#070b14]/90 border-slate-800 hover:border-cyan-500/40"
-                      : "bg-white border-slate-200 shadow-[0_20px_50px_rgba(0,0,0,0.06)] hover:border-cyan-400/60 hover:shadow-[0_25px_60px_rgba(6,182,212,0.12)]"
-                  }`}
-                >
-                {/* Backlight Glow Accent */}
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-
-                  {/* Left Side: Full Screenshot Showcase with Browser Frame Mockup */}
-                  <div className="lg:col-span-5 w-full">
-                    <div className={`relative rounded-2xl border shadow-xl overflow-hidden group/img transition-all ${
-                      isDark ? "bg-[#050811] border-slate-800 hover:border-cyan-500/50" : "bg-slate-100 border-slate-200 hover:border-cyan-400/60"
-                    }`}>
-                      
-                      {/* Browser Window Mockup Top Bar */}
-                      <div className={`px-3 py-2 border-b flex items-center justify-between text-[10px] font-mono ${
-                        isDark ? "bg-slate-950/80 border-slate-800 text-slate-400" : "bg-slate-200/80 border-slate-300 text-slate-600"
-                      }`}>
-                        <div className="flex items-center gap-1.5">
-                          <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                          <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-                          <div className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
-                        </div>
-                        <div className={`px-2 py-0.5 rounded-md truncate max-w-[160px] text-center text-[10px] ${
-                          isDark ? "bg-slate-900 text-slate-400" : "bg-white text-slate-600 shadow-sm"
-                        }`}>
-                          {project.title.split(" ")[0].toLowerCase()}.app
-                        </div>
-                        <button
-                          onClick={() => setSelectedImg(project)}
-                          title="Expand Full Screenshot"
-                          className="p-1 hover:text-cyan-400 transition-colors cursor-pointer"
-                        >
-                          <Maximize2 size={12} />
-                        </button>
-                      </div>
-
-                      {/* Full Image Display Container (Fully Visible, No Cropping) */}
-                      <div
-                        onClick={() => setSelectedImg(project)}
-                        className="relative w-full aspect-[16/9] flex items-center justify-center cursor-pointer overflow-hidden bg-slate-950/60"
-                      >
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-contain transition-transform duration-500 group-hover/img:scale-102"
-                          loading="lazy"
-                        />
-                        
-                        {/* Hover Overlay with Preview & Live Action */}
-                        <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-[1.5px] opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 p-3">
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedImg(project);
-                            }}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-slate-900/90 hover:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700 shadow-lg cursor-pointer transition-all"
-                          >
-                            <Eye size={13} className="text-cyan-400" />
-                            <span>Full View</span>
-                          </button>
-
-                          {project.live && project.live !== "#" && (
-                            <a
-                              href={project.live}
-                              target="_blank"
-                              rel="noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 px-3 py-1.5 rounded-xl shadow-lg transition-all"
-                            >
-                              <span>Open Live</span>
-                              <ExternalLink size={12} />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-
-                    </div>
-                  </div>
-
-                  {/* Right Side: Project Details */}
-                  <div className="lg:col-span-7 flex flex-col justify-between h-full">
-                    
-                    {/* Header Row */}
-                    <div className="flex items-start gap-3.5 pb-4 border-b border-slate-800/60">
-                      <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0 mt-0.5 ${
-                        isDark
-                          ? "bg-slate-950 border-slate-800 text-cyan-400"
-                          : "bg-slate-50 border-slate-200 text-cyan-600"
-                      }`}>
-                        <IconComponent size={22} />
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                          <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-medium ${
-                            isDark
-                              ? "bg-cyan-950/60 border-cyan-500/30 text-cyan-300"
-                              : "bg-cyan-50 border-cyan-200 text-cyan-700 font-semibold"
-                          }`}>
-                            {project.badge}
-                          </span>
-                          <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-medium ${
-                            isDark
-                              ? "bg-emerald-950/60 border-emerald-500/30 text-emerald-400"
-                              : "bg-emerald-50 border-emerald-200 text-emerald-700 font-semibold"
-                          }`}>
-                            {project.domain}
-                          </span>
-                        </div>
-
-                        <h3 className={`text-lg sm:text-xl font-bold tracking-tight ${
-                          isDark ? "text-white" : "text-slate-900"
-                        }`}>
-                          {project.title}
-                        </h3>
-                        <p className="text-cyan-500 font-semibold text-xs sm:text-sm mt-0.5">
-                          {project.summary}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Bullet Points */}
-                    <div className="mt-4">
-                      <ul className="space-y-2">
-                        {project.description.map((point, i) => (
-                          <li key={i} className={`flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed ${
-                            isDark ? "text-slate-300" : "text-slate-600"
-                          }`}>
-                            <CheckCircle2 size={15} className="text-cyan-500 flex-shrink-0 mt-0.5" />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Web Languages Tech Stack */}
-                    <div className={`mt-4 pt-3 border-t flex flex-col gap-2.5 ${
-                      isDark ? "border-slate-800/80" : "border-slate-100"
-                    }`}>
-                      
-                      {/* Web Languages Group */}
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className={`inline-flex items-center gap-1 text-[11px] font-mono font-semibold mr-1.5 ${
-                          isDark ? "text-cyan-400" : "text-cyan-700"
-                        }`}>
-                          <Globe size={13} />
-                          Web Stack:
-                        </span>
-                        {project.webLanguages.map((lang) => (
-                          <motion.span
-                            key={lang}
-                            whileHover={{ scale: 1.08, y: -2 }}
-                            className={`px-2.5 py-0.5 rounded-lg text-[11px] font-mono border transition-colors cursor-default ${
-                              isDark
-                                ? "bg-cyan-950/40 text-cyan-300 border-cyan-500/30 hover:border-cyan-400"
-                                : "bg-cyan-50 text-cyan-800 border-cyan-200 hover:border-cyan-400 shadow-sm"
-                            }`}
-                          >
-                            {lang}
-                          </motion.span>
-                        ))}
-                      </div>
-
-                      {/* ML Languages Group */}
-                      {project.mlLanguages && project.mlLanguages.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className={`inline-flex items-center gap-1 text-[11px] font-mono font-semibold mr-1.5 ${
-                            isDark ? "text-indigo-400" : "text-indigo-700"
-                          }`}>
-                            <BrainCircuit size={13} />
-                            ML / AI Stack:
-                          </span>
-                          {project.mlLanguages.map((ml) => (
-                            <motion.span
-                              key={ml}
-                              whileHover={{ scale: 1.08, y: -2 }}
-                              className={`px-2.5 py-0.5 rounded-lg text-[11px] font-mono border transition-colors cursor-default ${
-                                isDark
-                                  ? "bg-indigo-950/40 text-indigo-300 border-indigo-500/30 hover:border-indigo-400"
-                                  : "bg-indigo-50 text-indigo-800 border-indigo-200 hover:border-indigo-400 shadow-sm"
-                              }`}
-                            >
-                              {ml}
-                            </motion.span>
-                          ))}
-                        </div>
-                      )}
-
-                    </div>
-
-                    {/* Action Links */}
-                    <div className="mt-5 flex items-center gap-3">
-                      <motion.a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        whileHover={{ scale: 1.04, y: -2 }}
-                        whileTap={{ scale: 0.96 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                        className={`py-2 px-4 rounded-xl border flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold transition-all group/btn ${
-                          isDark
-                            ? "bg-slate-950 border-slate-800 text-white hover:bg-slate-800 hover:border-cyan-500/40"
-                            : "bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100 hover:border-slate-300 shadow-sm"
-                        }`}
-                      >
-                        <FaGithub size={15} className="group-hover/btn:rotate-12 transition-transform duration-300" />
-                        <span>Source Code</span>
-                      </motion.a>
-
-                      {project.live && project.live !== "#" ? (
-                        <motion.a
-                          href={project.live}
-                          target="_blank"
-                          rel="noreferrer"
-                          whileHover={{ scale: 1.04, y: -2 }}
-                          whileTap={{ scale: 0.96 }}
-                          transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                          className="py-2 px-4 rounded-xl font-semibold text-xs sm:text-sm text-slate-950 bg-gradient-to-r from-cyan-400 to-indigo-400 hover:from-cyan-300 hover:to-indigo-300 flex items-center justify-center gap-1.5 shadow-lg shadow-cyan-500/20 transition-all cursor-pointer"
-                        >
-                          <span>Live Demo</span>
-                          <ExternalLink size={14} />
-                        </motion.a>
-                      ) : (
-                        <div className={`py-2 px-4 rounded-xl border text-center text-xs font-mono ${
-                          isDark
-                            ? "border-slate-800/60 text-slate-500 bg-slate-950/40"
-                            : "border-slate-200 text-slate-400 bg-slate-50"
-                        }`}>
-                          Demo in Repo
-                        </div>
-                      )}
-                    </div>
-
-                  </div>
-
-                </div>
+            {filteredProjects.map((project) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 25, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -20, scale: 0.98 }}
+                transition={{ duration: 0.4 }}
+                className="max-w-full"
+              >
+                <ProjectFlipCard
+                  project={project}
+                  isDark={isDark}
+                  onFullView={() => setSelectedImg(project)}
+                />
               </motion.div>
-            );
-          })}
+            ))}
           </AnimatePresence>
         </div>
 

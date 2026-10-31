@@ -17,6 +17,8 @@ import {
   Layers,
 } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+import FlipCard from "./FlipCard";
+import { stopFlip } from "./flipUtils";
 
 // Safe clsx helper to prevent any runtime ReferenceError
 const clsx = (...classes) => classes.flat().filter(Boolean).join(" ");
@@ -138,6 +140,91 @@ const certifications = [
   },
 ];
 
+function CertFlipCard({ cert, isDark, onView }) {
+  return (
+    <FlipCard
+      width={340}
+      height={440}
+      radius={24}
+      background={isDark ? "#0b1324" : "#ffffff"}
+      color={isDark ? "#f1f5f9" : "#0f172a"}
+      shadowOpacity={isDark ? 0.5 : 0.15}
+      ariaLabel={`${cert.title} - flip for details`}
+      front={
+        <div className={`h-full w-full p-5 rounded-3xl border flex flex-col ${isDark ? cert.darkGradient : cert.lightGradient}`}>
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center shadow-md ${
+              isDark ? "bg-slate-950/90 border-slate-800" : "bg-white border-slate-200"
+            }`}>
+              {cert.icon}
+            </div>
+            <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-mono font-semibold ${
+              isDark ? "bg-slate-950/80 border-cyan-500/30 text-cyan-300" : "bg-cyan-50 border-cyan-200 text-cyan-800"
+            }`}>
+              <Calendar size={12} className="text-cyan-500" />
+              <span>{cert.date}</span>
+            </div>
+          </div>
+
+          <div className={`relative w-full h-48 rounded-2xl overflow-hidden border mb-4 ${
+            isDark ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-100"
+          }`}>
+            <img src={cert.image} alt={cert.title} draggable={false} className="w-full h-full object-cover object-center" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+            <span className={`absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-md text-[11px] font-mono border backdrop-blur-md ${cert.badgeColor}`}>
+              {cert.status}
+            </span>
+          </div>
+
+          <h3 className={`text-base font-bold leading-snug mb-1 ${isDark ? "text-white" : "text-slate-900"}`}>
+            {cert.title}
+          </h3>
+          <p className={`text-xs flex items-center gap-1.5 ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+            <Building2 size={13} className="text-cyan-500 shrink-0" />
+            <span className="line-clamp-1">{cert.organization}</span>
+          </p>
+          <span className="mt-auto text-[11px] font-mono text-cyan-500">Click or drag to flip for details &rarr;</span>
+        </div>
+      }
+      back={
+        <div className={`h-full w-full p-5 rounded-3xl border flex flex-col gap-3 ${isDark ? cert.darkGradient : cert.lightGradient}`}>
+          <div>
+            <h3 className="text-base font-bold text-cyan-500 leading-snug">{cert.title}</h3>
+            <p className={`text-xs mt-1 ${isDark ? "text-slate-400" : "text-slate-600"}`}>{cert.issuer}</p>
+          </div>
+
+          <p className={`text-xs leading-relaxed flex-1 overflow-y-auto ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+            {cert.description}
+          </p>
+
+          <div className={`text-[11px] font-mono flex items-center gap-1.5 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+            <BadgeCheck size={13} className="text-emerald-500" /> ID: {cert.certId}
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {cert.skills.map((s) => (
+              <span key={s} className={`px-2 py-0.5 rounded-lg text-[10px] font-mono border ${
+                isDark ? "bg-slate-950/80 text-slate-300 border-slate-800" : "bg-white text-slate-700 border-slate-200"
+              }`}>
+                {s}
+              </span>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            {...stopFlip}
+            onClick={(e) => { e.stopPropagation(); onView(); }}
+            className="w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer text-white bg-gradient-to-r from-cyan-500 to-indigo-600"
+          >
+            <Eye size={15} /> View Certificate
+          </button>
+        </div>
+      }
+    />
+  );
+}
+
 function Certifications() {
   const { isDark } = useTheme();
   const [selectedCert, setSelectedCert] = useState(null);
@@ -205,8 +292,8 @@ function Certifications() {
           ))}
         </div>
 
-        {/* Certifications Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        {/* Certifications Flip Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
           {filteredCerts.map((cert, index) => (
             <motion.div
               key={cert.id}
@@ -214,123 +301,9 @@ function Certifications() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: index * 0.08 }}
               viewport={{ once: true }}
-              whileHover={{ y: -6, scale: 1.015 }}
-              className={`relative rounded-3xl p-5 sm:p-6 border backdrop-blur-xl flex flex-col justify-between transition-all duration-300 group shadow-xl ${
-                isDark ? cert.darkGradient : cert.lightGradient
-              }`}
+              className="max-w-full"
             >
-              {/* Backlight glow */}
-              <div className={clsx('absolute', '-inset-0.5', 'bg-gradient-to-r', 'from-cyan-500/20', 'to-indigo-500/20', 'rounded-3xl', 'blur-xl', 'opacity-0', 'group-hover:opacity-100', 'transition-opacity', 'duration-500', 'pointer-events-none')} />
-
-              <div className="relative z-10 flex flex-col justify-between h-full">
-                <div>
-                  
-                  {/* Top Bar: Icon & Date Badge */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center shadow-md group-hover:scale-110 transition-transform ${
-                      isDark ? "bg-slate-950/90 border-slate-800" : "bg-white border-slate-200"
-                    }`}>
-                      {cert.icon}
-                    </div>
-
-                    {/* Prominent Date, Month, Year Badge */}
-                    <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-mono font-semibold ${
-                      isDark
-                        ? "bg-slate-950/80 border-cyan-500/30 text-cyan-300 shadow-inner"
-                        : "bg-cyan-50 border-cyan-200 text-cyan-800 shadow-sm"
-                    }`}>
-                      <Calendar size={12} className="text-cyan-500" />
-                      <span>{cert.date}</span>
-                    </div>
-                  </div>
-
-                  {/* Thumbnail Preview of Certificate Image */}
-                  <div
-                    onClick={() => setSelectedCert(cert)}
-                    className={`relative w-full h-44 rounded-2xl overflow-hidden border mb-4 cursor-pointer group/thumb shadow-md ${
-                      isDark ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-100"
-                    }`}
-                  >
-                    <img
-                      src={cert.image}
-                      alt={cert.title}
-                      className="w-full h-full object-cover object-center group-hover/thumb:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-60 group-hover/thumb:opacity-40 transition-opacity" />
-                    
-                    {/* Hover Overlay Button */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/thumb:opacity-100 transition-opacity bg-slate-950/40 backdrop-blur-[2px]">
-                      <span className="px-3.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg transform translate-y-2 group-hover/thumb:translate-y-0 transition-transform">
-                        <Eye size={14} />
-                        Preview Image
-                      </span>
-                    </div>
-
-                    {/* Status Badge Over Image */}
-                    <div className="absolute bottom-2.5 left-2.5">
-                      <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-mono font-medium border backdrop-blur-md ${cert.badgeColor}`}>
-                        {cert.status}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Title & Organization */}
-                  <h3 className={`text-base sm:text-lg font-bold mb-1 tracking-tight group-hover:text-cyan-400 transition-colors line-clamp-1 ${
-                    isDark ? "text-white" : "text-slate-900"
-                  }`}>
-                    {cert.title}
-                  </h3>
-
-                  <p className={`text-xs font-medium mb-3 flex items-center gap-1.5 truncate ${
-                    isDark ? "text-slate-400" : "text-slate-600"
-                  }`}>
-                    <Building2 size={13} className="text-cyan-500 flex-shrink-0" />
-                    <span className="truncate">{cert.organization}</span>
-                  </p>
-
-                  <p className={`text-xs leading-relaxed mb-4 line-clamp-2 ${
-                    isDark ? "text-slate-300" : "text-slate-600"
-                  }`}>
-                    {cert.description}
-                  </p>
-                </div>
-
-                {/* Skills tags & View Action */}
-                <div className={`pt-3 border-t flex flex-col gap-3 ${
-                  isDark ? "border-slate-800/80" : "border-slate-200/80"
-                }`}>
-                  <div className="flex flex-wrap gap-1.5">
-                    {cert.skills.slice(0, 3).map((s) => (
-                      <span
-                        key={s}
-                        className={`px-2 py-0.5 rounded-lg text-[10px] font-mono border transition-colors ${
-                          isDark
-                            ? "bg-slate-950/80 text-slate-300 border-slate-800"
-                            : "bg-slate-100 text-slate-700 border-slate-200"
-                        }`}
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* View Certificate Modal Trigger */}
-                  <motion.button
-                    onClick={() => setSelectedCert(cert)}
-                    whileHover={{ scale: 1.02, y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 border transition-all cursor-pointer shadow-sm ${
-                      isDark
-                        ? "bg-slate-950/90 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 text-white border-cyan-500/40 hover:border-transparent hover:shadow-[0_0_15px_rgba(6,182,212,0.3)]"
-                        : "bg-white hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 text-slate-800 hover:text-white border-slate-300 hover:border-transparent hover:shadow-md"
-                    }`}
-                  >
-                    <Eye size={15} className="text-cyan-500 group-hover:text-white transition-colors" />
-                    <span>View Certificate</span>
-                  </motion.button>
-                </div>
-
-              </div>
+              <CertFlipCard cert={cert} isDark={isDark} onView={() => setSelectedCert(cert)} />
             </motion.div>
           ))}
         </div>
