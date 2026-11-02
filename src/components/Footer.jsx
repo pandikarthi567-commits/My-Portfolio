@@ -29,10 +29,10 @@ function Footer() {
   ];
 
   return (
-    <footer className={`relative border-t pt-16 pb-12 overflow-hidden text-xs sm:text-sm ${
+    <footer className={`relative z-10 border-t pt-16 pb-12 overflow-hidden text-xs sm:text-sm ${
       isDark
-        ? "bg-[#02050c] border-slate-800/80 text-slate-400"
-        : "bg-slate-50 border-slate-200 text-slate-600"
+        ? "bg-[#02050c]/80 backdrop-blur-md border-slate-800/80 text-slate-400"
+        : "bg-slate-50/80 backdrop-blur-md border-slate-200 text-slate-600"
     }`}>
       {/* Background ambient lighting */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-24 bg-cyan-500/10 blur-3xl pointer-events-none" />

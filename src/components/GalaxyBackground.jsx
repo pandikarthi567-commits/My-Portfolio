@@ -1,37 +1,67 @@
-import Galaxy from "./Galaxy";
-import { useTheme } from "../context/ThemeContext";
+'use client';
 
-// Full-page animated star background. Sits behind everything (z-0),
-// never blocks clicks, and switches to dark-ink stars in light mode.
-function GalaxyBackground() {
+import { useEffect, useState } from 'react';
+import { useTheme } from '../context/ThemeContext';
+import Galaxy from './Galaxy';
+
+export default function GalaxyBackground() {
   const { isDark } = useTheme();
+  const [mounted, setMounted] = useState(() => typeof window !== 'undefined');
+  const [layers, setLayers] = useState(4);
+
+  // avoids hydration mismatch, theme is only known on the client
+  useEffect(() => {
+    setMounted(true);
+    const updateLayers = () => {
+      setLayers(window.innerWidth < 768 ? 3 : 4);
+    };
+    updateLayers();
+    window.addEventListener('resize', updateLayers);
+    return () => {
+      window.removeEventListener('resize', updateLayers);
+    };
+  }, []);
+
+  if (!mounted) return null;
+
+  const isLight = !isDark;
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+    <div
+      className={`fixed inset-0 pointer-events-none transition-colors duration-500 ${
+        isLight ? 'bg-white' : 'bg-black'
+      }`}
+      style={{
+        zIndex: 0,
+        backgroundColor: isLight ? '#ffffff' : '#000000',
+      }}
+      aria-hidden="true"
+    >
       <Galaxy
-        density={1}
-        glowIntensity={0.3}
-        flareIntensity={1}
+        key={isLight ? 'galaxy-light' : 'galaxy-dark'}
+        lightMode={isLight}
+        backgroundColor={isLight ? '#ffffff' : '#000000'}
+        transparent={false}
+        density={isLight ? 0.75 : 1}
+        glowIntensity={isLight ? 0.2 : 0.3}
+        flareIntensity={isLight ? 0.2 : 1}
         starSpeed={0.5}
-        mouseRepulsion
-        mouseInteraction
-        clickWarp={false}
-        starColors={[]}
-        hueShift={140}
-        saturation={0}
-        starSize={1}
-        twinkleIntensity={0.3}
         speed={1}
-        rotationSpeed={0.1}
-        layers={4}
+        layers={layers}
         direction="forward"
+        twinkleIntensity={0.3}
+        rotationSpeed={0.1}
+        saturation={0}
+        hueShift={140}
+        starSize={isLight ? 0.65 : 1}
+        starColors={isLight ? ['#0284c7', '#4f46e5', '#0891b2', '#7c3aed'] : []}
+        opacity={isLight ? 0.45 : 1}
+        mouseInteraction
+        mouseRepulsion
         repulsionStrength={2}
+        clickWarp
         intro
-        lightMode={!isDark}
-        dpr={1.5}
       />
     </div>
   );
 }
-
-export default GalaxyBackground;

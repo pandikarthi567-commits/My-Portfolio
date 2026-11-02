@@ -4,6 +4,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 
 import LoadingScreen from "./components/LoadingScreen";
 import CustomCursor from "./components/CustomCursor";
+import GalaxyBackground from "./components/GalaxyBackground";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -28,8 +29,9 @@ function App() {
 
   return (
     <ThemeProvider>
+      <GalaxyBackground />
       <CustomCursor />
-      <div className="relative min-h-screen bg-[#030712] text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-500">
+      <div className="relative min-h-screen bg-transparent text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-500">
         <AnimatePresence mode="wait">
           {loading && <LoadingScreen key="loader" />}
         </AnimatePresence>

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -14,7 +15,7 @@
 
   body {
     margin: 0;
-    background-color: #030712;
+    background-color: transparent;
     color: #f1f5f9;
     overflow-x: hidden;
     font-family: var(--font-sans);
@@ -36,7 +37,7 @@
 /* LIGHT THEME COMPREHENSIVE OVERRIDES                      */
 /* ========================================================= */
 html.light body {
-  background-color: #f8fafc !important;
+  background-color: transparent !important;
   color: #0f172a !important;
 }
 
@@ -51,7 +52,7 @@ html.light .bg-\[\#02050c\],
 html.light .bg-\[\#050816\]\/70,
 html.light .bg-\[\#050816\]\/80,
 html.light .bg-\[\#050816\] {
-  background-color: #f8fafc !important;
+  background-color: transparent !important;
 }
 
 /* Card surfaces */
@@ -228,7 +229,7 @@ html.light .bg-radial-gradient {
 }
 
 html.light footer {
-  background-color: #f1f5f9 !important;
+  background-color: rgba(241, 245, 249, 0.8) !important;
   border-top-color: #e2e8f0 !important;
 }
 

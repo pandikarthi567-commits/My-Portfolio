@@ -28,15 +28,16 @@ function Hero() {
   return (
     <section
       id="home"
-      className={clsx('relative', 'min-h-screen', 'flex', 'items-center', 'justify-center', 'pt-28', 'pb-16', 'sm:pt-36', 'sm:pb-24', 'px-4', 'sm:px-6', 'md:px-10', 'lg:px-16', 'overflow-hidden', 'bg-radial-gradient')}
+      className={clsx('relative', 'min-h-screen', 'flex', 'items-center', 'justify-center', 'pt-28', 'pb-16', 'sm:pt-36', 'sm:pb-24', 'px-4', 'sm:px-6', 'md:px-10', 'lg:px-16', 'overflow-hidden')}
     >
-      {/* Background ambient lighting */}
-      <div className={clsx('absolute', 'top-1/4', '-left-40', 'w-96', 'h-96', 'bg-cyan-500/15', 'rounded-full', 'blur-[140px]', 'pointer-events-none')} />
-      <div className={clsx('absolute', 'top-1/3', '-right-40', 'w-[450px]', 'h-[450px]', 'bg-indigo-600/15', 'rounded-full', 'blur-[160px]', 'pointer-events-none')} />
-      <div className={clsx('absolute', '-bottom-20', 'left-1/3', 'w-80', 'h-80', 'bg-purple-600/10', 'rounded-full', 'blur-[140px]', 'pointer-events-none')} />
-
-      {/* Grid pattern overlay */}
-      <div className={clsx('absolute', 'inset-0', 'bg-grid-pattern', 'opacity-30', 'pointer-events-none')} />
+      {/* Background ambient lighting (subtle dark mode only to keep stars visible) */}
+      {isDark && (
+        <>
+          <div className={clsx('absolute', 'top-1/4', '-left-40', 'w-96', 'h-96', 'bg-cyan-500/10', 'rounded-full', 'blur-[140px]', 'pointer-events-none')} />
+          <div className={clsx('absolute', 'top-1/3', '-right-40', 'w-[450px]', 'h-[450px]', 'bg-indigo-600/10', 'rounded-full', 'blur-[160px]', 'pointer-events-none')} />
+          <div className={clsx('absolute', '-bottom-20', 'left-1/3', 'w-80', 'h-80', 'bg-purple-600/10', 'rounded-full', 'blur-[140px]', 'pointer-events-none')} />
+        </>
+      )}
 
       <div className={clsx('relative', 'z-10', 'w-full', 'max-w-7xl', 'mx-auto')}>
         <div className={clsx('grid', 'grid-cols-1', 'lg:grid-cols-12', 'gap-12', 'lg:gap-8', 'items-center')}>
