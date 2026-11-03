@@ -80,7 +80,7 @@ const projects = [
     domain: "Full-Stack Web Development",
     summary: "Customer-facing portal of the Medical Shop platform where users sign in and work with the medicine catalogue.",
     // NOTE: add this screenshot to public/Images/ (or change the file name here)
-    image: "../assets/Medical_Shop_Client.png",
+    image: "/Images/Medical%20Shop%20Client.png",
     icon: Pill,
     description: [
       "Developed the user (client) portal of a medical shop platform, connected to a shared Node.js / MongoDB back end.",
@@ -101,7 +101,7 @@ const projects = [
     domain: "Full-Stack Web Development",
     summary: "Admin dashboard of the Medical Shop platform for managing medicines, inventory, and users.",
     // NOTE: add this screenshot to public/Images/ (or change the file name here)
-    image: "../assets/Medical_Admin.png",
+    image: "/Images/Medical%20Admin.png",
     icon: ShieldCheck,
     description: [
       "Developed a separate Admin portal for medicine and user management in the medical shop platform.",
@@ -122,7 +122,7 @@ const projects = [
     domain: "Computer Vision & Movement Analytics",
     summary: "Real-time system that tracks body landmarks from live video and estimates joint angles for movement analysis.",
     // NOTE: add this screenshot to public/Images/ (or change the file name here)
-    image: "../assets/Real.png",
+    image: "/Images/Real.png",
     icon: Activity,
     description: [
       "Developed a real-time system to track human body landmarks and estimate joint angles from live video.",
@@ -143,7 +143,7 @@ const projects = [
     domain: "Full-Stack Web Development",
     summary: "Role-based blood bank platform covering donors, blood testing, inventory, hospital requests, and blood issuance.",
     // NOTE: add this screenshot to public/Images/ (or change the file name here)
-    image: "../assets/Blood_Management.png",
+    image: "/Images/Blood%20Management.png",
     icon: Droplets,
     description: [
       "Developed a role-based blood bank platform for donor management, blood testing, inventory, hospital requests, and blood issuance.",
