@@ -16,7 +16,7 @@ import {
 import { FaReact, FaNodeJs, FaPython, FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiMongodb, SiMysql } from "react-icons/si";
 import { useTheme } from "../context/ThemeContext";
-import ResumePDF from "../assets/Resume.pdf";
+import ResumePDF from "../assets/KARTHIK RESUME.pdf";
 const ProfileImg = "/PROFILE.png";
 
 // Safe clsx helper to prevent any runtime ReferenceError

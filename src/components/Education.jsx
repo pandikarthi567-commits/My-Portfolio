@@ -17,7 +17,7 @@ const educationData = [
     degree: "Bachelor of Science in Computer Science (B.Sc Computer Science)",
     institution: "V.H.N.S.N College",
     location: "Virudhunagar, Tamil Nadu",
-    score: "76.77%",
+    score: "77.81%",
     status: "Graduating 2026",
     points: [
       "Rigorous core curriculum in Data Structures, Algorithms, DBMS, OOP, and Software Engineering principles.",

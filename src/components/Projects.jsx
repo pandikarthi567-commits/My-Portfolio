@@ -13,6 +13,10 @@ import {
   Globe,
   BrainCircuit,
   Terminal,
+  Pill,
+  Droplets,
+  Activity,
+  ShieldCheck,
 } from "lucide-react";
 import { FaGithub, FaReact, FaPython, FaNodeJs } from "react-icons/fa";
 import { SiMongodb, SiStreamlit, SiScikitlearn, SiPandas } from "react-icons/si";
@@ -31,15 +35,16 @@ const projects = [
     id: 1,
     title: "Job Portal With Resume Screening Service",
     badge: "MERN + AI / NLP",
+    period: "Dec 2025 – Apr 2026",
     categoryType: "web", // also matches "ml" due to dual nature
-    domain: "Full-Stack Web & AI Engineering",
+    domain: "Full-Stack Web & AI Development",
     summary: "Full-stack employment portal featuring automated resume screening, intelligent candidate ranking, and streamlined interview management.",
     image: "/Images/Job%20Portal.png",
     icon: Code2,
     description: [
       "Developed a full-stack MERN application automating end-to-end recruitment, applicant tracking, and scheduling.",
       "Integrated a Python NLP engine computing semantic similarity vectors to rank candidate resumes against job specifications.",
-      "Engineered secure role-based access control (JWT), in-browser resume builder with dynamic PDF export, and real-time email alerts.",
+      "Implemented secure role-based access control (JWT), in-browser resume builder with dynamic PDF export, and real-time email alerts.",
     ],
     webLanguages: ["React.js", "JavaScript (ES6+)", "Node.js", "Express.js", "MongoDB Atlas", "Tailwind CSS", "REST APIs", "JWT"],
     mlLanguages: ["Python 3", "NLP Semantic Matching", "Vector Cosine Similarity", "Automated Resume Screener"],
@@ -50,6 +55,7 @@ const projects = [
     id: 2,
     title: "Machine Learning Prediction App",
     badge: "Python & Streamlit",
+    period: "Oct 2025 – Dec 2025",
     categoryType: "ml",
     domain: "Machine Learning, Analytics & EDA",
     summary: "Interactive data science dashboard with trained ML classification algorithms, EDA pipelines, and live real-time inference.",
@@ -64,6 +70,90 @@ const projects = [
     mlLanguages: ["Python 3", "Scikit-Learn", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Classification & Regression Models"],
     github: "https://github.com/pandikarthi567-commits/Streamlit-app",
     live: "https://machine-learning-algorithms.streamlit.app/",
+  },
+  {
+    id: 3,
+    title: "Medical Shop - Client Portal",
+    badge: "MERN Stack",
+    period: "Jun 2026 – Sep 2026",
+    categoryType: "web",
+    domain: "Full-Stack Web Development",
+    summary: "Customer-facing portal of the Medical Shop platform where users sign in and work with the medicine catalogue.",
+    // NOTE: add this screenshot to public/Images/ (or change the file name here)
+    image: "src/assets/Medical Shop Client.png",
+    icon: Pill,
+    description: [
+      "Developed the user (client) portal of a medical shop platform, connected to a shared Node.js / MongoDB back end.",
+      "Implemented secure user authentication and database-driven workflows through REST APIs.",
+      "Built a responsive React interface, deployed on Vercel alongside a separate Admin portal.",
+    ],
+    webLanguages: ["React.js", "Node.js", "Express.js", "MongoDB", "REST API", "Authentication"],
+    mlLanguages: [],
+    github: "https://github.com/pandikarthi567-commits/Medical-Shop",
+    live: "https://medical-shop-client.vercel.app/",
+  },
+  {
+    id: 4,
+    title: "Medical Shop - Admin Portal",
+    badge: "MERN Stack",
+    period: "Jun 2026 – Sep 2026",
+    categoryType: "web",
+    domain: "Full-Stack Web Development",
+    summary: "Admin dashboard of the Medical Shop platform for managing medicines, inventory, and users.",
+    // NOTE: add this screenshot to public/Images/ (or change the file name here)
+    image: "src/assets/Medical Admin.png",
+    icon: ShieldCheck,
+    description: [
+      "Developed a separate Admin portal for medicine and user management in the medical shop platform.",
+      "Implemented product management and inventory operations backed by database-driven workflows.",
+      "Secured the admin area with a dedicated admin login and authentication, deployed on Vercel.",
+    ],
+    webLanguages: ["React.js", "Node.js", "Express.js", "MongoDB", "REST API", "Admin Authentication"],
+    mlLanguages: [],
+    github: "https://github.com/pandikarthi567-commits/Medical-Shop",
+    live: "https://medical-shop-admin-six.vercel.app/admin/login",
+  },
+  {
+    id: 5,
+    title: "Real-Time Biomechanical Analysis",
+    badge: "Python & Computer Vision",
+    period: "Aug 2026 – Sep 2026",
+    categoryType: "ml",
+    domain: "Computer Vision & Movement Analytics",
+    summary: "Real-time system that tracks body landmarks from live video and estimates joint angles for movement analysis.",
+    // NOTE: add this screenshot to public/Images/ (or change the file name here)
+    image: "src/assets/Real.png",
+    icon: Activity,
+    description: [
+      "Developed a real-time system to track human body landmarks and estimate joint angles from live video.",
+      "Implemented biomechanical metrics for movement analysis using pose estimation.",
+      "Added real-time FPS and inference-latency monitoring to measure and tune performance.",
+    ],
+    webLanguages: [],
+    mlLanguages: ["Python 3", "Computer Vision", "Pose Estimation", "Real-Time Video Processing", "Joint Angle Estimation"],
+    github: "https://github.com/pandikarthi567-commits/Real_time_biomechanical_analysis", // add the GitHub link here when the repo is ready
+    live: "#",
+  },
+  {
+    id: 6,
+    title: "Blood Bank Management System",
+    badge: "React + PHP + MySQL",
+    period: "Jul 2026 – Sep 2026",
+    categoryType: "web",
+    domain: "Full-Stack Web Development",
+    summary: "Role-based blood bank platform covering donors, blood testing, inventory, hospital requests, and blood issuance.",
+    // NOTE: add this screenshot to public/Images/ (or change the file name here)
+    image: "src/assets/Blood Management.png",
+    icon: Droplets,
+    description: [
+      "Developed a role-based blood bank platform for donor management, blood testing, inventory, hospital requests, and blood issuance.",
+      "Implemented blood compatibility checks and expiry tracking to keep stock safe and usable.",
+      "Built dashboards, reporting, authentication, and audit logging for every critical action.",
+    ],
+    webLanguages: ["React.js", "Vite", "Tailwind CSS", "PHP", "REST API", "MySQL"],
+    mlLanguages: [],
+    github: "https://github.com/pandikarthi567-commits/Blood-Management",
+    live: "https://bloodmanagement-123.vercel.app/login",
   },
 ];
 
@@ -80,6 +170,7 @@ function useIsNarrow(breakpoint = 768) {
 
 function ProjectFlipCard({ project, isDark, onFullView }) {
   const narrow = useIsNarrow();
+  const ProjectIcon = project.icon || Code2;
   const chip = (cls) => `px-2 py-0.5 rounded-lg text-[10.5px] font-mono border ${cls}`;
   const webCls = isDark ? "bg-cyan-950/40 text-cyan-300 border-cyan-500/30" : "bg-cyan-50 text-cyan-800 border-cyan-200";
   const mlCls = isDark ? "bg-indigo-950/40 text-indigo-300 border-indigo-500/30" : "bg-indigo-50 text-indigo-800 border-indigo-200";
@@ -108,12 +199,17 @@ function ProjectFlipCard({ project, isDark, onFullView }) {
 
           {/* screenshot + title only */}
           <div className="relative flex-1 min-h-0 bg-slate-950">
+            {/* fallback icon - visible only if the screenshot is missing */}
+            <div className="absolute inset-0 flex items-center justify-center text-cyan-500/30">
+              <ProjectIcon size={96} />
+            </div>
             <img
               src={project.image}
               alt={project.title}
               draggable={false}
               loading="lazy"
-              className={`w-full h-full ${narrow ? "object-contain" : "object-cover object-top"}`}
+              onError={(e) => { e.currentTarget.style.display = "none"; }}
+              className={`relative w-full h-full ${narrow ? "object-contain" : "object-cover object-top"}`}
             />
             <div className="absolute inset-x-0 bottom-0 px-6 pb-5 pt-20 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent">
               <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight">{project.title}</h3>
@@ -137,6 +233,11 @@ function ProjectFlipCard({ project, isDark, onFullView }) {
               <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono ${
                 isDark ? "bg-emerald-950/60 border-emerald-500/30 text-emerald-400" : "bg-emerald-50 border-emerald-200 text-emerald-700 font-semibold"
               }`}>{project.domain}</span>
+              {project.period && (
+                <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono ${
+                  isDark ? "bg-slate-900/70 border-slate-700 text-slate-300" : "bg-white border-slate-300 text-slate-600 font-semibold"
+                }`}>{project.period}</span>
+              )}
             </div>
 
             <div>
@@ -159,14 +260,16 @@ function ProjectFlipCard({ project, isDark, onFullView }) {
             narrow ? "" : `w-[300px] shrink-0 border-l pl-5 ${isDark ? "border-slate-800" : "border-slate-200"}`
           }`}>
             <div className="flex flex-col gap-3">
-              <div>
-                <span className={`inline-flex items-center gap-1 text-[11px] font-mono font-semibold mb-1.5 ${isDark ? "text-cyan-400" : "text-cyan-700"}`}>
-                  <Globe size={12} /> Web Stack
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {project.webLanguages.map((l) => <span key={l} className={chip(webCls)}>{l}</span>)}
+              {project.webLanguages?.length > 0 && (
+                <div>
+                  <span className={`inline-flex items-center gap-1 text-[11px] font-mono font-semibold mb-1.5 ${isDark ? "text-cyan-400" : "text-cyan-700"}`}>
+                    <Globe size={12} /> Web Stack
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.webLanguages.map((l) => <span key={l} className={chip(webCls)}>{l}</span>)}
+                  </div>
                 </div>
-              </div>
+              )}
               {project.mlLanguages?.length > 0 && (
                 <div>
                   <span className={`inline-flex items-center gap-1 text-[11px] font-mono font-semibold mb-1.5 ${isDark ? "text-indigo-400" : "text-indigo-700"}`}>
@@ -180,17 +283,19 @@ function ProjectFlipCard({ project, isDark, onFullView }) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                {...stopFlip}
-                className={`py-2 px-3 rounded-xl border flex items-center gap-1.5 text-xs font-semibold ${
-                  isDark ? "bg-slate-950 border-slate-700 text-white hover:border-cyan-500/50" : "bg-white border-slate-300 text-slate-800"
-                }`}
-              >
-                <FaGithub size={14} /> Source Code
-              </a>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  {...stopFlip}
+                  className={`py-2 px-3 rounded-xl border flex items-center gap-1.5 text-xs font-semibold ${
+                    isDark ? "bg-slate-950 border-slate-700 text-white hover:border-cyan-500/50" : "bg-white border-slate-300 text-slate-800"
+                  }`}
+                >
+                  <FaGithub size={14} /> Source Code
+                </a>
+              )}
               {project.live && project.live !== "#" && (
                 <a
                   href={project.live}
@@ -200,6 +305,20 @@ function ProjectFlipCard({ project, isDark, onFullView }) {
                   className="py-2 px-3 rounded-xl flex items-center gap-1.5 text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-indigo-400"
                 >
                   Live Demo <ExternalLink size={13} />
+                </a>
+              )}
+              {/* optional second live link (e.g. Admin portal) */}
+              {project.adminLive && (
+                <a
+                  href={project.adminLive}
+                  target="_blank"
+                  rel="noreferrer"
+                  {...stopFlip}
+                  className={`py-2 px-3 rounded-xl border flex items-center gap-1.5 text-xs font-semibold ${
+                    isDark ? "bg-slate-950 border-indigo-500/40 text-indigo-300 hover:border-indigo-400" : "bg-white border-indigo-300 text-indigo-700"
+                  }`}
+                >
+                  <ShieldCheck size={13} /> Admin Portal
                 </a>
               )}
               <button

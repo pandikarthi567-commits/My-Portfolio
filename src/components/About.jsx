@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { useTheme } from "../context/ThemeContext";
-import ResumePDF from "../assets/Resume.pdf";
+import ResumePDF from "../assets/KARTHIK RESUME.pdf";
 const ProfileImg = "/PROFILE.png";
 
 // Safe clsx helper to prevent any runtime ReferenceError
@@ -86,7 +86,7 @@ function About() {
           <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
             isDark ? "text-white" : "text-slate-900"
           }`}>
-            Engineering <span className={clsx('bg-gradient-to-r', 'from-cyan-400', 'to-indigo-500', 'bg-clip-text', 'text-transparent')}>With Passion</span>
+            Development <span className={clsx('bg-gradient-to-r', 'from-cyan-400', 'to-indigo-500', 'bg-clip-text', 'text-transparent')}>With Passion</span>
           </h2>
           <div className={clsx('w-20', 'h-1', 'bg-gradient-to-r', 'from-cyan-400', 'to-indigo-500', 'mx-auto', 'mt-4', 'rounded-full')} />
         </motion.div>
