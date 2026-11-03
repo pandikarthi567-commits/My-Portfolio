@@ -43,8 +43,8 @@ export default function GalaxyBackground() {
         backgroundColor={isLight ? '#ffffff' : '#000000'}
         transparent={false}
         density={isLight ? 0.75 : 1}
-        glowIntensity={isLight ? 0.2 : 0.3}
-        flareIntensity={isLight ? 0.2 : 1}
+        glowIntensity={isLight ? 0.2 : 0.22}
+        flareIntensity={isLight ? 0.2 : 0.5}
         starSpeed={0.5}
         speed={1}
         layers={layers}
@@ -53,7 +53,7 @@ export default function GalaxyBackground() {
         rotationSpeed={0.1}
         saturation={0}
         hueShift={140}
-        starSize={isLight ? 0.65 : 1}
+        starSize={isLight ? 0.65 : 0.5}
         starColors={isLight ? ['#0284c7', '#4f46e5', '#0891b2', '#7c3aed'] : []}
         opacity={isLight ? 0.45 : 1}
         mouseInteraction
