@@ -2,17 +2,14 @@ import { useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { ThemeProvider } from "./context/ThemeContext";
 
+import Global3DBackground from "./components/Global3DBackground";
+import Section3DWrapper from "./components/Section3DWrapper";
 import LoadingScreen from "./components/LoadingScreen";
-import CustomCursor from "./components/CustomCursor";
-import GalaxyBackground from "./components/GalaxyBackground";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Experience from "./components/Experience";
-import Education from "./components/Education";
-import Projects from "./components/Projects";
-import Certifications from "./components/Certifications";
+import FeaturedWork from "./components/FeaturedWork";
+import SideProjects from "./components/SideProjects";
+import Journey from "./components/Journey";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -22,16 +19,15 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 1500);
+    }, 900);
 
     return () => clearTimeout(timer);
   }, []);
 
   return (
     <ThemeProvider>
-      <GalaxyBackground />
-      <CustomCursor />
-      <div className="relative min-h-screen bg-transparent text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-500">
+      <Global3DBackground />
+      <div className="relative min-h-screen bg-transparent selection:bg-amber-400/30 selection:text-amber-200">
         <AnimatePresence mode="wait">
           {loading && <LoadingScreen key="loader" />}
         </AnimatePresence>
@@ -39,13 +35,18 @@ function App() {
         <Navbar />
         <main className="relative z-10 flex flex-col">
           <Hero />
-          <About />
-          <Skills />
-          <Experience />
-          <Education />
-          <Projects />
-          <Certifications />
-          <Contact />
+          <Section3DWrapper>
+            <FeaturedWork />
+          </Section3DWrapper>
+          <Section3DWrapper>
+            <SideProjects />
+          </Section3DWrapper>
+          <Section3DWrapper>
+            <Journey />
+          </Section3DWrapper>
+          <Section3DWrapper>
+            <Contact />
+          </Section3DWrapper>
         </main>
         <Footer />
       </div>

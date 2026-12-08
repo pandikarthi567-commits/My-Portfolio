@@ -5,17 +5,20 @@
   :root {
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-heading: 'Outfit', sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-script: 'Caveat', cursive;
     --font-mono: 'Fira Code', monospace;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    background-color: #090a0d;
   }
 
   body {
     margin: 0;
-    background-color: transparent;
+    background-color: #090a0d;
     color: #f1f5f9;
     overflow-x: hidden;
     font-family: var(--font-sans);
@@ -33,323 +36,67 @@
   }
 }
 
-/* ========================================================= */
-/* LIGHT THEME COMPREHENSIVE OVERRIDES                      */
-/* ========================================================= */
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Light mode subtle override */
+html.light,
 html.light body {
-  background-color: transparent !important;
-  color: #0f172a !important;
+  background-color: #f8fafc;
+  color: #0f172a;
 }
 
-html.light section,
-html.light main {
-  background-color: transparent !important;
+/* 3D Perspective utilities for Flipping Notebook & Business Card */
+.perspective-1200 {
+  perspective: 1200px;
 }
 
-/* Base dark container background overrides */
-html.light .bg-\[\#030712\],
-html.light .bg-\[\#02050c\],
-html.light .bg-\[\#050816\]\/70,
-html.light .bg-\[\#050816\]\/80,
-html.light .bg-\[\#050816\] {
-  background-color: transparent !important;
+.preserve-3d {
+  transform-style: preserve-3d;
 }
 
-/* Card surfaces */
-html.light .bg-slate-900\/60,
-html.light .bg-slate-900\/70,
-html.light .bg-slate-900\/80,
-html.light .bg-slate-900,
-html.light .bg-\[\#0b0f19\],
-html.light .bg-\[\#0b0f19\]\/95,
-html.light .bg-\[\#0e1628\],
-html.light .bg-\[\#0e1628\]\/90,
-html.light .bg-\[\#070b14\],
-html.light .bg-\[\#070b14\]\/90 {
-  background: #ffffff !important;
-  border-color: #e2e8f0 !important;
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02) !important;
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-/* Domain and Specialty Cards in Light Mode */
-html.light .bg-gradient-to-br,
-html.light .bg-gradient-to-b {
-  background-color: #ffffff;
+.rotate-y-180 {
+  transform: rotateY(180deg);
 }
 
-html.light .from-cyan-500\/15.via-slate-900\/90.to-slate-950\/90 {
-  background: linear-gradient(135deg, rgba(224, 242, 254, 0.5) 0%, #ffffff 100%) !important;
-  border-color: #bae6fd !important;
-}
-
-html.light .from-indigo-500\/15.via-slate-900\/90.to-slate-950\/90 {
-  background: linear-gradient(135deg, rgba(224, 231, 255, 0.5) 0%, #ffffff 100%) !important;
-  border-color: #c7d2fe !important;
-}
-
-html.light .from-emerald-500\/15.via-slate-900\/90.to-slate-950\/90 {
-  background: linear-gradient(135deg, rgba(209, 250, 229, 0.5) 0%, #ffffff 100%) !important;
-  border-color: #a7f3d0 !important;
-}
-
-html.light .from-amber-500\/15.via-slate-900\/90.to-slate-950\/90 {
-  background: linear-gradient(135deg, rgba(254, 243, 199, 0.5) 0%, #ffffff 100%) !important;
-  border-color: #fde68a !important;
-}
-
-/* Certifications Gradients in Light Mode */
-html.light .from-yellow-500\/15,
-html.light .from-yellow-500\/20 {
-  background: linear-gradient(180deg, rgba(254, 243, 199, 0.5) 0%, #ffffff 100%) !important;
-  border-color: #fde68a !important;
-}
-
-html.light .from-blue-500\/15,
-html.light .from-blue-500\/20 {
-  background: linear-gradient(180deg, rgba(219, 234, 254, 0.5) 0%, #ffffff 100%) !important;
-  border-color: #bfdbfe !important;
-}
-
-html.light .from-purple-500\/15,
-html.light .from-purple-500\/20 {
-  background: linear-gradient(180deg, rgba(243, 232, 255, 0.5) 0%, #ffffff 100%) !important;
-  border-color: #e9d5ff !important;
-}
-
-/* Project Visual Preview Frames in Light Mode */
-html.light .from-cyan-900\/40,
-html.light .from-indigo-900\/40 {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #eef2ff 100%) !important;
-  border-color: #e2e8f0 !important;
-}
-
-/* Inner pill boxes and sub-containers */
-html.light .bg-slate-950,
-html.light .bg-slate-950\/90,
-html.light .bg-slate-950\/80,
-html.light .bg-slate-950\/60,
-html.light .bg-slate-950\/50,
-html.light .bg-slate-950\/40 {
-  background-color: #f8fafc !important;
-  border-color: #e2e8f0 !important;
-}
-
-/* Primary and secondary text in light mode */
-html.light .text-white {
-  color: #0f172a !important;
-}
-
-html.light .text-slate-100,
-html.light .text-slate-200 {
-  color: #1e293b !important;
-}
-
-html.light .text-slate-300 {
-  color: #334155 !important;
-}
-
-html.light .text-slate-400 {
-  color: #64748b !important;
-}
-
-html.light .text-slate-500 {
-  color: #94a3b8 !important;
-}
-
-/* Borders */
-html.light .border-slate-800,
-html.light .border-slate-800\/80,
-html.light .border-slate-800\/90,
-html.light .border-slate-700,
-html.light .border-slate-700\/80,
-html.light .border-slate-700\/60,
-html.light .border-slate-700\/40 {
-  border-color: #e2e8f0 !important;
-}
-
-/* Header & Nav in Light mode */
-html.light header {
-  border-bottom-color: #e2e8f0 !important;
-}
-
-html.light header.bg-\[\#030712\]\/85 {
-  background-color: rgba(255, 255, 255, 0.88) !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
-}
-
-html.light nav.bg-\[\#0b0f19\]\/80 {
-  background-color: rgba(241, 245, 249, 0.95) !important;
-  border-color: #cbd5e1 !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
-}
-
-/* Badges and tags in light mode */
-html.light .bg-cyan-950\/60,
-html.light .bg-cyan-950\/90 {
-  background-color: #e0f2fe !important;
-  border-color: #7dd3fc !important;
-  color: #0284c7 !important;
-}
-
-html.light .bg-indigo-950\/60 {
-  background-color: #e0e7ff !important;
-  border-color: #a5b4fc !important;
-  color: #4f46e5 !important;
-}
-
-html.light .bg-emerald-950\/60 {
-  background-color: #d1fae5 !important;
-  border-color: #6ee7b7 !important;
-  color: #059669 !important;
-}
-
-/* Form Inputs in light mode */
-html.light input,
-html.light textarea {
-  background-color: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
-}
-
-html.light input::placeholder,
-html.light textarea::placeholder {
-  color: #94a3b8 !important;
-}
-
-/* Grid & radial backgrounds in light mode */
-html.light .bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-}
-
-html.light .bg-radial-gradient {
-  background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.12) 0%, rgba(99, 102, 241, 0.06) 50%, transparent 80%);
-}
-
-html.light footer {
-  background-color: rgba(241, 245, 249, 0.8) !important;
-  border-top-color: #e2e8f0 !important;
-}
-
-/* ========================================================= */
-/* BASE UTILITIES & ANIMATIONS                              */
-/* ========================================================= */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-}
-
-.bg-radial-gradient {
-  background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.15) 0%, rgba(99, 102, 241, 0.05) 50%, transparent 80%);
-}
-
-/* Glassmorphism Classes */
-.glass-panel {
-  background: rgba(11, 15, 25, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.glass-panel-hover:hover {
-  background: rgba(15, 23, 42, 0.85);
-  border-color: rgba(34, 211, 238, 0.3);
-  box-shadow: 0 10px 30px -10px rgba(34, 211, 238, 0.15);
-}
-
-/* Custom Scrollbar */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #030712;
+  background: #090a0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
 }
 
 html.light ::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #06b6d4, #6366f1);
-  border-radius: 9999px;
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #22d3ee, #818cf8);
-}
-
-/* Glowing text animation */
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
-
-.animate-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
-}
-
-/* Button Shimmer, Pulse & Interactive Animations */
-@keyframes shimmerWave {
-  0% {
-    transform: translateX(-150%) skewX(-20deg);
-  }
-  50%, 100% {
-    transform: translateX(250%) skewX(-20deg);
-  }
-}
-
-.animate-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.animate-shimmer::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.35),
-    transparent
-  );
-  animation: shimmerWave 3s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes btnPulse {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(6, 182, 212, 0.35), 0 0 30px rgba(6, 182, 212, 0.15);
-  }
-  50% {
-    box-shadow: 0 0 28px rgba(6, 182, 212, 0.7), 0 0 50px rgba(99, 102, 241, 0.35);
-  }
-}
-
-.btn-glow-pulse {
-  animation: btnPulse 3s ease-in-out infinite;
-}
-
-/* Floating card idle animation */
-@keyframes cardFloat {
+@keyframes floatSlow {
   0%, 100% {
     transform: translateY(0px);
   }
@@ -358,66 +105,6 @@ html.light ::-webkit-scrollbar-track {
   }
 }
 
-.animate-float {
-  animation: cardFloat 6s ease-in-out infinite;
-}
-
-/* Gradient border rotation animation */
-@keyframes borderRotate {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animated-gradient-border {
-  background-size: 200% 200%;
-  animation: borderRotate 4s ease infinite;
-}
-
-/* Card interactive glow hover */
-.card-hover-interactive {
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-}
-
-.card-hover-interactive:hover {
-  transform: translateY(-8px) scale(1.015);
-}
-
-/* Shiny button hover effect */
-.btn-interactive {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.btn-interactive::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: width 0.6s ease, height 0.6s ease;
-  pointer-events: none;
-}
-
-.btn-interactive:hover::before {
-  width: 300%;
-  height: 300%;
-}
-
-/* Custom Interactive Cursor Styling */
-@media (hover: hover) and (pointer: fine) {
-  a, button, [role="button"], input, textarea, select, .cursor-pointer {
-    cursor: pointer;
-  }
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
 }
