@@ -1,161 +1,319 @@
-import { lazy, Suspense, useState } from "react";
-import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, Mail, MapPin, Menu, Pause, Play, X } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { CERTIFICATIONS, FEATURED_WORK, JOURNEY_MILESTONES, PROFILE, SIDE_PROJECTS, SKILL_NOTEBOOK_PAGES } from "./data/portfolioData";
-import ProjectTilt from "./components/ProjectTilt";
-import Section3DWrapper from "./components/Section3DWrapper";
+import { ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
+import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { FEATURED_WORK, PROFILE, SIDE_PROJECTS, SKILL_NOTEBOOK_PAGES } from "./data/portfolioData";
+import { CERTIFICATE_DETAILS, EDUCATION_HISTORY, PRACTICE_AREAS, PROJECT_DETAILS, SKILL_DETAILS, WORK_HISTORY } from "./data/portfolioDetails";
 import resume from "./assets/KARTHIK RESUME.pdf";
 import portrait from "./assets/profile.jpg";
-import "./landscape.css";
+import "./portfolio.css";
 
-const LandscapeScene = lazy(() => import("./components/LandscapeScene"));
-const heroFilm = import.meta.env.VITE_HIGGSFIELD_HERO_VIDEO;
-const navigation = [["Work", "#work"], ["About", "#about"], ["Experience", "#experience"]];
+const navigation = [["Home", "#top"], ["About", "#about"], ["Résumé", "#experience"], ["Portfolio", "#work"], ["Contact", "#contact"]];
+const phoneHref = `tel:${PROFILE.phone.replaceAll(" ", "")}`;
+const emailHref = `mailto:${PROFILE.email}`;
 
-function Brand() {
-  return <a href="#top" className="brand"><span className="brand-icon" aria-hidden="true">K<span>.</span></span> Karthik<span className="brand-period">.</span></a>;
-}
-
-function Header() {
-  const [open, setOpen] = useState(false);
+function PanelNav({ current }) {
   return (
-    <header className="shell site-header">
-      <Brand />
-      <button type="button" className="menu-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
-        {open ? <X /> : <Menu />}
-      </button>
-      <nav id="site-nav" aria-label="Main navigation" className={open ? "site-nav open" : "site-nav"} onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
-        {navigation.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-        <a href="#contact" className="nav-contact" onClick={() => setOpen(false)}>Let’s talk <ArrowUpRight size={15} /></a>
+    <header className="panel-nav">
+      <nav aria-label="Main navigation">
+        {navigation.map(([label, href]) => (
+          <a key={href} href={href} aria-current={label === current ? "page" : undefined}>{label}</a>
+        ))}
       </nav>
+      <a className="panel-phone" aria-label={`Call ${PROFILE.phone}`} href={phoneHref}>
+        <Phone size={13} aria-hidden="true" /> <span>{PROFILE.phone}</span>
+      </a>
     </header>
   );
 }
 
-function Hero() {
-  const reduceMotion = useReducedMotion();
-  const [active, setActive] = useState(-1);
-  const [playing, setPlaying] = useState(true);
-  const [showFilm, setShowFilm] = useState(false);
-  const [filmFailed, setFilmFailed] = useState(false);
-  const project = FEATURED_WORK[active];
+function SocialLinks() {
   return (
-    <section className="hero landscape-hero" aria-labelledby="hero-title">
-      <div className="shell hero-inner">
-        <motion.div className="hero-copy" initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.65 }}>
-          <p className="availability"><span /> Available for work</p>
-          <h1 id="hero-title">Karthik P<span>.</span></h1>
-          <p className="hero-role">Full-Stack & Software Developer</p>
-          <p className="hero-description">I build web applications, enterprise .NET software, and Python tools for machine learning.</p>
-          <div className="flex flex-wrap items-center gap-3">
-            <a className="button primary" href="#work">Explore my work <ArrowDown size={17} /></a>
-            <a className="button secondary" href={resume} target="_blank" rel="noreferrer">Résumé <ArrowDownToLine size={17} /></a>
-          </div>
-        </motion.div>
-        <div className="landscape-art">
-          <div className="landscape-fallback" aria-hidden="true"><i /><i /><i /></div>
-          {showFilm && !reduceMotion ? (
-            <video className="landscape-film" src={heroFilm} autoPlay loop playsInline muted aria-hidden="true" onError={() => { setFilmFailed(true); setShowFilm(false); }} />
-          ) : (
-            <Suspense fallback={null}><LandscapeScene active={active} playing={playing} /></Suspense>
-          )}
-          <div className="hero-shade" aria-hidden="true" />
+    <div className="social-links">
+      <a href={PROFILE.github} aria-label="GitHub" target="_blank" rel="noreferrer"><FaGithub /></a>
+      <a href={PROFILE.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer"><FaLinkedin /></a>
+      <a href={PROFILE.whatsapp} aria-label="WhatsApp" target="_blank" rel="noreferrer"><FaWhatsapp /></a>
+      <a href={emailHref} aria-label="Email"><Mail size={18} /></a>
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="frame cover" id="top" aria-labelledby="hero-title">
+      <PanelNav current="Home" />
+      <div className="cover-copy">
+        <h1 id="hero-title">Karthik <strong>P</strong></h1>
+        <p>{PROFILE.role}</p>
+        <div className="hero-intro">{PROFILE.tagline}</div>
+        <div className="cover-actions">
+          <a href="#experience">Résumé</a>
+          <a href="#work">Portfolio</a>
         </div>
-        <div className="scene-console">
-          <div className="scene-panel" aria-live="polite">
-            <p className="eyebrow">Featured projects</p>
-            {project ? <a className="scene-project" href={`#project-${project.id}`}>{project.title} <ArrowUpRight size={17} /></a> : <p className="scene-hint">Select a project to explore the scene.</p>}
-          </div>
-          <div className="scene-controls">
-            {FEATURED_WORK.map((item, index) => (
-              <button type="button" key={item.id} className="scene-select" onClick={() => { setShowFilm(false); setActive(active === index ? -1 : index); }} aria-pressed={active === index} aria-label={item.title}>
-                <span style={{ "--project-color": ["#b099ff", "#63efd1", "#ffa1db"][index] }} />0{index + 1}
-              </button>
-            ))}
-            {!reduceMotion && <button type="button" className="scene-icon" aria-label={playing ? "Pause scene" : "Play scene"} onClick={() => { setShowFilm(false); setPlaying(!playing); }}>{playing ? <Pause size={16} /> : <Play size={16} />}</button>}
-            {heroFilm && !filmFailed && !reduceMotion && <button type="button" className="scene-select" aria-pressed={showFilm} onClick={() => setShowFilm(!showFilm)}>Film</button>}
-          </div>
+      </div>
+      <SocialLinks />
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section className="frame about-panel" id="about" aria-labelledby="about-title">
+      <PanelNav current="About" />
+      <img className="about-portrait" src={portrait} alt="Karthik P" loading="lazy" />
+      <div className="about-copy">
+        <h2 className="panel-title" id="about-title">About</h2>
+        <a href={emailHref}>{PROFILE.email}</a>
+        <div className="about-details">
+          <p>{PROFILE.summary}</p>
+          <p className="about-history">I earned a B.Sc in Computer Science at V.H.N.S.N College. At NavaNala Technologies, I develop Windows applications with C#, .NET, and Oracle SQL. During my internship at DCE Technology, I built MERN applications and integrated Python NLP for recruitment automation.</p>
+          <h3>Core technologies</h3>
+          <Tags items={PROFILE.coreStack} />
+          <details className="detail-disclosure">
+            <summary>Areas of expertise</summary>
+            {PRACTICE_AREAS.map(({ title, desc }) => <div key={title}><h3>{title}</h3><p>{desc}</p></div>)}
+          </details>
         </div>
+        <div className="about-location"><MapPin size={15} aria-hidden="true" /> {PROFILE.location}</div>
       </div>
     </section>
   );
 }
 
-function Tags({ items }) {
-  return <ul className="flex flex-wrap gap-2" aria-label="Technologies">{items.map((item) => <li className="tag" key={item}>{item}</li>)}</ul>;
+function SkillGroup({ group }) {
+  return (
+    <div className="resume-group">
+      <h3>{group.pageTitle}</h3>
+      <ul className="skill-list">
+        {group.items.map(({ name, level }) => (
+          <li key={name}>
+            <span>{name}</span>
+            <meter min="0" max="100" value={level} aria-label={name} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function DetailList({ items }) {
+  return <ul className="detail-list">{items.map((item) => <li key={item}>{item}</li>)}</ul>;
+}
+
+function History({ entries }) {
+  return (
+    <ul className="history-list">
+      {entries.map(({ role, degree, company, institution, location, period, type, badge, score, status, points, tech }) => (
+        <li key={role ?? degree}>
+          <h4>{role ?? degree}</h4>
+          <p>{company ?? institution} · {location}</p>
+          <p>{period} · {type ?? status}{score && ` · ${score}`}</p>
+          <details className="detail-disclosure">
+            <summary>{badge ?? "Coursework and activities"}</summary>
+            <DetailList items={points} />
+            {tech && <Tags items={tech} />}
+          </details>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Resume() {
+  const reduceMotion = useReducedMotion();
+  const [frontend, backend, analytics, tools] = SKILL_NOTEBOOK_PAGES;
+  return (
+    <section className="frame resume-panel" id="experience" aria-labelledby="resume-title">
+      <PanelNav current="Résumé" />
+      <div className="panel-content">
+        <div className="panel-heading">
+          <h2 className="panel-title" id="resume-title">Résumé</h2>
+          <div className="resume-actions">
+            <a className="text-link" href="#skills">Skills</a>
+            <a className="text-link" href="#education">Education</a>
+            <a className="text-link" href="#certifications">Certifications</a>
+            <a className="text-link" href={resume} download><Download size={15} /> Download PDF</a>
+          </div>
+        </div>
+        <div className="resume-columns">
+          <div><SkillGroup group={frontend} /><SkillGroup group={backend} /></div>
+          <div>
+            <div className="resume-group"><h3>Experience</h3><History entries={WORK_HISTORY} /></div>
+            <div className="resume-group" id="education"><h3>Education</h3><History entries={EDUCATION_HISTORY} /></div>
+          </div>
+          <div>
+            <SkillGroup group={analytics} /><SkillGroup group={tools} />
+          </div>
+        </div>
+        <section className="certifications" id="skills" aria-labelledby="skills-title">
+          <h3 className="subheading" id="skills-title">Skills and tools</h3>
+          <div className="skill-detail-grid">
+            {SKILL_DETAILS.map(({ name, items }) => (
+              <details className="detail-disclosure detail-card" key={name}>
+                <summary>{name}</summary>
+                <dl className="skill-details">
+                  {items.map(({ name: skill, level, tag, points }) => (
+                    <div key={skill}>
+                      <dt>{skill}</dt>
+                      <dd>{level} · {tag}{points.length > 0 && <DetailList items={points} />}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            ))}
+          </div>
+        </section>
+        <section className="certifications" id="certifications" aria-labelledby="certifications-title">
+          <h3 className="subheading" id="certifications-title">Certifications & achievements</h3>
+          <ul className="certificate-grid">
+            {CERTIFICATE_DETAILS.map(({ id, title, issuer, organization, date, status, image, certId, description, skills }, index) => (
+              <motion.li
+                className="certificate-card"
+                key={id}
+                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: reduceMotion ? 0 : 0.4, delay: reduceMotion ? 0 : (index % 3) * 0.08 }}
+              >
+                <div className="certificate-preview">
+                  <img src={image} alt={`Certificate preview for ${title}`} loading="lazy" decoding="async" />
+                </div>
+                <div className="certificate-content">
+                  <h4>{title}</h4>
+                  <p>{issuer}</p>
+                  <p>{organization}</p>
+                  <p>{date} · {status}</p>
+                  <p>Certificate ID {certId}</p>
+                  <p className="detail-description">{description}</p>
+                  <Tags items={skills} label="Certificate topics" />
+                  <a className="text-link" href={image} target="_blank" rel="noreferrer" aria-label={`View certificate for ${title}`}>
+                    View certificate <ArrowUpRight size={15} />
+                  </a>
+                </div>
+              </motion.li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </section>
+  );
+}
+
+function Tags({ items, label = "Technologies" }) {
+  return <ul className="flex flex-wrap gap-2" aria-label={label}>{items.map((item) => <li className="tag" key={item}>{item}</li>)}</ul>;
 }
 
 function ProjectCard({ project }) {
   const title = project.title ?? project.name;
+  const details = PROJECT_DETAILS[project.image];
   return (
-    <Section3DWrapper className="project-reveal">
-      <ProjectTilt>
-      <article className="project-card" id={`project-${project.id}`}>
-        <div className="project-image"><img src={project.image} alt={`Screenshot of ${title}`} loading="lazy" /></div>
-        <div className="project-info">
-          <p className="eyebrow">{project.eyebrow ?? project.badge}</p>
-          <h3>{title}</h3>
-          <p className="project-summary">{project.solution ?? project.summary}</p>
-          <Tags items={project.stack} />
-          <div className="project-links">
-            <a href={project.github} target="_blank" rel="noreferrer" aria-label={`View source for ${title}`}><FaGithub size={17} /> Source</a>
-            {project.live && project.live !== "#" && <a href={project.live} target="_blank" rel="noreferrer" aria-label={`Open live demo for ${title}`}>Live demo <ArrowUpRight size={16} /></a>}
-          </div>
+    <article className="project-card" id={`project-${project.id}`}>
+      <div className="project-image"><img src={project.image} alt={`Screenshot of ${title}`} loading="lazy" /></div>
+      <div className="project-info">
+        <p className="eyebrow">{project.eyebrow ?? project.badge}</p>
+        <h3>{title}</h3>
+        <p className="project-period">{project.period}</p>
+        <p className="project-summary">{project.solution ?? project.summary}</p>
+        <Tags items={project.stack} />
+        {details && <details className="detail-disclosure">
+          <summary>Project details</summary>
+          <p>{details.domain}</p>
+          {project.problem && <p>{project.problem}</p>}
+          <DetailList items={details.description} />
+          <Tags items={details.technologies} />
+          {project.metrics && <dl className="project-metrics">
+            {project.metrics.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>}
+          {project.terminalLines && <pre className="project-terminal">{project.terminalLines.map(({ prompt, output }) => `> ${prompt}\n${output}`).join("\n\n")}</pre>}
+        </details>}
+        <div className="project-links">
+          <a href={project.github} target="_blank" rel="noreferrer" aria-label={`View source for ${title}`}><FaGithub size={17} /> Source</a>
+          {project.live && project.live !== "#" && <a href={project.live} target="_blank" rel="noreferrer" aria-label={`Open live demo for ${title}`}>Live demo <ArrowUpRight size={16} /></a>}
         </div>
-      </article>
-      </ProjectTilt>
-    </Section3DWrapper>
+      </div>
+    </article>
+  );
+}
+
+
+function Work() {
+  return (
+    <section className="frame work-panel" id="work" aria-labelledby="work-title">
+      <PanelNav current="Portfolio" />
+      <div className="panel-content">
+        <div className="panel-heading">
+          <h2 className="panel-title" id="work-title">Portfolio</h2>
+          <a className="text-link" href={PROFILE.github} target="_blank" rel="noreferrer">View GitHub <ArrowUpRight size={16} /></a>
+        </div>
+        <div className="project-grid">{FEATURED_WORK.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
+        <h3 className="subheading">Side projects</h3>
+        <div className="project-grid">{SIDE_PROJECTS.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  function openEmailDraft(event) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(`Portfolio inquiry from ${fields.get("name")}`);
+    const body = encodeURIComponent(`Name: ${fields.get("name")}\nEmail: ${fields.get("email")}\n\n${fields.get("message")}`);
+    window.location.href = `${emailHref}?subject=${subject}&body=${body}`;
+  }
+
+  return (
+    <section className="frame contact-page" id="contact" aria-labelledby="contact-title">
+      <PanelNav current="Contact" />
+      <div className="panel-content">
+        <h2 className="panel-title" id="contact-title">Contact</h2>
+        <p className="contact-availability">{PROFILE.availability}</p>
+        <div className="contact-grid">
+          <a href={emailHref}><Mail size={20} /><span>Email<small>{PROFILE.email}</small></span></a>
+          <a href={phoneHref}><Phone size={20} /><span>Phone<small>{PROFILE.phone}</small></span></a>
+          <a href={PROFILE.whatsapp} target="_blank" rel="noreferrer"><FaWhatsapp size={20} /><span>WhatsApp<small>Message Karthik</small></span></a>
+          <div><MapPin size={20} /><span>Location<small>{PROFILE.location}</small></span></div>
+        </div>
+        <div className="contact-profiles">
+          <a href={PROFILE.github} target="_blank" rel="noreferrer"><FaGithub /> GitHub <ArrowUpRight size={15} /></a>
+          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer"><FaLinkedin /> LinkedIn <ArrowUpRight size={15} /></a>
+        </div>
+        <form className="contact-form" onSubmit={openEmailDraft} aria-labelledby="message-title">
+          <h3 className="subheading" id="message-title">Send a message</h3>
+          <label>Name<input name="name" autoComplete="name" required /></label>
+          <label>Email<input name="email" type="email" autoComplete="email" required /></label>
+          <label>Message<textarea name="message" rows={5} required /></label>
+          <button type="submit">Open email draft <ArrowUpRight size={15} /></button>
+        </form>
+      </div>
+    </section>
   );
 }
 
 export default function App() {
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   return (
-    <div id="top">
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header />
-      <main id="main-content">
-        <Section3DWrapper><Hero /></Section3DWrapper>
-        <div className="stack-strip">
-          <div className="shell stack-inner"><span className="eyebrow">Core stack</span><ul>{PROFILE.coreStack.map((item) => <li key={item}>{item}</li>)}</ul></div>
-        </div>
-        <section className="shell section" id="work">
-          <Section3DWrapper><div className="section-heading"><div><p className="eyebrow">Portfolio</p><h2>Selected work<span>.</span></h2></div><a className="text-link" href={PROFILE.github} target="_blank" rel="noreferrer">View GitHub <ArrowUpRight size={17} /></a></div></Section3DWrapper>
-          <div className="project-grid">{FEATURED_WORK.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
-          <Section3DWrapper><h3 className="subheading">Side projects</h3></Section3DWrapper>
-          <div className="project-grid">{SIDE_PROJECTS.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
-        </section>
-        <section className="shell section about" id="about">
-          <Section3DWrapper><div className="about-intro">
-            <img src={portrait} alt="Karthik P" loading="lazy" />
-            <div><p className="eyebrow">About me</p><h2>Hi, I’m Karthik<span>.</span></h2><p className="body-copy">{PROFILE.summary}</p><p className="location"><MapPin size={16} /> {PROFILE.location}</p></div>
-          </div></Section3DWrapper>
-          <div className="skills-grid">
-            {SKILL_NOTEBOOK_PAGES.map(({ pageTitle, items }) => <Section3DWrapper key={pageTitle}><div className="skill-card"><h3>{pageTitle}</h3><Tags items={items.map(({ name }) => name)} /></div></Section3DWrapper>)}
-          </div>
-        </section>
-        <section className="shell section" id="experience">
-          <Section3DWrapper><div className="section-heading"><div><p className="eyebrow">Career & education</p><h2>My journey<span>.</span></h2></div></div></Section3DWrapper>
-          <div className="timeline">
-            {[...JOURNEY_MILESTONES].reverse().map((step) => <Section3DWrapper key={step.year}><article><time>{step.year}</time><div><h3>{step.role}</h3><p className="place">{step.place}</p><p className="body-copy">{step.summary}</p></div></article></Section3DWrapper>)}
-          </div>
-          <Section3DWrapper><h3 className="subheading">Certifications</h3></Section3DWrapper>
-          <div className="certificate-grid">{CERTIFICATIONS.map((certificate) => <Section3DWrapper key={certificate.id}><a href={certificate.image} target="_blank" rel="noreferrer"><span>{certificate.title}<small>{certificate.issuer} · {certificate.status}</small></span><ArrowUpRight size={17} /></a></Section3DWrapper>)}</div>
-        </section>
-        <section className="shell section" id="contact">
-          <Section3DWrapper><div className="contact-panel">
-            <div><p className="eyebrow">Get in touch</p><h2>Let’s work together<span>.</span></h2><p className="body-copy">{PROFILE.email}</p></div>
-            <a className="button primary" href={`mailto:${PROFILE.email}`}><Mail size={17} /> Email me <ArrowRight size={17} /></a>
-          </div>
-          </Section3DWrapper>
-          <Section3DWrapper><div className="contact-links">
-            <a href={PROFILE.github} target="_blank" rel="noreferrer"><FaGithub size={17} /> GitHub</a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer"><FaLinkedin size={17} /> LinkedIn</a>
-            <a href={PROFILE.whatsapp} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={16} /></a>
-          </div></Section3DWrapper>
-        </section>
+    <div className="portfolio">
+      <a className="skip-link" href="#main-content" onClick={(event) => {
+        event.preventDefault();
+        document.getElementById("main-content").focus();
+      }}>Skip to content</a>
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <About />
+        <Resume />
+        <Work />
+        <Contact />
       </main>
-      <footer className="footer"><div className="shell"><Brand /><small>© {new Date().getFullYear()} Karthik P</small><a href="#top">Back to top ↑</a></div></footer>
+      <footer className="portfolio-footer">
+        <div><p>© {new Date().getFullYear()} {PROFILE.name}</p><a href={emailHref}>{PROFILE.email}</a></div>
+        <SocialLinks />
+        <a href="#contact">Contact</a>
+      </footer>
     </div>
   );
 }
