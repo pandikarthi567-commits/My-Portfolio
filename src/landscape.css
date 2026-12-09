@@ -1,0 +1,48 @@
+.landscape-hero { position: relative; isolation: isolate; min-height: clamp(600px, calc(100svh - 82px), 870px); overflow: hidden; display: grid; align-items: stretch; background: #110e20; }
+.landscape-art, .landscape-canvas, .landscape-film, .hero-shade { position: absolute; inset: 0; }
+.landscape-art { pointer-events: auto; background: radial-gradient(ellipse at 73% 38%, #50325b, transparent 56%), linear-gradient(180deg,#110e23,#302442 53%,#1b142e 68%,#0d0b15); }
+.landscape-canvas canvas { display: block; width: 100%; height: 100%; }
+.landscape-film { width: 100%; height: 100%; object-fit: cover; }
+.hero-shade { background: linear-gradient(90deg,#100d1bf5 1%,#110e1be0 18%,#110e1b4d 49%,transparent 68%), linear-gradient(0deg,#0d0b15 0%,transparent 35%); pointer-events: none; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 0.85fr);
+  align-items: center;
+  gap: 26px;
+  pointer-events: none;
+}
+.landscape-hero .hero-copy, .scene-console { position: relative; z-index: 1; }
+.hero-inner a, .hero-inner button { pointer-events: auto; }
+.landscape-hero h1 { font-size: clamp(56px, 8.8vw, 132px); margin: 21px 0 17px; white-space: nowrap; letter-spacing: -.093em; }
+.landscape-hero h1 span { display: inline; color: var(--accent); }
+.landscape-hero .hero-description { max-width: 325px; margin-bottom: 25px; }
+.landscape-hero .secondary { background: #161225ab; }
+.scene-console { align-self: end; justify-self: end; width: min(355px,100%); margin-bottom: 34px; border: 1px solid #6a578365; border-radius: 11px; background: #110e1fe0; backdrop-filter: blur(12px); }
+.scene-panel { padding: 13px 15px 10px; min-height: 72px; }
+.scene-hint, .scene-project { font-size: 13px; color: var(--muted); margin-top: 5px; }
+.scene-project { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--ink); font-weight: 650; }
+.scene-project svg { flex-shrink: 0; color: var(--accent); }
+.scene-project:hover { color: var(--accent); }
+.scene-controls { display: flex; flex-wrap: wrap; gap: 5px; padding: 6px; border-top: 1px solid var(--line); }
+.scene-select, .scene-icon { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 6px; min-height: 38px; min-width: 44px; padding-inline: 10px; color: var(--muted); font: 500 12px var(--mono); }
+.scene-select span { width: 7px; height: 7px; background: var(--project-color); border-radius: 50%; }
+.scene-select[aria-pressed="true"], .scene-select:hover, .scene-icon:hover { color: var(--ink); background: #302544; }
+.scene-icon { margin-left: auto; }
+.landscape-fallback { position: absolute; inset: 0; overflow: hidden; }
+.landscape-art:has(.scene-loaded, video) .landscape-fallback { visibility: hidden; }
+.landscape-fallback i { display: block; position: absolute; left: 69%; top: 47%; translate: -50% -50%; }
+.landscape-fallback i:first-child { width: clamp(94px,19vw,240px); aspect-ratio: .68; clip-path: polygon(51% 0,94% 29%,92% 69%,50% 100%,7% 68%,14% 27%); background: conic-gradient(from 21deg at 48% 51%, #e8d7ff,#a27be8,#483073,#a99df6,#5c94a3,#e8d7ff); }
+.landscape-fallback i:nth-child(2), .landscape-fallback i:nth-child(3) { width: clamp(180px,33vw,500px); aspect-ratio: 2.2; border: 1px solid #bc9cff9c; border-radius: 50%; rotate: -21deg; }
+.landscape-fallback i:nth-child(3) { top: 70%; rotate: 0deg; border-color: #8df6dc69; box-shadow: 0 0 13px #b59dff63, inset 0 0 18px #b59dff41; }
+
+@media (max-width: 760px) {
+  .landscape-hero { min-height: 0; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .landscape-hero .hero-copy { padding: 30px 0 18px; }
+  .landscape-hero h1 { font-size: clamp(42px, 12.8vw, 90px); margin: 16px 0 12px; }
+  .landscape-hero .hero-description { margin: 7px 0 17px; }
+  .landscape-art { position: relative; inset: auto; width: 100%; height: clamp(240px, 70vw, 405px); border-radius: 12px 12px 0 0; overflow: hidden; }
+  .hero-shade { background: linear-gradient(0deg, #110e20 0%, transparent 30%); }
+  .landscape-fallback i { left: 50%; }
+  .scene-console { justify-self: stretch; width: 100%; margin: 0 0 24px; border-radius: 0 0 12px 12px; }
+}

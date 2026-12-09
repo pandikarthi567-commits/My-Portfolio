@@ -1,16 +1,20 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+
+const checkpoints = [0, 0.23, 0.77, 1];
 
 export default function Section3DWrapper({ children, className = "" }) {
+  const frame = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "end start"] });
+  const opacity = useTransform(scrollYProgress, checkpoints, [0.48, 1, 1, 0.48]);
+  const y = useTransform(scrollYProgress, checkpoints, [20, 0, 0, -16]);
+  const rotateX = useTransform(scrollYProgress, checkpoints, [9, 0, 0, -7]);
+  const scale = useTransform(scrollYProgress, checkpoints, [0.975, 1, 1, 0.985]);
+
   return (
-    <div className="perspective-1200">
-      <motion.div
-        initial={{ opacity: 0, y: 48, rotateX: 8, scale: 0.96 }}
-        whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        style={{ transformStyle: "preserve-3d" }}
-        className={className}
-      >
+    <div ref={frame} className={`scroll-frame ${className}`.trim()}>
+      <motion.div className="scroll-depth" style={reduceMotion ? undefined : { opacity, y, rotateX, scale }}>
         {children}
       </motion.div>
     </div>
