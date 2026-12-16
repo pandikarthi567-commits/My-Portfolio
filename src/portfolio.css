@@ -22,22 +22,6 @@ body { margin: 0; }
 .portfolio main > .frame { min-height: 100svh; }
 .frame + .frame { border-top: 1px solid var(--line); }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
-    .portfolio main > .frame:not(:last-child) {
-      animation: page-exit linear both;
-      animation-timeline: view();
-      animation-range: exit 50% exit 100%;
-    }
-    .portfolio main > .frame:has(:focus-visible) { animation: none; }
-
-    @keyframes page-exit {
-      from { clip-path: inset(0); }
-      to { clip-path: inset(0 0 20svh); }
-    }
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
 }
@@ -55,13 +39,9 @@ body { margin: 0; }
 .cover {
   min-height: 100vh;
   min-height: 100svh;
-  background: linear-gradient(90deg, #080b0de8, #080b0d52 48%, #080b0d12 80%),
-    linear-gradient(0deg, #080b0dc4, transparent 25%, transparent 78%, #080b0db3),
-    center / cover no-repeat url("./assets/workspace-hero.jpg"), #11171d;
+
 }
 .cover-copy { margin-block: auto; padding: 38px clamp(32px, 8vw, 100px); }
-.cover h1 { font-size: clamp(32px, 5vw, 62px); line-height: .92; text-transform: uppercase; letter-spacing: -.045em; }
-.cover h1 strong { display: block; font-size: 1.6em; font-weight: 800; }
 .cover-copy > p { margin-top: 12px; font-size: clamp(11px, 1.55vw, 16px); letter-spacing: .23em; }
 .hero-intro { max-width: 35ch; margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.55; }
 .cover-actions { display: flex; gap: 12px; margin-top: 24px; }
@@ -72,8 +52,6 @@ body { margin: 0; }
 .cover > .social-links { margin: 0 0 12px clamp(26px, 7.2vw, 92px); }
 
 .about-panel { background: #0e1014; }
-.about-portrait { position: absolute; z-index: -2; inset: 0 0 0 auto; height: 100%; width: 59%; object-fit: cover; object-position: center 38%; filter: grayscale(1) brightness(.73) contrast(1.13); }
-.about-panel::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#0e1014 28%, #0e1014 39%, #0e101438 69%, #0e101411), linear-gradient(0deg,#0e1014a0,transparent 37%,transparent 78%,#0e1014a0); }
 .about-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 4vw, 52px) 0 22px; margin-left: clamp(32px, 8vw, 104px); width: min(39%, 360px); }
 .panel-title { width: fit-content; border-bottom: 2px solid #4a9eb8; padding-bottom: 4px; text-transform: uppercase; font-size: clamp(22px, 3vw, 36px); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
 .about-copy > a { margin-top: 9px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
@@ -169,12 +147,9 @@ body { margin: 0; }
   .panel-nav { font-size: 12px; padding-inline: 13px; }
   .panel-phone span { display: none; }
   .panel-phone { min-width: 26px; justify-content: center; }
-  .cover { background-position: center, center, 59% center; }
   .cover-copy { padding-inline: 24px; }
   .cover-copy > p { letter-spacing: .12em; }
   .cover > .social-links { margin-left: 19px; }
-  .about-portrait { width: 76%; object-position: center 25%; }
-  .about-panel::before { background: linear-gradient(90deg,#0e1014 12%,#0e1014e0 37%,#0e10146b), linear-gradient(0deg,#0e1014ab,transparent 56%); }
   .about-copy { width: min(78%, 310px); margin-left: 24px; }
   .resume-columns, .resume-columns > :last-child, .certificate-grid, .skill-detail-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .resume-columns { gap: 26px; }

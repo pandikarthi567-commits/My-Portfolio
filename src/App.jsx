@@ -1,3 +1,5 @@
+import Ascent from "./components/Ascent";
+import { MountainSnow, ArrowDown } from "lucide-react";
 import { useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
@@ -5,19 +7,34 @@ import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FEATURED_WORK, PROFILE, SIDE_PROJECTS, SKILL_NOTEBOOK_PAGES } from "./data/portfolioData";
 import { CERTIFICATE_DETAILS, EDUCATION_HISTORY, PRACTICE_AREAS, PROJECT_DETAILS, SKILL_DETAILS, WORK_HISTORY } from "./data/portfolioDetails";
 import resume from "./assets/KARTHIK RESUME.pdf";
-import portrait from "./assets/profile.jpg";
 import "./portfolio.css";
+import "./ascent.css";
 
 const navigation = [["Home", "#top"], ["About", "#about"], ["Résumé", "#experience"], ["Portfolio", "#work"], ["Contact", "#contact"]];
 const phoneHref = `tel:${PROFILE.phone.replaceAll(" ", "")}`;
 const emailHref = `mailto:${PROFILE.email}`;
 
-function PanelNav({ current }) {
+function PanelNav() {
+  useEffect(() => {
+    const links = document.querySelectorAll(".panel-nav nav a");
+    function highlight() {
+      const active = navigation.findLastIndex(([, id]) =>
+        document.querySelector(id).getBoundingClientRect().top <= innerHeight * .4);
+      links.forEach((link, i) => {
+        if (i === active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    highlight();
+    window.addEventListener("scroll", highlight);
+    return () => window.removeEventListener("scroll", highlight);
+  }, []);
   return (
     <header className="panel-nav">
+      <a href="#top" className="mark" aria-label="Karthik P home"><MountainSnow size={31} /> KP</a>
       <nav aria-label="Main navigation">
         {navigation.map(([label, href]) => (
-          <a key={href} href={href} aria-current={label === current ? "page" : undefined}>{label}</a>
+          <a key={href} href={href}>{label}</a>
         ))}
       </nav>
       <a className="panel-phone" aria-label={`Call ${PROFILE.phone}`} href={phoneHref}>
@@ -41,16 +58,17 @@ function SocialLinks() {
 function Hero() {
   return (
     <section className="frame cover" id="top" aria-labelledby="hero-title">
-      <PanelNav current="Home" />
       <div className="cover-copy">
-        <h1 id="hero-title">Karthik <strong>P</strong></h1>
+        <span className="trail-label">01  /  Base camp</span>
+        <h1 id="hero-title">Karthik P<strong>.</strong></h1>
         <p>{PROFILE.role}</p>
         <div className="hero-intro">{PROFILE.tagline}</div>
         <div className="cover-actions">
+          <a href="#work">View portfolio <ArrowUpRight size={17}/></a>
           <a href="#experience">Résumé</a>
-          <a href="#work">Portfolio</a>
         </div>
       </div>
+      <a className="scroll-cue" href="#about"><ArrowDown size={17}/> Scroll to climb</a>
       <SocialLinks />
     </section>
   );
@@ -59,10 +77,10 @@ function Hero() {
 function About() {
   return (
     <section className="frame about-panel" id="about" aria-labelledby="about-title">
-      <PanelNav current="About" />
-      <img className="about-portrait" src={portrait} alt="Karthik P" loading="lazy" />
       <div className="about-copy">
-        <h2 className="panel-title" id="about-title">About</h2>
+        <img className="about-portrait" src="/profile.jpg" alt="Karthik P" loading="lazy" />
+
+        <div><span className="trail-label">02  /  Foothills</span><h2 className="panel-title" id="about-title">About</h2></div>
         <a href={emailHref}>{PROFILE.email}</a>
         <div className="about-details">
           <p>{PROFILE.summary}</p>
@@ -124,10 +142,9 @@ function Resume() {
   const [frontend, backend, analytics, tools] = SKILL_NOTEBOOK_PAGES;
   return (
     <section className="frame resume-panel" id="experience" aria-labelledby="resume-title">
-      <PanelNav current="Résumé" />
       <div className="panel-content">
         <div className="panel-heading">
-          <h2 className="panel-title" id="resume-title">Résumé</h2>
+          <div><span className="trail-label">03  /  High pass</span><h2 className="panel-title" id="resume-title">Résumé</h2></div>
           <div className="resume-actions">
             <a className="text-link" href="#skills">Skills</a>
             <a className="text-link" href="#education">Education</a>
@@ -239,10 +256,9 @@ function ProjectCard({ project }) {
 function Work() {
   return (
     <section className="frame work-panel" id="work" aria-labelledby="work-title">
-      <PanelNav current="Portfolio" />
       <div className="panel-content">
         <div className="panel-heading">
-          <h2 className="panel-title" id="work-title">Portfolio</h2>
+          <div><span className="trail-label">04  /  Ridgeline</span><h2 className="panel-title" id="work-title">Portfolio</h2></div>
           <a className="text-link" href={PROFILE.github} target="_blank" rel="noreferrer">View GitHub <ArrowUpRight size={16} /></a>
         </div>
         <div className="project-grid">{FEATURED_WORK.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
@@ -264,9 +280,8 @@ function Contact() {
 
   return (
     <section className="frame contact-page" id="contact" aria-labelledby="contact-title">
-      <PanelNav current="Contact" />
       <div className="panel-content">
-        <h2 className="panel-title" id="contact-title">Contact</h2>
+        <div><span className="trail-label">05  /  Summit</span><h2 className="panel-title" id="contact-title">Contact</h2></div>
         <p className="contact-availability">{PROFILE.availability}</p>
         <div className="contact-grid">
           <a href={emailHref}><Mail size={20} /><span>Email<small>{PROFILE.email}</small></span></a>
@@ -302,6 +317,8 @@ export default function App() {
         event.preventDefault();
         document.getElementById("main-content").focus();
       }}>Skip to content</a>
+      <Ascent />
+      <PanelNav />
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
