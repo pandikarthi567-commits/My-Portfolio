@@ -281,7 +281,7 @@ function Contact() {
   return (
     <section className="frame contact-page" id="contact" aria-labelledby="contact-title">
       <div className="panel-content">
-        <div><span className="trail-label">05  /  Summit</span><h2 className="panel-title" id="contact-title">Contact</h2></div>
+        <div><span className="trail-label">05  /  Mid-climb</span><h2 className="panel-title" id="contact-title">Contact</h2></div>
         <p className="contact-availability">{PROFILE.availability}</p>
         <div className="contact-grid">
           <a href={emailHref}><Mail size={20} /><span>Email<small>{PROFILE.email}</small></span></a>

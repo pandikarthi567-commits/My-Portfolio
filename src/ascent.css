@@ -52,14 +52,24 @@
   .skill-detail-grid,.certificate-grid { grid-template-columns:1fr; }
 }
 
-.ascent { overflow:hidden; background:#091622; --climb:0; }
+.ascent { overflow:hidden; background:#091622; --climb:0; --storm:0; }
 .ascent canvas { position:relative; display:block; }
+.ascent .snowfall { position:absolute; inset:0; mask-image:linear-gradient(90deg,#0005,#0008 46%,black 73%); }
+.ascent::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:linear-gradient(160deg,#10273999,#bcd2e989 63%,#d9efff80);
+  opacity:var(--storm);
+}
 .peaks {
   position:absolute;
+  z-index:-1;
   inset:-5% -8% -11%;
-  background:url("./assets/alpine.jpg") 72% 12% / cover no-repeat;
-  transform-origin:75% 30%;
-  transform:translate3d(calc(-6% * var(--approach) - 3% * var(--climb)),calc(3% * var(--approach) + 5% * var(--climb)),0) scale(calc(1 + .12 * var(--approach) + .1 * var(--climb)));
+  background:url("./assets/himalayas.jpg") 68% 4% / cover no-repeat;
+  transform-origin:70% 29%;
+  transform:translate3d(calc(-2% * var(--approach) - 2% * var(--climb)),calc(5% * var(--approach) + 8% * var(--climb)),0) scale(calc(1.42 + .14 * var(--approach) + .24 * var(--climb)));
 }
 .spindrift {
   position:absolute;
@@ -70,18 +80,8 @@
     radial-gradient(ellipse at 49% 58%, #bad9ff38, transparent 23%);
 }
 @media (prefers-reduced-motion:no-preference) {
-  .spindrift { animation:drift 16s ease-in-out infinite alternate; }
-  .spindrift::before {
-    content:"";
-    position:absolute;
-    inset:0;
-    background:
-      radial-gradient(circle at 12% 34%,#fff9 0.8px,transparent 1.6px) 0 0 / 173px 141px,
-      radial-gradient(circle at 68% 71%,#fff7 0.6px,transparent 1.2px) 0 0 / 109px 127px;
-    animation:snow 9s linear infinite;
-  }
+  .spindrift { animation:drift 8s ease-in-out infinite alternate; }
   @keyframes drift { from {transform:translateX(8%)} to {transform:translateX(-8%)} }
-  @keyframes snow { to {background-position:-346px 141px,-109px 127px} }
 }
 .about-copy,.panel-content {
   padding:clamp(18px,2.5vw,42px);
@@ -95,7 +95,6 @@
 }
 .about-copy { flex:0 1 auto; }
 .ascent { --approach:0; }
-.peaks { background-position:72% 4%; }
 @media (prefers-reduced-motion:no-preference) {
   .peaks { animation:breathe 18s ease-in-out infinite alternate; }
   @keyframes breathe { to { scale:1.04; } }
@@ -103,12 +102,14 @@
 @media (max-width:760px) {
   .ascent .peaks {
     inset:-6% -10% -12%;
-    background-position:73% 0;
-    background-size:auto 74%;
+    transform-origin:70% 33%;
+    transform:translate3d(0,calc(4% - 7% * var(--approach) + 5% * var(--climb)),0) scale(calc(1.36 + .16 * var(--approach) + .08 * var(--climb)));
+    background-position:70% 0;
+    background-size:auto 78%;
     background-repeat:no-repeat;
     background-color:#172a42;
-    background-position-y:calc(90% - 70% * var(--approach));
-    mask-image:linear-gradient(transparent 12%,black 36%,black 80%,transparent);
+    background-position-y:calc(90% - 15% * var(--approach));
+    mask-image:linear-gradient(transparent 15%,black 31%,black 80%,transparent);
   }
   .about-copy,.panel-content { padding:12px; border-radius:12px; width:63vw; }
   .about-details > p,.about-details > .about-history { font-size:13px; }
