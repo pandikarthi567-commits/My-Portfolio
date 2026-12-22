@@ -1,16 +1,16 @@
 import Ascent from "./components/Ascent";
 import { MountainSnow, ArrowDown } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
-import { FEATURED_WORK, PROFILE, SIDE_PROJECTS, SKILL_NOTEBOOK_PAGES } from "./data/portfolioData";
+import { ENGINEER_CODE_SNIPPET, FEATURED_WORK, JOURNEY_MILESTONES, PROFILE, SIDE_PROJECTS, SKILL_NOTEBOOK_PAGES } from "./data/portfolioData";
 import { CERTIFICATE_DETAILS, EDUCATION_HISTORY, PRACTICE_AREAS, PROJECT_DETAILS, SKILL_DETAILS, WORK_HISTORY } from "./data/portfolioDetails";
 import resume from "./assets/KARTHIK RESUME.pdf";
 import "./portfolio.css";
 import "./ascent.css";
 
-const navigation = [["Home", "#top"], ["About", "#about"], ["Résumé", "#experience"], ["Portfolio", "#work"], ["Contact", "#contact"]];
+const navigation = [["Home", "#top"], ["About", "#about"], ["Journey", "#journey"], ["Résumé", "#experience"], ["Portfolio", "#work"], ["Contact", "#contact"]];
 const phoneHref = `tel:${PROFILE.phone.replaceAll(" ", "")}`;
 const emailHref = `mailto:${PROFILE.email}`;
 
@@ -60,7 +60,7 @@ function Hero() {
     <section className="frame cover" id="top" aria-labelledby="hero-title">
       <div className="cover-copy">
         <span className="trail-label">01  /  Base camp</span>
-        <h1 id="hero-title">Karthik P<strong>.</strong></h1>
+        <h1 id="hero-title">{PROFILE.name}<strong>.</strong></h1>
         <p>{PROFILE.role}</p>
         <div className="hero-intro">{PROFILE.tagline}</div>
         <div className="cover-actions">
@@ -88,6 +88,10 @@ function About() {
           <h3>Core technologies</h3>
           <Tags items={PROFILE.coreStack} />
           <details className="detail-disclosure">
+            <summary>Developer profile in JavaScript</summary>
+            <pre className="project-terminal">{ENGINEER_CODE_SNIPPET}</pre>
+          </details>
+          <details className="detail-disclosure">
             <summary>Areas of expertise</summary>
             {PRACTICE_AREAS.map(({ title, desc }) => <div key={title}><h3>{title}</h3><p>{desc}</p></div>)}
           </details>
@@ -98,14 +102,41 @@ function About() {
   );
 }
 
+function Journey() {
+  return (
+    <section className="frame" id="journey" aria-labelledby="journey-title">
+      <div className="panel-content">
+        <span className="trail-label">03 / The approach</span>
+        <h2 className="panel-title" id="journey-title">Career journey</h2>
+        <ol className="career-route">
+          {JOURNEY_MILESTONES.map(({ year, role, place, summary, highlights, type }) => (
+            <li key={year}>
+              <div className="route-date"><time>{year}</time> {type}</div>
+              <h3>{role}</h3>
+              <p className="route-place">{place}</p>
+              <p>{summary}</p>
+              <details className="detail-disclosure">
+                <summary>Highlights from {year}</summary>
+                <DetailList items={highlights} />
+              </details>
+            </li>
+          ))}
+        </ol>
+        <a className="text-link" href="#experience">Explore my résumé <ArrowDown size={15} /></a>
+      </div>
+    </section>
+  );
+}
+
 function SkillGroup({ group }) {
   return (
     <div className="resume-group">
       <h3>{group.pageTitle}</h3>
+      <p className="skill-intro">{group.subtitle}</p>
       <ul className="skill-list">
-        {group.items.map(({ name, level }) => (
+        {group.items.map(({ name, level, tag }) => (
           <li key={name}>
-            <span>{name}</span>
+            <span>{name}<small>{tag}</small></span>
             <meter min="0" max="100" value={level} aria-label={name} />
           </li>
         ))}
@@ -144,7 +175,7 @@ function Resume() {
     <section className="frame resume-panel" id="experience" aria-labelledby="resume-title">
       <div className="panel-content">
         <div className="panel-heading">
-          <div><span className="trail-label">03  /  High pass</span><h2 className="panel-title" id="resume-title">Résumé</h2></div>
+          <div><span className="trail-label">04  /  High pass</span><h2 className="panel-title" id="resume-title">Résumé</h2></div>
           <div className="resume-actions">
             <a className="text-link" href="#skills">Skills</a>
             <a className="text-link" href="#education">Education</a>
@@ -198,9 +229,9 @@ function Resume() {
                 <div className="certificate-content">
                   <h4>{title}</h4>
                   <p>{issuer}</p>
-                  <p>{organization}</p>
+                  {organization && <p>{organization}</p>}
                   <p>{date} · {status}</p>
-                  <p>Certificate ID {certId}</p>
+                  {certId && <p>Certificate ID {certId}</p>}
                   <p className="detail-description">{description}</p>
                   <Tags items={skills} label="Certificate topics" />
                   <a className="text-link" href={image} target="_blank" rel="noreferrer" aria-label={`View certificate for ${title}`}>
@@ -254,16 +285,29 @@ function ProjectCard({ project }) {
 
 
 function Work() {
+  const [category, setCategory] = useState("all");
+  const matches = project => category === "all" || project.category === category;
+  const featured = FEATURED_WORK.filter(matches);
+  const side = SIDE_PROJECTS.filter(matches);
   return (
     <section className="frame work-panel" id="work" aria-labelledby="work-title">
       <div className="panel-content">
         <div className="panel-heading">
-          <div><span className="trail-label">04  /  Ridgeline</span><h2 className="panel-title" id="work-title">Portfolio</h2></div>
+          <div><span className="trail-label">05  /  Ridgeline</span><h2 className="panel-title" id="work-title">Portfolio</h2></div>
           <a className="text-link" href={PROFILE.github} target="_blank" rel="noreferrer">View GitHub <ArrowUpRight size={16} /></a>
         </div>
-        <div className="project-grid">{FEATURED_WORK.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
-        <h3 className="subheading">Side projects</h3>
-        <div className="project-grid">{SIDE_PROJECTS.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
+        <div className="work-filter" role="group" aria-label="Filter projects">
+          {[["all", "All"], ["web", "Web"], ["ml", "Machine learning"]].map(([id, label]) =>
+            <button key={id} aria-pressed={category === id} onClick={() => setCategory(id)}>{label}</button>
+          )}
+          <span role="status">{featured.length + side.length} projects</span>
+        </div>
+        {[[featured, "Featured projects"], [side, "Side projects"]].map(([projects, heading]) =>
+          projects.length > 0 && <section key={heading}>
+            <h3 className="subheading">{heading}</h3>
+            <div className="project-grid">{projects.map(project => <ProjectCard key={project.id} project={project} />)}</div>
+          </section>
+        )}
       </div>
     </section>
   );
@@ -281,7 +325,7 @@ function Contact() {
   return (
     <section className="frame contact-page" id="contact" aria-labelledby="contact-title">
       <div className="panel-content">
-        <div><span className="trail-label">05  /  Mid-climb</span><h2 className="panel-title" id="contact-title">Contact</h2></div>
+        <div><span className="trail-label">06  /  Summit</span><h2 className="panel-title" id="contact-title">Contact</h2></div>
         <p className="contact-availability">{PROFILE.availability}</p>
         <div className="contact-grid">
           <a href={emailHref}><Mail size={20} /><span>Email<small>{PROFILE.email}</small></span></a>
@@ -322,6 +366,7 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
+        <Journey />
         <Resume />
         <Work />
         <Contact />
@@ -329,7 +374,7 @@ export default function App() {
       <footer className="portfolio-footer">
         <div><p>© {new Date().getFullYear()} {PROFILE.name}</p><a href={emailHref}>{PROFILE.email}</a></div>
         <SocialLinks />
-        <a href="#contact">Contact</a>
+        <a href="#top">Back to top ↑</a>
       </footer>
     </div>
   );

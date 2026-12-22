@@ -217,7 +217,30 @@ export const SKILL_DETAILS = [
   }
 ];
 
+import analyticsCertificate from '../assets/ml_certificate.jpg';
+import pythonCertificate from '../assets/python_certificate.jpg';
+
 export const CERTIFICATE_DETAILS = [
+  {
+    id: 'python-algorithms',
+    title: 'Python Programming and Algorithms',
+    issuer: 'Global Learning Center',
+    date: 'January 2024',
+    status: 'Completed',
+    image: pythonCertificate,
+    description: 'Coursework covered Python fundamentals, data structures, algorithm design and problem solving.',
+    skills: ['Python', 'Data structures', 'Algorithms'],
+  },
+  {
+    id: 'analytics-machine-learning',
+    title: 'Data Analytics & Machine Learning',
+    issuer: 'Aura Analytics',
+    date: 'October 2023',
+    status: 'Completed',
+    image: analyticsCertificate,
+    description: 'Coursework covered statistical analysis, data visualization, machine learning algorithms and big data.',
+    skills: ['Statistics', 'Visualization', 'Machine learning'],
+  },
   {
     id: 'network-simulation',
     title: 'Networking Simulation Workshop',

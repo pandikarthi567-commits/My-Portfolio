@@ -1,12 +1,10 @@
-﻿import { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
+import { createClimber3D } from "./Climber3D";
 import cliffUrl from "../assets/ice-ridge.png";
 import screeUrl from "../assets/scree.png";
 import campUrl from "../assets/camp.png";
 import teamUrl from "../assets/trek-team.png";
 import trekkerUrl from "../assets/climber-kit.png";
-import summitUrl from "../assets/high-pass.jpg";
-import snowTrailUrl from "../assets/snow-trail.png";
-import cycleUrl from "../assets/trek-cycle.webp";
 
 // Use one transform for the snow silhouette, the route and the painted ice.
 const ridge = { x: -120, y: -190, scaleX: 1.5, scaleY: 2 };
@@ -116,7 +114,8 @@ function traceWall(image) {
 }
 
 // Each move starts with a reach, then a high foothold and a weighted pull.
-const routeMoves = 11;
+const routeMoves = 29;
+const moveRise = 38;
 const campSteps = 6;
 const ridgeSteps = 12;
 const rise = 29;
@@ -125,57 +124,80 @@ const firstHold = snowLine - ridgeSteps * rise - 62;
 const trekEnd = .36;
 const climbStart = .42;
 const blendPoint = (a, b, amount) => a.map((value, i) => mix(value, b[i], amount));
-function pose(wall, progress, time = 0) {
+
+function surfaceHold(wall, height, offset) {
+  return [Math.max(wall(height, 0), wall(height, 6)) + offset, height];
+}
+
+function pose(wall, progress) {
   const phase = progress * routeMoves;
   const n = Math.floor(phase);
   const t = phase - n;
-  const base = firstHold - 58 * n;
+  const base = firstHold - moveRise * n;
   const effort = .55 + .45 * ease(progress / .55);
-  const brace = effort * Math.sin(Math.PI * ease(t / .42));
-  // Load the leading foot, lose purchase on difficult holds, then push again.
-  const difficult = n % 3 === 1 || n % 5 === 3;
-  const slip = difficult ? ease((t - .39) / .14) * (1 - ease((t - .55) / .28)) : 0;
-  const pull = .38 * ease((t - .14) / .28) + .62 * ease((t - .55) / .45);
-  const heave = Math.sin(pull * Math.PI);
-  const y = base - 58 * pull + 10 * brace + 20 * slip;
-  const x = wall(y, 28) + 4 - 13 * brace + heave * 7 - 18 * slip;
+  // Each half-cycle leaves one diagonal pair locked to the ice.
+  const step = t < .5 ? 0 : 1;
+  const beat = t * 2 - step;
+  const brace = effort * Math.sin(Math.PI * ease(beat / .48));
+  const strain = effort * Math.sin(Math.PI * ease((beat - .4) / .6));
+  // Load the planted leg, pull, briefly yield under load, then straighten.
+  const drive = .64 * ease((beat - .38) / .34)
+    - .09 * ease((beat - .68) / .11) + .45 * ease((beat - .76) / .24);
+  const tremor = strain * Math.sin(beat * 31);
+  const y = base - moveRise * (step + drive) / 2 + 5 * brace + .65 * tremor;
+  const x = wall(y, 28) + 13 - 6 * brace + 5 * strain + tremor;
   const hip = [x, y];
-  const picks = [], feet = [];
+  const picks = [], feet = [], gripPressure = [], bootPressure = [];
   for (let side = 0; side < 2; side++) {
     const far = side === 0;
-    const reach = ease((t - (far ? .59 : 0)) / .38);
-    const lift = ease((t - (far ? .1 : .59)) / .4);
-    const handY = base - (far ? 102 : 74) - 58 * reach;
-    const footY = base + (far ? 63 : 31) - 58 * lift + (far ? 36 * slip : 0);
-    picks.push([wall(handY, 9) + (far ? 44 : 35) - 18 * Math.sin(Math.PI * reach), handY]);
-    feet.push([wall(footY, 12) + (far ? 58 - 22 * slip : 44) - 17 * Math.sin(Math.PI * lift), footY]);
+    const reach = ease((2 * t - (far ? 1 : 0)) / .49);
+    const lift = ease((2 * t - (far ? 0 : 1) - .09) / .46);
+    const handY = base - (far ? 106 : 87);
+    const footY = base + (far ? 86 : 67);
+    // Interpolate between fixed world-space holds. During a swing, move
+    // away from the ice before driving the pick or crampon into the next hold.
+    const hold = (height, offset, phase, clearance) => {
+      // Use the solid face at the precise contact height, including the
+      // adjacent ridge contour. An inward margin puts the equipment inside
+      // the visible ice instead of on the transparent edge.
+      const from = surfaceHold(wall, height, offset);
+      const to = surfaceHold(wall, height - moveRise, offset);
+      const point = blendPoint(from, to, phase);
+      point[0] -= clearance * Math.sin(Math.PI * phase);
+      point[1] -= 5 * Math.sin(Math.PI * phase);
+      return point;
+    };
+    // Leave elbow and knee flexion even on the steepest part of the ridge.
+    picks.push(hold(handY, far ? 26 : 31, reach, 14));
+    // Keep the far boot deeper on the slope as the near boot swings past.
+    feet.push(hold(footY, far ? 67 : 46, lift, far ? 9 : 21));
+    gripPressure.push(1 - Math.sin(Math.PI * reach));
+    bootPressure.push(1 - Math.sin(Math.PI * lift));
   }
 
-  // Keep two holds fixed while he tests the next grip and loses his footing.
-  const weight = ease((progress - .977) / .023);
-  const beat = (time % 4300) / 4300;
-  const pulse = (a, b, c, d) => weight * ease((beat - a) / (b - a)) * (1 - ease((beat - c) / (d - c)));
-  const reach = pulse(.03, .28, .62, .92);
-  const strain = pulse(.18, .49, .5, .64);
-  const skid = pulse(.49, .62, .68, .97);
-  if (reach) {
-    picks[1][1] -= 47 * reach;
-    picks[1][0] = wall(picks[1][1], 9) + 35 - 12 * Math.sin(Math.PI * reach);
+  const tilt = .14 + strain * .085 + .09 * brace + .008 * tremor;
+  // Keep the grip fixed at a constant distance from the ice axe head.
+  // Move the torso into reachable range instead of sliding a hand off its hold.
+  const hands = picks.map(([px, py]) => [px - 28, py + 37]);
+  for (let iteration = 0; iteration < 10; iteration++) {
+    for (let side = 0; side < 2; side++) {
+      const shoulder = shoulderAt(hip, tilt + .18);
+      const ankle = [feet[side][0] - 28, feet[side][1] - 7];
+      for (const [joint, target, reach] of [
+        [shoulder, hands[side], 62],
+        [hip, ankle, 87],
+      ]) {
+        const dx = target[0] - joint[0], dy = target[1] - joint[1];
+        const excess = Math.max(0, Math.hypot(dx, dy) - reach);
+        if (excess) {
+          const distance = Math.hypot(dx, dy);
+          hip[0] += dx / distance * excess;
+          hip[1] += dy / distance * excess;
+        }
+      }
+    }
   }
-  feet[1][1] += 25 * skid - 14 * strain;
-  feet[1][0] -= 19 * skid;
-  hip[0] += 7 * strain - 13 * skid;
-  hip[1] += 11 * skid - 25 * strain + 2 * weight * Math.sin(beat * Math.PI * 4);
-  const tilt = heave * .16 + .22 * brace + .24 * slip + .18 * skid;
-  const shoulder = shoulderAt(hip, tilt + .18);
-  const hands = picks.map(([px, py]) => {
-    const dx = Math.max(7, Math.min(36, px - hip[0] - 48));
-    const grip = [px - dx, py + Math.sqrt(43 ** 2 - dx ** 2)];
-    // Slide the grip down the tool when a high placement would overextend the arm.
-    const distance = Math.hypot(grip[0] - shoulder[0], grip[1] - shoulder[1]);
-    return blendPoint(shoulder, grip, Math.min(1, 75 / distance));
-  });
-  return { hip, hands, picks, feet, rope: 1, tilt };
+  return { hip, hands, picks, feet, gripPressure, bootPressure, rope: 1, tilt };
 }
 
 function shoulderAt([x, y], angle) {
@@ -279,7 +301,7 @@ function drawFooting(ctx, scree, wall, climber) {
   }
 }
 
-function drawGear(ctx, { hands, poles, picks, rope }) {
+function drawGear(ctx, { hands, poles, picks, rope }, visibleSide) {
   ctx.save();
   ctx.lineCap = "round";
   function stroke(from, to, width, color) {
@@ -291,6 +313,7 @@ function drawGear(ctx, { hands, poles, picks, rope }) {
     ctx.stroke();
   }
   hands.forEach((hand, i) => {
+    if (visibleSide !== undefined && i !== visibleSide) return;
     if (poles && rope < .5) {
       ctx.globalAlpha = 1 - ease(rope * 2);
       const tip = poles[i];
@@ -301,13 +324,65 @@ function drawGear(ctx, { hands, poles, picks, rope }) {
       ctx.globalAlpha = ease((rope - .5) * 2);
       const [px, py] = picks[i];
       const head = [px - 12, py - 4];
-      stroke(hand, head, 5, "#192536");
-      stroke(hand, head, 2.4, "#ff9829");
+      const shaftStart = blendPoint(hand, head, -.085);
+      stroke(shaftStart, head, 5, "#192536");
+      stroke(shaftStart, head, 2.4, "#ff9829");
+      stroke(shaftStart, blendPoint(hand, head, .16), 4, "#202633");
       stroke([px - 19, py - 6], [px, py], 4.3, "#152031");
       stroke([px - 19, py - 7], [px, py - 1], 1.2, "#d4e4e9");
     }
   });
   ctx.restore();
+}
+
+function drawRope(ctx, wall, { hip, rope }) {
+  const [x, y] = hip;
+  ctx.save();
+  ctx.globalAlpha = rope;
+  ctx.strokeStyle = "#ec742d";
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  const anchorY = snowLine + 22;
+  const anchorX = wall(snowLine, 30) - 38;
+  ctx.moveTo(x - 12, y);
+  ctx.bezierCurveTo(x - 38, y + (anchorY - y) * .24,
+    anchorX + (x - anchorX) * .25, anchorY - (anchorY - y) * .35,
+    anchorX, anchorY);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawContactShadows(ctx, { picks, feet, gripPressure, bootPressure }) {
+  if (!gripPressure) return;
+  function contact(point, pressure, width, height) {
+    ctx.save();
+    ctx.translate(...point);
+    ctx.rotate(-.5);
+    ctx.scale(width, height);
+    const shadow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    shadow.addColorStop(0, `rgba(21,36,53,${.45 * pressure})`);
+    shadow.addColorStop(1, "rgba(21,36,53,0)");
+    ctx.fillStyle = shadow;
+    ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
+  }
+  picks.forEach((point, i) => contact(point, gripPressure[i], 7, 3));
+  feet.forEach(([x, y], i) => {
+    const pressure = bootPressure[i] ** 3;
+    contact([x, y], pressure, 17, 6);
+    // A boot compresses the snow at its toe, leaving a narrow textured rim
+    // underneath the load-bearing contact.
+    ctx.save();
+    ctx.globalAlpha = pressure * .7;
+    ctx.strokeStyle = "#f2e9d5";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(x - 11, y + 2);
+    ctx.lineTo(x - 3, y + 1);
+    ctx.lineTo(x + 5, y + 2);
+    ctx.stroke();
+    ctx.restore();
+  });
 }
 
 function drawClimber(ctx, kit, { hip, hands, feet, tilt, rope, ready = 0 }) {
@@ -345,16 +420,6 @@ function drawClimber(ctx, kit, { hip, hands, feet, tilt, rope, ready = 0 }) {
   limb(shoulder, hands[0], true);
   feet.forEach(([fx, fy], i) => limb([x + (i ? -4 : 4), y], [fx - 9, fy - 10], false));
   ctx.save();
-  ctx.globalAlpha = rope;
-  ctx.strokeStyle = "#ec742d";
-  ctx.lineWidth = 2.6;
-  ctx.beginPath();
-  ctx.moveTo(x - 12, y);
-  ctx.bezierCurveTo(x - 72, y + 100, x - 44, y + 180, x - 290, y + 860);
-  ctx.stroke();
-  ctx.restore();
-
-  ctx.save();
   ctx.translate(x, y);
   ctx.rotate(angle);
   ctx.drawImage(kit, 60, 0, 186, 314, -35, -89, 57, 97);
@@ -383,24 +448,29 @@ function drawName(ctx, x, y, mobile) {
   ctx.restore();
 }
 
-function paintApproach(ctx, images, wall, w, h, p, intro, now, turn) {
+function paint(ctx, images, wall, w, h, p, intro, model) {
+  ctx.clearRect(0, 0, w, h);
   const { cliff, torso, scree, camp, team } = images;
   const mobile = w <= 760;
   const zoom = ease(intro);
   const climb = clamp((p - climbStart) / (1 - climbStart));
-  const close = mobile ? Math.min(w * .00182, h * .00136) : Math.max(h * .00125, w * .00064);
+  const close = mobile ? Math.min(w * .00182, h * .00136) : Math.min(h * .0018, w * .00135);
   const wide = Math.min(w * .00125, h * .00085);
-  const scale = mix(wide, close, .65 * zoom + .35 * ease(p / climbStart));
-  const climber = p < climbStart ? trek(wall, intro, p) : pose(wall, climb, now);
+  const scale = mix(wide, close, .65 * zoom + .35 * ease(p / climbStart)) * (1 + .12 * ease(climb));
+  const climber = p < climbStart ? trek(wall, intro, p) : pose(wall, climb);
   const [x, y] = climber.hip;
   const [startX, startY] = trailPoint(wall, -campSteps - .5);
   // Follow the route while leaving weight shifts visible against the snow.
   const tracking = ease((p - trekEnd) / (climbStart - trekEnd));
-  const focusY = mix(y, firstHold - 58 * routeMoves * climb, tracking);
+  const focusY = mix(y, firstHold - moveRise * routeMoves * climb, tracking);
   const focusX = mix(x, wall(focusY, 40) + 4, tracking);
-  const targetX = mix(mobile ? .54 : .62, mobile ? .795 : .765, zoom) + .025 * p;
+  const targetX = mix(mobile ? .54 : .62, mobile ? .795 : .765, zoom) + .015 * p;
   const targetY = mix(.855 * h - 99 * wide, .708 * h, zoom) - .145 * h * ease(p);
-  const left = w * targetX - focusX * scale;
+  // Leave room for the extended ice axes, backpack and boots even on narrow screens.
+  const tools = climber.rope > .5 ? climber.picks : climber.poles;
+  const rightmost = Math.max(x + 25, ...climber.hands.map(point => point[0] + 18),
+    ...climber.feet.map(point => point[0] + 22), ...tools.map(point => point[0]));
+  const left = Math.min(w * targetX - focusX * scale, w - 16 - rightmost * scale);
   const top = targetY - focusY * scale;
   ctx.save();
   ctx.translate(left, top);
@@ -411,91 +481,20 @@ function paintApproach(ctx, images, wall, w, h, p, intro, now, turn) {
     drawCamp(ctx, camp, team, campWidth, startX, startY, intro);
     drawFooting(ctx, scree, wall, climber);
   }
-  if (turn < .5) {
+  drawContactShadows(ctx, climber);
+  const actual = model?.prepare(climber, wall);
+  drawRope(ctx, wall, actual ? { ...climber, hip: actual.hip } : climber);
+  if (model) {
+    drawGear(ctx, climber, 0);
+    model.draw(ctx, climber, wall);
+    drawGear(ctx, climber, 1);
+  } else {
     drawGear(ctx, climber);
     drawClimber(ctx, torso, climber);
   }
   ctx.restore();
-  return [left + (x + 8) * scale, top + (y - 109) * scale - 5];
-}
-
-// Look back down the ridge. The skyline recedes more slowly than the snow
-// underfoot. One Blender cycle contains two alternating high steps.
-const turnStart = .49;
-const turnEnd = .62;
-function highPass(ctx, images, w, h, progress, turn, now) {
-  const { summit, snowTrail, cycle } = images;
-  const mobile = w <= 760;
-  const rangeScale = Math.max(w / summit.width, h / summit.height) * mix(1.24, 1.02, progress);
-  const rangeWidth = summit.width * rangeScale;
-  const rangeHeight = summit.height * rangeScale;
-  ctx.drawImage(summit, (w - rangeWidth) * .81, (h - rangeHeight) * .16, rangeWidth, rangeHeight);
-
-  const x = w * (mobile ? .815 : .79);
-  const y = h * mix(.825, .788, progress);
-  const size = Math.min(h * .68, w * (mobile ? .64 : .45)) * mix(.62, 1, turn);
-  const trailWidth = Math.max(w * 1.25, h * 1.54) * (1 + .12 * progress);
-  const trailHeight = trailWidth * snowTrail.height / snowTrail.width;
-  const snowLeft = x - trailWidth / 2;
-  const snowTop = y - trailHeight * .46;
-  ctx.drawImage(snowTrail, snowLeft, snowTop, trailWidth, trailHeight);
-  if (snowLeft > 0) {
-    ctx.save();
-    ctx.scale(-1, 1);
-    ctx.drawImage(snowTrail, -snowLeft, snowTop, trailWidth, trailHeight);
-    ctx.restore();
-  }
-
-  const effort = ease((progress - .955) / .045);
-  const stride = progress * 5 + effort * (1 - Math.cos(now * .0024)) * .17;
-  const frame = Math.round(stride * 40) % 40;
-  const width = .75 * size;
-  const top = y - .89 * size;
-  if (turn < .5) return [x, top + .08 * size];
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(size, size * .22);
-  const shade = ctx.createRadialGradient(0, 0, 0, 0, 0, .23);
-  shade.addColorStop(0, "#10224599");
-  shade.addColorStop(1, "#10224500");
-  ctx.fillStyle = shade;
-  ctx.fillRect(-.24, -.24, .48, .48);
-  ctx.restore();
-  // A slack climbing line trails downhill from the harness.
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(size, size);
-  ctx.lineWidth = .006;
-  ctx.strokeStyle = "#bd491f";
-  ctx.beginPath();
-  ctx.moveTo(-.06, -.30);
-  ctx.bezierCurveTo(-.29, -.24, -.23, -.02, -.48, .02);
-  ctx.quadraticCurveTo(-.63, .035, -.78, .6);
-  ctx.stroke();
-  ctx.restore();
-  ctx.drawImage(cycle, frame % 8 * 240, Math.floor(frame / 8) * 320, 240, 320,
-    x - width / 2, top, width, size);
-  return [x, top + .08 * size];
-}
-
-function paint(ctx, images, wall, w, h, p, intro, now) {
-  ctx.clearRect(0, 0, w, h);
-  const turn = images.cycle ? ease((p - turnStart) / (turnEnd - turnStart)) : 0;
-  let label;
-  if (turn < 1) label = paintApproach(ctx, images, wall, w, h, p, intro, now, turn);
-  if (turn > 0) {
-    ctx.save();
-    ctx.globalAlpha = turn;
-    const close = highPass(ctx, images, w, h, clamp((p - turnEnd) / (1 - turnEnd)), turn, now);
-    ctx.restore();
-    label = label ? blendPoint(label, close, turn) : close;
-    if (turn < 1) {
-      // A passing cloud masks the cut between profile and front cameras.
-      ctx.fillStyle = `rgba(196,214,233,${.88 * Math.sin(Math.PI * turn) ** 3})`;
-      ctx.fillRect(0, 0, w, h);
-    }
-  }
-  drawName(ctx, ...label, w <= 760);
+  const label = actual?.head ?? [x + 8, y - 109];
+  drawName(ctx, left + label[0] * scale, top + label[1] * scale - 5, mobile);
 }
 
 export default function Ascent() {
@@ -508,8 +507,10 @@ export default function Ascent() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const snow = createSnow(snowRef.current);
     const images = {};
-    let trail, frame, progress, previous, filtered, lastPaint;
+    let trail, frame, progress, previous, filtered;
+    let ascent, lastScroll, lastTime;
     let disposed = false;
+    let model;
 
     function render(now) {
       frame = 0;
@@ -531,8 +532,31 @@ export default function Ascent() {
       }
       const intro = clamp(progress * end / start);
       const climb = clamp((progress * end - start) / (end - start));
+      // Scroll sets the route target. Keep climbing between wheel ticks,
+      // and retrace the route when the reader scrolls back toward camp.
+      const dt = Math.min(.064, (now - (lastTime ?? now)) / 1000);
+      lastTime = now;
+      let display = climb;
+      if (trail && climb >= climbStart && !reduced.matches) {
+        const route = (climb - climbStart) / (1 - climbStart);
+        if (ascent === undefined) ascent = route;
+        const back = Math.max(0, (lastScroll ?? route) - route);
+        const pace = .36 + .12 * Math.cos(2 * Math.PI * ascent * routeMoves);
+        const catchUp = Math.min(.85, Math.max(0, route - ascent) * 8);
+        if (back > 0) {
+          // Unwind automatic progress proportionally, reaching zero at camp.
+          ascent *= route / lastScroll;
+        } else {
+          ascent = Math.min(1, ascent + dt * (pace + catchUp) / routeMoves);
+        }
+        lastScroll = route;
+        display = mix(climbStart, 1, ascent);
+        if (ascent < 1) update();
+      } else {
+        ascent = lastScroll = undefined;
+      }
       // Keep the sunrise clear at camp while the snow falls at the same rate.
-      scene.style.setProperty("--storm", mediumSnow * ease(climb / climbStart));
+      scene.style.setProperty("--storm", .22 * ease(climb / climbStart));
       scene.style.setProperty("--approach", ease(intro));
       scene.style.setProperty("--climb", climb);
       const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -543,12 +567,7 @@ export default function Ascent() {
         canvas.height = Math.round(h * ratio);
       }
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const resting = climb > turnEnd + .955 * (1 - turnEnd) && !reduced.matches;
-      if (trail && (!resting || previous || !lastPaint || now - lastPaint >= 32)) {
-        paint(ctx, images, trail, w, h, climb, intro, now);
-        lastPaint = now;
-      }
-      if (resting) update();
+      if (trail) paint(ctx, images, trail, w, h, display, intro, model);
     }
     function update() {
       if (!frame) frame = requestAnimationFrame(render);
@@ -564,11 +583,19 @@ export default function Ascent() {
     }
     load({ cliff: cliffUrl, scree: screeUrl, camp: campUrl, torso: trekkerUrl, team: teamUrl }).then(async () => {
       if (disposed) return;
+      try {
+        const loadedModel = await createClimber3D();
+        if (disposed) {
+          loadedModel.dispose();
+          return;
+        }
+        model = loadedModel;
+      } catch (error) {
+        console.warn("WebGL climber unavailable; using the canvas climber", error);
+      }
+      if (disposed) return;
       trail = traceWall(images.cliff);
       update();
-      // Keep the side-view climb usable while the high pass loads.
-      await load({ summit: summitUrl, snowTrail: snowTrailUrl, cycle: cycleUrl });
-      if (!disposed) update();
     }).catch(error => console.error("Could not load the climbing scene", error));
 
     const observer = new ResizeObserver(update);
@@ -580,6 +607,7 @@ export default function Ascent() {
     return () => {
       disposed = true;
       snow.stop();
+      model?.dispose();
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("scroll", update);

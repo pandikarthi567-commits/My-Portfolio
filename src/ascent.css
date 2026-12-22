@@ -125,3 +125,37 @@
   .project-info h3 { font-size:16px; }
   .cover-copy { text-shadow:0 1px 10px #091622; }
 }
+
+.career-route { margin:32px 0 18px 6px; padding:0; list-style:none; }
+.career-route li { position:relative; padding:0 0 30px 26px; border-left:1px solid #6992ad; }
+.career-route li:last-child { border-color:transparent; padding-bottom:10px; }
+.career-route li::before {
+  content:""; position:absolute; left:-6px; top:6px; width:11px; height:11px;
+  border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px #ffb16f20;
+}
+.route-date { display:flex; align-items:center; gap:6px 14px; flex-wrap:wrap; font:12px monospace; color:var(--muted); }
+.route-date time { font-size:18px; color:var(--accent); }
+.career-route h3 { margin:8px 0 4px; font:700 clamp(17px,1.6vw,24px)/1.25 "Space Grotesk",sans-serif; }
+.career-route p { max-width:58ch; font-size:14px; line-height:1.6; }
+.career-route .route-place { color:#aed2e6; margin-bottom:8px; font-size:13px; }
+.skill-intro { margin:0 0 14px; color:var(--muted); font-size:13px; }
+.skill-list small { display:block; color:#a6c4db; font-size:11px; }
+.skill-list li { grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
+.skill-list meter { min-width:0; }
+.work-filter { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:13px; }
+.work-filter button { border:1px solid #617488; padding:8px 14px; border-radius:24px; cursor:pointer; }
+.work-filter button:hover { border-color:var(--accent); }
+.work-filter button[aria-pressed=true] { background:var(--accent); border-color:transparent; color:#091622; }
+.work-filter span { margin-left:auto; color:var(--muted); }
+#skills,#certifications,#education,.project-card { scroll-margin-top:86px; }
+.certificate-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); }
+.certificate-card,.project-info,.resume-columns > * { min-width:0; }
+.project-terminal { max-width:100%; font-size:12px; }
+@media(max-width:760px) {
+  .career-route li { padding-left:16px; }
+  .career-route p { font-size:13px; }
+  .work-filter button { padding:7px 10px; }
+  .work-filter span { margin:0; }
+  .panel-nav nav { font-size:clamp(10px,2.85vw,14px); }
+  .panel-nav nav a { min-height:36px; }
+}
