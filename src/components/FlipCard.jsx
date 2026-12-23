@@ -57,7 +57,7 @@ export default function FlipCard({
   const [dragging, setDragging] = useState(false);
   const shown = controlled ? flipped : inner;
   const shownRef = useRef(shown);
-  shownRef.current = shown;
+  useEffect(() => { shownRef.current = shown; }, [shown]);
   const rootRef = useRef(null);
   const grip = useRef(null);
   const spin = useRef(null);
@@ -93,7 +93,7 @@ export default function FlipCard({
     onFlipChange?.(next);
   };
   const flip = instant => {
-    const base = snap(turn.get());
+    const base = target.current;
     settle(isBack(base) ? base - 180 : base + 180, 0, instant);
   };
   const rest = () => {
@@ -119,10 +119,10 @@ export default function FlipCard({
   }, [disabled]);
 
   const onPointerDown = e => {
-    if (disabled || e.button !== 0 || grip.current) return;
+    if (disabled || e.button !== 0 || !e.isPrimary || grip.current) return;
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {}
+    } catch { /* The pointer may have been cancelled before capture. */ }
     spin.current?.stop();
     grip.current = {
       id: e.pointerId,
@@ -139,6 +139,12 @@ export default function FlipCard({
     const g = grip.current;
     if (g && g.id === e.pointerId) {
       const d = axis === 'x' ? e.clientY - g.y : e.clientX - g.x;
+      // Let a vertical swipe scroll the card or page without triggering a tap.
+      const across = axis === 'x' ? e.clientX - g.x : e.clientY - g.y;
+      if (e.pointerType === 'touch' && !g.moved && Math.abs(across) >= g.slop && Math.abs(across) > Math.abs(d)) {
+        g.scrolling = true;
+      }
+      if (g.scrolling) return;
       if (!g.moved) {
         if (Math.abs(d) < g.slop || !draggable || reduce) return;
         g.moved = true;
@@ -171,11 +177,11 @@ export default function FlipCard({
     grip.current = null;
     try {
       if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {}
+    } catch { /* The browser can release capture during native scrolling. */ }
     setDragging(false);
     if (e.pointerType === 'touch' || !rootRef.current?.matches(':hover')) rest();
     if (!g.moved) {
-      if (!cancelled && flipOnClick) flip(false);
+      if (!cancelled && !g.scrolling && flipOnClick) flip(false);
       else settle(target.current, 0, false);
       return;
     }
@@ -185,16 +191,16 @@ export default function FlipCard({
     const b = g.hist[g.hist.length - 1];
     if (!cancelled && a && b && b.t > a.t && performance.now() - b.t < 60)
       velocity = ((b.v - a.v) / (b.t - a.t)) * 1000;
-    const to = cancelled ? snap(g.base) : clamp(snap(here + velocity * FLING), snap(here) - 180, snap(here) + 180);
+    const to = cancelled ? target.current : clamp(snap(here + velocity * FLING), snap(here) - 180, snap(here) + 180);
     settle(to, velocity, false);
   };
   const onKeyDown = e => {
     if (disabled || (e.key !== 'Enter' && e.key !== ' ')) return;
     e.preventDefault();
-    if (!e.repeat) flip(true);
+    if (!e.repeat) flip(false);
   };
   const onClick = e => {
-    if (!disabled && e.detail === 0) flip(true);
+    if (!disabled && e.detail === 0) flip(false);
   };
 
   const rotorStyle = {

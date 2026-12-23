@@ -46,7 +46,6 @@ body { margin: 0; }
 .hero-intro { max-width: 35ch; margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.55; }
 .cover-actions { display: flex; gap: 12px; margin-top: 24px; }
 .cover-actions a { border: 1px solid #d5dce1aa; border-radius: 999px; min-width: 106px; padding: 7px 16px; text-align: center; font-size: 13px; }
-.cover-actions a:hover { background: #f4f5f6; color: #12171d; }
 .social-links { display: flex; gap: 12px; align-items: center; }
 .social-links a { display: grid; place-items: center; min-width: 28px; min-height: 32px; font-size: 18px; }
 .cover > .social-links { margin: 0 0 12px clamp(26px, 7.2vw, 92px); }
@@ -123,7 +122,10 @@ body { margin: 0; }
 .project-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .project-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--line); background: #1c232b; }
 .project-card:hover, .project-card:focus-within { border-color: #4a9eb8; }
+.project-card > .project-info:only-child { grid-column: 1 / -1; }
 .project-image img { display: block; width: 100%; aspect-ratio: 1.7; object-fit: cover; object-position: top; }
+.project-screenshots { display: grid; align-content: start; gap: 8px; }
+.project-screenshots img { aspect-ratio: auto; height: auto; }
 .project-info { display: flex; flex-direction: column; gap: 10px; padding: clamp(16px, 2.5vw, 32px); }
 .project-info h3 { font-size: 18px; line-height: 1.2; font-weight: 800; }
 .eyebrow { color: var(--accent); text-transform: uppercase; font-size: 10px; letter-spacing: .12em; }

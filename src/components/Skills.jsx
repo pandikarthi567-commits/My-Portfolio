@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { SKILL_DETAILS } from "../data/portfolioDetails";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   FaHtml5,
@@ -19,14 +20,11 @@ import {
   SiExpress,
   SiPostman,
   SiPostgresql,
-  SiPandas,
 } from "react-icons/si";
 import {
   Database,
   Code2,
   Server,
-  Layers,
-  Sparkles,
   Terminal,
   Cpu,
   CheckCircle2,
@@ -34,8 +32,6 @@ import {
 import { useTheme } from "../context/ThemeContext";
 import FlipCard from "./FlipCard";
 
-// Safe clsx helper to prevent any runtime ReferenceError
-const clsx = (...classes) => classes.flat().filter(Boolean).join(" ");
 
 const skillCategories = [
   {
@@ -60,6 +56,7 @@ const skillCategories = [
   },
 ];
 
+// Add practical skills here. Optional points are shown on the back.
 const skills = [
   // Frontend
   { name: "React.js", category: "frontend", icon: <FaReact className="text-[#61DAFB]" size={28} />, level: "Advanced", tag: "Library" },
@@ -115,6 +112,41 @@ const SKILL_POINTS = {
   "GitHub": ["Version control, repos, README"],
   "Visual Studio": ["Main IDE for C# / .NET work"],
 };
+
+export function PracticalSkills({ SkillCard }) {
+  const groups = new Map(SKILL_DETAILS.map(group => [group.name, new Map()]));
+  const key = name => name.trim().toLowerCase();
+  const records = new Map(skills.map(item => [key(item.name), item]));
+
+  for (const group of SKILL_DETAILS) {
+    for (const item of group.items) {
+      if (!records.has(key(item.name))) groups.get(group.name).set(key(item.name), item);
+    }
+  }
+  for (const [id, skill] of records) {
+    const group = skillCategories.find(entry => entry.id === skill.category)?.name
+      ?? skill.category ?? "Other";
+    if (!groups.has(group)) groups.set(group, new Map());
+    groups.get(group).set(id, { ...skill, points: skill.points ?? SKILL_POINTS[skill.name] ?? [] });
+  }
+
+  return (
+    <div className="skill-overview">
+      {[...groups].map(([name, items]) => items.size > 0 && (
+        <div className="resume-group" key={name}>
+          <h4>{name}</h4>
+          <div className="flip-skills">
+            {[...items.values()].map(item => <SkillCard key={item.name} item={item} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function SkillIcon({ name }) {
+  return skills.find(skill => skill.name === name)?.icon ?? <Code2 size={28} />;
+}
 
 function SkillFlipCard({ skill, isDark }) {
   const pct = LEVEL_PCT[skill.level] ?? 60;

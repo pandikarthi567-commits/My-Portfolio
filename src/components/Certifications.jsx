@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { CERTIFICATE_DETAILS } from "../data/portfolioDetails";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Award,
@@ -14,7 +15,6 @@ import {
   BrainCircuit,
   Cpu,
   GraduationCap,
-  Layers,
 } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 import FlipCard from "./FlipCard";
@@ -23,6 +23,7 @@ import { stopFlip } from "./flipUtils";
 // Safe clsx helper to prevent any runtime ReferenceError
 const clsx = (...classes) => classes.flat().filter(Boolean).join(" ");
 
+// Add a certificate here with a unique id, title and image URL.
 const certifications = [
   {
     id: "network-simulation",
@@ -424,3 +425,25 @@ function Certifications() {
 }
 
 export default Certifications;
+export function PortfolioCertificates({ CertificateCard }) {
+  const records = new Map(CERTIFICATE_DETAILS.map(item => [item.id, item]));
+  for (const item of certifications) {
+    const id = item.id ?? item.certId ?? item.image;
+    records.set(id, { ...records.get(id), ...item, id });
+  }
+  return (
+    <section className="frame" id="certifications" aria-labelledby="certifications-title">
+      <div className="panel-content">
+        <span className="trail-label">08 / Upper ridge</span>
+        <div className="panel-heading">
+          <h2 className="panel-title" id="certifications-title">{records.size} Certifications</h2>
+        </div>
+        <ul className="credential-pair">
+          {[...records.values()].map(item =>
+            <CertificateCard key={item.id} certificate={item} />
+          )}
+        </ul>
+      </div>
+    </section>
+  );
+}

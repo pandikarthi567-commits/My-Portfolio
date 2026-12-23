@@ -9,7 +9,7 @@ export const PRACTICE_AREAS = [
   },
   {
     title: 'Database Architecture',
-    desc: 'Designing and managing relational and NoSQL databases with MongoDB, Mongoose ORM, MySQL, and structured schemas.'
+    desc: 'Designing and managing relational and NoSQL databases with MongoDB, Mongoose ODM, MySQL, and structured schemas.'
   },
   {
     title: 'AI & Machine Learning',
@@ -27,7 +27,7 @@ export const WORK_HISTORY = [
     badge: 'Present Role',
     points: [
       'Developing Windows applications using C# and .NET.',
-      'Working with Oracle databases(SQL Database), queries, joins, and stored procedures.',
+      'Working with Oracle SQL queries, joins and stored procedures.',
       'Implementing CRUD operations and database integration.',
       'Applying OOP, exception handling, asynchronous programming, and debugging.',
       'Using Visual Studio and Git for application development.'
@@ -63,12 +63,12 @@ export const WORK_HISTORY = [
 
 export const EDUCATION_HISTORY = [
   {
-    period: '2023 - 2026',
-    degree: 'Bachelor of Science in Computer Science (B.Sc Computer Science)',
+    period: '2023–2026',
+    degree: 'B.Sc. in Computer Science',
     institution: 'V.H.N.S.N College',
     location: 'Virudhunagar, Tamil Nadu',
     score: '77.81%',
-    status: 'Graduating 2026',
+    status: 'Completed',
     points: [
       'Rigorous core curriculum in Data Structures, Algorithms, DBMS, OOP, and Software Engineering principles.',
       'Developed end-to-end academic applications utilizing React, Node.js, Python, PHP, and MySQL.',
@@ -77,8 +77,8 @@ export const EDUCATION_HISTORY = [
     ]
   },
   {
-    period: '2022 - 2023',
-    degree: 'Higher Secondary Certificate (HSC - 12th)',
+    period: '2022–2023',
+    degree: 'Higher Secondary Certificate (HSC, Grade 12)',
     institution: 'KVS Higher Secondary School',
     location: 'Virudhunagar, Tamil Nadu',
     score: '76.66%',
@@ -89,8 +89,8 @@ export const EDUCATION_HISTORY = [
     ]
   },
   {
-    period: '2020 - 2021',
-    degree: 'Secondary School Leaving Certificate (SSLC - 10th)',
+    period: '2020–2021',
+    degree: 'Secondary School Leaving Certificate (SSLC, Grade 10)',
     institution: 'KVS Higher Secondary School',
     location: 'Virudhunagar, Tamil Nadu',
     score: 'Pass',
@@ -222,50 +222,6 @@ import pythonCertificate from '../assets/python_certificate.jpg';
 
 export const CERTIFICATE_DETAILS = [
   {
-    id: 'python-algorithms',
-    title: 'Python Programming and Algorithms',
-    issuer: 'Global Learning Center',
-    date: 'January 2024',
-    status: 'Completed',
-    image: pythonCertificate,
-    description: 'Coursework covered Python fundamentals, data structures, algorithm design and problem solving.',
-    skills: ['Python', 'Data structures', 'Algorithms'],
-  },
-  {
-    id: 'analytics-machine-learning',
-    title: 'Data Analytics & Machine Learning',
-    issuer: 'Aura Analytics',
-    date: 'October 2023',
-    status: 'Completed',
-    image: analyticsCertificate,
-    description: 'Coursework covered statistical analysis, data visualization, machine learning algorithms and big data.',
-    skills: ['Statistics', 'Visualization', 'Machine learning'],
-  },
-  {
-    id: 'network-simulation',
-    title: 'Networking Simulation Workshop',
-    issuer: 'UG Computer Science Association',
-    organization: 'Department of Computer Science, VHNSN College',
-    date: '25 February 2025',
-    certId: 'VHNSN-CS-NET-2025',
-    image: '/Images/NETWORK.jpg',
-    status: 'Verified Participant',
-    description: 'Hands-on participation in the intensive one-day workshop on Network Simulation, packet routing, and network topologies organized by the UG Computer Science Association.',
-    skills: [ 'Network Simulation', 'Network Protocols', 'Packet Routing', 'Topology Design' ]
-  },
-  {
-    id: 'data-zealot-2025',
-    title: 'DATA ZEALOT 2025 Competition',
-    issuer: 'Dept. of Data Science (PG)',
-    organization: 'The American College, Madurai',
-    date: '19 February 2025',
-    certId: 'AMER-DZ-2025-0219',
-    image: '/Images/AMERICAN.jpg',
-    status: 'Event Participated',
-    description: "Participated representing VHNSN College in the inter-collegiate competition DATA ZEALOT 2025 in the 'As You Like It' event organized by Department of Data Science (PG).",
-    skills: [ 'Data Science', 'Inter-Collegiate', 'Problem Solving', 'Technical Showcase' ]
-  },
-  {
     id: 'ibm-data-analytics',
     title: 'IBM SkillsBuild: Data Analytics',
     issuer: 'IBM SkillsBuild & ICT Academy',
@@ -302,6 +258,30 @@ export const CERTIFICATE_DETAILS = [
     skills: [ 'Machine Learning', 'Model Training', 'Data Preprocessing', 'AI Foundations' ]
   },
   {
+    id: 'network-simulation',
+    title: 'Networking Simulation Workshop',
+    issuer: 'UG Computer Science Association',
+    organization: 'Department of Computer Science, VHNSN College',
+    date: '25 February 2025',
+    certId: 'VHNSN-CS-NET-2025',
+    image: '/Images/NETWORK.jpg',
+    status: 'Verified Participant',
+    description: 'Hands-on participation in the intensive one-day workshop on Network Simulation, packet routing, and network topologies organized by the UG Computer Science Association.',
+    skills: [ 'Network Simulation', 'Network Protocols', 'Packet Routing', 'Topology Design' ]
+  },
+  {
+    id: 'data-zealot-2025',
+    title: 'DATA ZEALOT 2025 Competition',
+    issuer: 'Dept. of Data Science (PG)',
+    organization: 'The American College, Madurai',
+    date: '19 February 2025',
+    certId: 'AMER-DZ-2025-0219',
+    image: '/Images/AMERICAN.jpg',
+    status: 'Participant',
+    description: "Participated representing VHNSN College in the inter-collegiate competition DATA ZEALOT 2025 in the 'As You Like It' event organized by Department of Data Science (PG).",
+    skills: [ 'Data Science', 'Inter-Collegiate', 'Problem Solving', 'Technical Showcase' ]
+  },
+  {
     id: 'mushroom-culture-tech',
     title: 'Mushroom Culture Technology',
     issuer: 'VHNSN College (Autonomous)',
@@ -312,6 +292,26 @@ export const CERTIFICATE_DETAILS = [
     status: '80% Marks (Passed)',
     description: 'Awarded Value Added Course Certificate (V22BY2) for successfully completing the course during academic year 2023–2024 with 80% marks distinction.',
     skills: [ 'Value Added Course', '80% Marks', 'Bio-Technology', 'Academic Distinction' ]
+  },
+  {
+    id: 'python-algorithms',
+    title: 'Python Programming and Algorithms',
+    issuer: 'Global Learning Center',
+    date: 'January 2024',
+    status: 'Completed',
+    image: pythonCertificate,
+    description: 'Coursework covered Python fundamentals, data structures, algorithm design and problem solving.',
+    skills: ['Python', 'Data structures', 'Algorithms'],
+  },
+  {
+    id: 'analytics-machine-learning',
+    title: 'Data Analytics & Machine Learning',
+    issuer: 'Aura Analytics',
+    date: 'October 2023',
+    status: 'Completed',
+    image: analyticsCertificate,
+    description: 'Coursework covered statistical analysis, data visualization, machine learning algorithms and big data.',
+    skills: ['Statistics', 'Visualization', 'Machine learning'],
   }
 ];
 

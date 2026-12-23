@@ -76,6 +76,29 @@ export const SKILL_NOTEBOOK_PAGES = [
 
 export const FEATURED_WORK = [
   {
+    id: "universal-chatbot",
+    eyebrow: "AI CHATBOT · MULTI-APPLICATION PLATFORM",
+    title: "Universal Chatbot API Studio",
+    image: "/Images/universal-chatbot-overview.png",
+    screenshots: [
+      { src: "/Images/universal-chatbot-loading.png", alt: "Universal Chatbot loading screen with a 3D robot" },
+    ],
+    category: "web",
+    summary: "A shared chat workspace for asking natural-language questions about registered business applications. It routes each question to the selected application's approved database, API, or knowledge documents.",
+    stack: ["React", "Node.js", "Python", "FastAPI", "NLTK", "MongoDB", "SQL", "JWT"],
+    details: {
+      domain: "Multi-application data retrieval and conversational AI",
+      description: [
+        "Administrators register applications, configure approved data sources, test connections, and assign project access. Users sign in and select an assigned application before asking a question.",
+        "A Python FastAPI service uses NLTK to interpret the question. Node.js routes the request to the configured SQL or MongoDB database, registered API, or project documents.",
+        "The knowledge module uses keyword-based passage search. An optional local model service based on PyTorch and Transformers can explain retrieved evidence.",
+        "The architecture includes source details and conversation history. Semantic vector retrieval and record-level isolation are listed as future work in the demo.",
+      ],
+    },
+    github: "https://github.com/pandikarthi567-commits/Universal_ChatBot_AI",
+    live: "https://universal-chat-bot-ai.vercel.app/",
+  },
+  {
     id: 1,
     eyebrow: "MERN + PYTHON NLP",
     title: "Job Portal With Intelligent Resume Screening",
