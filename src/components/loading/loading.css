@@ -1,0 +1,68 @@
+.camp-loader {
+  position:fixed; overflow:hidden; inset:0; z-index:9999; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; color:white;
+  background:radial-gradient(ellipse at 50% 40%,#193952,#081523 66%);
+  transition:opacity .22s ease;
+}
+.camp-emblem { width:min(48vw,43svh,210px); aspect-ratio:1; }
+.camp-loader strong {
+  margin-top:clamp(12px,3vh,28px); font:700 clamp(34px,8vw,54px)/1 "Space Grotesk",sans-serif;
+  letter-spacing:-.055em; animation:camp-rise .55s 3.55s ease-out both;
+}
+.camp-loader span,.camp-loader p { color:#ffb16f; }
+.camp-loader p {
+  margin:15px 0 0; font:11px monospace; letter-spacing:.23em;
+  text-transform:uppercase; animation:camp-rise .4s .1s ease-out both;
+}
+.camp-loader[data-phase="leaving"] { opacity:0; pointer-events:none; }
+
+.camp-sun { animation:camp-sun 1.25s 2.85s ease-out both; }
+.camp-snow { animation:camp-drift 3s linear infinite; }
+
+@keyframes camp-sun { from { transform:translateY(56px); } }
+@keyframes camp-rise { from { opacity:0; transform:translateY(12px); } }
+@keyframes camp-drift { to { transform:translate(-10px,36px); } }
+@keyframes camp-enter {
+  0% { transform: translateX(calc(-50vw - var(--stage-width) * .9)) rotate(46deg); animation-timing-function: cubic-bezier(.3,.7,.3,1); }
+  24% { transform: translateX(calc(-50vw - var(--stage-width) * .44)) rotate(46deg); animation-timing-function: ease-in-out; }
+  38% { transform: translateX(calc(-50vw - var(--stage-width) * .44)) rotate(42deg); animation-timing-function: ease-in-out; }
+  52% { transform: translateX(calc(-50vw - var(--stage-width) * .44)) rotate(47deg); animation-timing-function: ease-in-out; }
+  62% { transform: translateX(calc(-50vw - var(--stage-width) * .44)) rotate(46deg); animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  88% { transform: translateX(1.6%) rotate(-1.5deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+
+.camp-entry {
+  --stage-width:min(48vw,43svh,210px);
+  transform-origin:50% 65%;
+  animation:camp-enter 4.6s both;
+}
+.camp-emblem { display:block; animation:camp-float 3s ease-in-out infinite; }
+.camp-track {
+  position:relative; display:flex; gap:6px; width:min(62vw,270px);
+  margin-top:52px;
+}
+.camp-track i {
+  flex:1; height:8px; border-radius:8px;
+  background:linear-gradient(90deg,#478db9,#8dcff3 55%,#ffb16f) left / 100% 100% no-repeat #30485e;
+  animation:camp-fill .24s linear both;
+}
+.camp-marker {
+  position:absolute; bottom:calc(100% + 5px); width:34px; translate:-50%;
+  animation:camp-travel 1.2s 2.85s linear both;
+}
+.camp-marker svg { display:block; animation:camp-hop .8s infinite ease-in-out; }
+.camp-loader p span { animation:camp-dot 1.2s infinite; }
+.camp-loader p span:nth-child(2) { animation-delay:.2s; }
+.camp-loader p span:nth-child(3) { animation-delay:.4s; }
+@keyframes camp-dot { 0%,60%,100% { opacity:.25; } 30% { opacity:1; } }
+@keyframes camp-float { 50% { transform:translateY(-3%); } }
+@keyframes camp-travel { from { left:0; } to { left:100%; } }
+@keyframes camp-hop { 45% { transform:translateY(-8px); } }
+@keyframes camp-fill { from { background-size:0% 100%; } to { background-size:100% 100%; } }
+@media (prefers-reduced-motion:reduce) {
+  .camp-loader { transition:none; }
+  .camp-loader * { animation:none !important; }
+  .camp-marker { display:none; }
+}

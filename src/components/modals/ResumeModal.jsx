@@ -1,6 +1,6 @@
+import { ResumeModalLabels as labels, resumeFile, resume as ResumePDF } from "../../data/resumeData";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Download, ExternalLink, FileText } from "lucide-react";
-import ResumePDF from "../../assets/KARTHIK RESUME.pdf";
 
 export default function ResumeModal({ isOpen, onClose }) {
   if (!isOpen) return null;
@@ -27,28 +27,26 @@ export default function ResumeModal({ isOpen, onClose }) {
             <div className="flex items-center gap-2.5">
               <FileText size={16} className="text-amber-400" />
               <span className="text-xs sm:text-sm font-mono text-zinc-200">
-                Karthik_P_Resume.pdf
+                {resumeFile}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <a
                 href={ResumePDF}
-                download="Karthik_P_Resume.pdf"
+                download={resumeFile}
                 className="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold text-xs flex items-center gap-1.5 transition"
               >
-                <Download size={14} /> Download PDF
-              </a>
+                <Download size={14} />{labels.downloadPDF}</a>
               <a
                 href={ResumePDF}
                 target="_blank"
                 rel="noreferrer"
                 className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs flex items-center gap-1.5 transition"
               >
-                <ExternalLink size={14} /> Open Tab
-              </a>
+                <ExternalLink size={14} />{labels.openTab}</a>
               <button
                 onClick={onClose}
-                aria-label="Close resume viewer"
+                aria-label={labels.closeResumeViewer}
                 className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer transition"
               >
                 <X size={16} />
@@ -60,7 +58,7 @@ export default function ResumeModal({ isOpen, onClose }) {
           <div className="flex-1 bg-zinc-900">
             <iframe
               src={ResumePDF}
-              title="Karthik P Resume"
+              title={labels.resumeTitle}
               className="w-full h-full border-0"
             />
           </div>

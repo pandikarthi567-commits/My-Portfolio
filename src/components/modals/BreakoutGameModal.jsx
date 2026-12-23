@@ -1,3 +1,4 @@
+import { BreakoutGameModalLabels as labels } from "../../data/gameData";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, RotateCcw, Gamepad2 } from "lucide-react";
@@ -186,23 +187,21 @@ export default function BreakoutGameModal({ isOpen, onClose }) {
           <div className="flex items-center justify-between px-4 py-3 bg-[#181b24] border-b border-zinc-800">
             <div className="flex items-center gap-2 text-xs font-mono text-amber-300">
               <Gamepad2 size={16} />
-              <span>DESK ARCADE · BREAKOUT</span>
+              <span>{labels.gameHeading}</span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-zinc-300">
-                Score: <strong className="text-amber-400">{score}</strong> / 280
-              </span>
+              <span className="text-xs font-mono text-zinc-300">{labels.score}<strong className="text-amber-400">{score}</strong>{labels.text280}</span>
               <button
                 onClick={handleRestart}
                 className="p-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-300 cursor-pointer transition"
-                title="Restart game"
+                title={labels.restartGame}
               >
                 <RotateCcw size={14} />
               </button>
               <button
                 onClick={onClose}
                 className="p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer transition"
-                aria-label="Close arcade"
+                aria-label={labels.closeArcade}
               >
                 <X size={16} />
               </button>
@@ -220,23 +219,18 @@ export default function BreakoutGameModal({ isOpen, onClose }) {
             {status !== "playing" && (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/75 backdrop-blur-sm">
                 <p className="font-serif-editorial text-4xl text-white mb-2">
-                  {status === "won" ? "You cleared the board!" : "Game Over"}
+                  {status === "won" ? labels.youClearedTheBoard : labels.gameOver}
                 </p>
-                <p className="text-xs font-mono text-zinc-400 mb-5">
-                  Final Score: {score}
+                <p className="text-xs font-mono text-zinc-400 mb-5">{labels.finalScore}{score}
                 </p>
                 <button
                   onClick={handleRestart}
                   className="px-5 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold text-sm cursor-pointer transition"
-                >
-                  Play Again
-                </button>
+                >{labels.playAgain}</button>
               </div>
             )}
 
-            <p className="text-[11px] font-mono text-zinc-500 mt-2">
-              Move mouse or use ← → arrow keys to bounce the ball
-            </p>
+            <p className="text-[11px] font-mono text-zinc-500 mt-2">{labels.moveMouseOrUseArrowKeysToBounceTheBall}</p>
           </div>
         </motion.div>
       </motion.div>

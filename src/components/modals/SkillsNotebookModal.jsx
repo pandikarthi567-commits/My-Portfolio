@@ -1,7 +1,8 @@
+import { SkillsNotebookModalLabels as labels, SKILL_NOTEBOOK_PAGES } from "../../data/skillsData";
+import { PROFILE } from "../../data/profileData";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
-import { SKILL_NOTEBOOK_PAGES, PROFILE } from "../../data/portfolioData";
 
 export default function SkillsNotebookModal({ isOpen, onClose }) {
   const [isOpened, setIsOpened] = useState(false);
@@ -38,11 +39,10 @@ export default function SkillsNotebookModal({ isOpen, onClose }) {
           {/* Close button */}
           <button
             onClick={handleClose}
-            aria-label="Close notebook"
+            aria-label={labels.closeNotebook}
             className="absolute -top-11 right-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-700 text-zinc-300 hover:text-white text-xs font-mono cursor-pointer transition"
           >
-            <X size={14} /> Close
-          </button>
+            <X size={14} />{labels.close}</button>
 
           {!isOpened ? (
             /* CLOSED LEATHER COVER */
@@ -57,9 +57,7 @@ export default function SkillsNotebookModal({ isOpen, onClose }) {
               <div className="absolute inset-3 border border-amber-400/25 rounded-r-xl rounded-l-sm pointer-events-none" />
 
               <div className="text-center pt-6">
-                <p className="text-[10px] tracking-[0.28em] uppercase text-amber-300/70 font-mono">
-                  Engineering Fieldbook
-                </p>
+                <p className="text-[10px] tracking-[0.28em] uppercase text-amber-300/70 font-mono">{labels.engineeringFieldbook}</p>
                 <div className="w-10 h-px bg-amber-400/40 mx-auto my-3" />
               </div>
 
@@ -67,18 +65,13 @@ export default function SkillsNotebookModal({ isOpen, onClose }) {
                 <p className="font-script text-4xl text-amber-200 mb-2">
                   {PROFILE.signature}
                 </p>
-                <h3 className="font-serif-editorial text-2xl text-amber-100 tracking-wide">
-                  Technical Skills
-                </h3>
-                <p className="text-xs text-amber-200/60 mt-1 font-mono">
-                  2023 – 2026 Edition
-                </p>
+                <h3 className="font-serif-editorial text-2xl text-amber-100 tracking-wide">{labels.technicalSkills}</h3>
+                <p className="text-xs text-amber-200/60 mt-1 font-mono">{labels.edition}</p>
               </div>
 
               <div className="text-center pb-2">
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-200 text-xs font-medium">
-                  <BookOpen size={14} /> Click to open notebook
-                </span>
+                  <BookOpen size={14} />{labels.clickToOpenNotebook}</span>
               </div>
             </motion.div>
           ) : (
@@ -114,8 +107,7 @@ export default function SkillsNotebookModal({ isOpen, onClose }) {
                             {page.subtitle}
                           </p>
                         </div>
-                        <span className="text-xs font-mono text-stone-400">
-                          p. {spreadIndex * 2 + idx + 1}
+                        <span className="text-xs font-mono text-stone-400">{labels.p}{spreadIndex * 2 + idx + 1}
                         </span>
                       </div>
 
@@ -149,8 +141,8 @@ export default function SkillsNotebookModal({ isOpen, onClose }) {
                     </div>
 
                     <div className="pt-5 flex items-center justify-between text-[11px] font-mono text-stone-400">
-                      <span>{PROFILE.name} · Skills Index</span>
-                      <span>{spreadIndex === 0 ? "Core Stack" : "AI & Tooling"}</span>
+                      <span>{PROFILE.name}{labels.skillsIndex}</span>
+                      <span>{spreadIndex === 0 ? labels.coreStack : labels.aiTooling}</span>
                     </div>
                   </div>
                 ))}
@@ -163,10 +155,8 @@ export default function SkillsNotebookModal({ isOpen, onClose }) {
                   disabled={spreadIndex === 0}
                   className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed transition"
                 >
-                  <ChevronLeft size={14} /> Prev Spread
-                </button>
-                <span>
-                  Spread {spreadIndex + 1} of {Math.ceil(SKILL_NOTEBOOK_PAGES.length / 2)}
+                  <ChevronLeft size={14} />{labels.prevSpread}</button>
+                <span>{labels.spread}{spreadIndex + 1}{labels.of}{Math.ceil(SKILL_NOTEBOOK_PAGES.length / 2)}
                 </span>
                 <button
                   onClick={() =>
@@ -176,8 +166,7 @@ export default function SkillsNotebookModal({ isOpen, onClose }) {
                   }
                   disabled={spreadIndex >= Math.ceil(SKILL_NOTEBOOK_PAGES.length / 2) - 1}
                   className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed transition"
-                >
-                  Next Spread <ChevronRight size={14} />
+                >{labels.nextSpread}<ChevronRight size={14} />
                 </button>
               </div>
             </motion.div>
